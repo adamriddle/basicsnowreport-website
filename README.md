@@ -1,14 +1,13 @@
 # www.basicsnowreport.com
 
-Served by GitHub Pages. Every push to `main`, and a timer every two hours, runs `.github/workflows/snow.yml`: it collects the snow and puts the site live. In Settings, Pages, the source must be "GitHub Actions".
+Served by GitHub Pages. Every push to `main`, and a timer every two hours, runs `.github/workflows/snow.yml`: it collects the snow, writes the pages and puts the site live. In Settings, Pages, the source must be "GitHub Actions".
 
-`index.html` is the whole page, with the site's name near the top of its script. The style is copied from Basic Home Services, which this project never changes.
+`index.html` is the source of the whole site, with the site's name near the top of its script. `node tools/build-pages.mjs` turns it into `_site`: the home page plus a page with its own address, title and snow for each ski area (`/resorts/vail/`), state (`/states/colorado/`) and ranking, and the sitemap for search engines. To look at the site, run that and serve `_site`; `index.html` on its own only shows the home page. The titles and descriptions search engines show are in `about()`. The style is copied from Basic Home Services, which this project never changes.
 
 - `resorts.json`: 481 ski areas, every one we could find with working lifts, by vertical drop times skiable acres. `tools/build_resorts.py` makes it, from `tools/resort-sources.json` (the 200 biggest) and `tools/more-areas.json` (the rest). An `access` there marks one the public can't ski. To add or drop a small ski area, edit `tools/more-areas.json`, and give a new one its place on the map in `tools/map-positions.json`.
 - `map.json`: the US outline.
 - `snow.json`: the snow. `node tools/update-snow.mjs` makes it. It isn't kept in the repository.
 - `CNAME` holds the web address. Don't delete it.
-- `<meta name="robots" content="noindex">` keeps the site out of search engines. Remove it at the real launch.
 
 Where the snow comes from:
 

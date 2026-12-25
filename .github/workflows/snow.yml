@@ -20,8 +20,8 @@ jobs:
           git config user.email "snow-bot@users.noreply.github.com"
           git add tools/*.json
           git diff --cached --quiet || (git commit -m "Save the season so far" && git pull --rebase && git push)
-      - name: Gather the site
-        run: mkdir _site && cp -r index.html 404.html CNAME share.png *.json fonts _site/
+      - name: Write a page for every ski area, state and ranking
+        run: node tools/build-pages.mjs
       - uses: actions/upload-pages-artifact@v5
         with: {path: _site}
       # GitHub sometimes can't find the files it was just given, so try a second time
