@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Basic Snow Report: Snow Totals at 481 US Ski Areas</title>
+<title>Ski Resort Snow Report for 481 US Mountains | Basic Snow Report</title>
 <meta name="claude:search" content="A snow report website for 481 US ski areas. Visitors see where it is snowing on a map, browse resorts by region, state and new snow, see every resort ranked by season snowfall, read a seven-day snow forecast for each mountain and save their favorites. Swiss-style design: white page, hairline rules, very large grotesque type and flat, brightly coloured ski posters. Like OnTheSnow, or a ski conditions tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="See where the snow is coming down at 481 ski areas, from the biggest resorts in the US to the smallest hills.">
@@ -157,6 +157,7 @@ header .sub{width:clamp(190px,16vw,240px)}
   <p class="say">Planning a trip? Go where it's going to snow.</p>
   <div class="jobs" id="homenext"></div>
  </section>
+ <section><div class="bar"><h2>A snow report for every mountain</h2><p class="t">Basic Snow Report is a free ski resort snow report for <span id="total">481</span> US ski areas, from Big Sky to town hills with one rope tow. Check the mountain snow report for the <a class="link" href="/last-24-hours/">last 24 hours</a>, compare <a class="link" href="/season/">ski resort snow totals</a> for the season, or find the skiing snow report for <a class="link" href="/states/">your state</a>.</p></div></section>
  <section><div class="bar"><h2>Reading the report</h2><div class="r t"><a class="go" href="/how-it-works/">How it works →</a></div></div>
   <ol class="owners">
   <li style="background:#d0beff"><h3 class="t">New snow</h3><p class="t">What has fallen on the mountain in the last 24 hours.</p><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M20 150L120 40l44 48 34-34 86 96z" fill="#3f3dee"/><path d="M120 40l44 48-24 10-20-14-26 16-14-14z" fill="#fff"/><g fill="#fff"><circle cx="40" cy="30" r="8"/><circle cx="210" cy="20" r="8"/><circle cx="260" cy="60" r="8"/><circle cx="76" cy="62" r="5"/><circle cx="168" cy="38" r="5"/></g></svg></li>
@@ -301,7 +302,7 @@ function drawReel(){
  $('#street').innerHTML=(u.length?u:R.slice(0,8)).map(l=>`<a href="/resorts/${e(l.id)}/" style="position:relative">${poster(l)}${flag(l)}${cap(l,span)}</a>`).join('')}
 function drawHome(){
  drawReel();
- if(R.length)$('#allseason').textContent=`All ${num(R.length)} →`;
+ if(R.length){$('#allseason').textContent=`All ${num(R.length)} →`;$('#total').textContent=num(R.length)}
  $('#hometop').innerHTML=ranked.slice(0,10).map((l,i)=>bigRow(l,i+1)).join('')||'<li class="t mute">The season totals didn\'t load.</li>';
  $('#homenext').innerHTML=top(l=>week(l),5).map(l=>nextRow(l)).join('')||'<p class="t mute" style="padding:14px 0">No snow in the forecast.</p>';
  $('#state').innerHTML=opt([...new Set(R.map(l=>l.state))].sort(),F.state,'All states');stamp();drawMap();if($('#list').children.length)drawList();else syncF();nsaved()}
@@ -332,20 +333,20 @@ function drawState(t){
  <div class="bar" style="margin-top:28px"><h2>Most snow this season</h2><div class="r t"><a class="go" href="/season/">All ${num(R.length)} →</a></div></div>${KEY}<ol class="big">${r.map((l,i)=>bigRow(l,i+1,'season',most)).join('')}</ol>
  ${soon.length?`<div class="bar"><h2>Coming up</h2><div class="r t"><a class="go" href="/forecast/">Full forecast →</a></div></div><div class="jobs">${soon.map(l=>nextRow(l)).join('')}</div>`:''}
  <div class="bar"><h2>Other states</h2><p class="more-states">${STATES().filter(x=>x!==t).map(x=>`<a href="${url('state-'+slug(x))}">${e(x)}</a>`).join('')}</p></div>`}
-const drawStates=()=>P.innerHTML=`<div class="top"><h1 tabindex="-1">Ski areas by state</h1></div><div class="bar" style="margin-top:0"><h2>${areas(R.length)}</h2><p class="t">Pick a state for its snow report, or go straight to a mountain.</p></div><div class="states">${STATES().map(t=>`<section><h2><a href="${url('state-'+slug(t))}">${e(t)}</a></h2>${inState(t).sort(ORD.az).map(l=>`<a href="/resorts/${e(l.id)}/">${e(l.name)}</a>`).join('')}</section>`).join('')}</div>`;
+const drawStates=()=>P.innerHTML=`<div class="top"><h1 tabindex="-1">Skiing snow report by state</h1></div><div class="bar" style="margin-top:0"><h2>${areas(R.length)}</h2><p class="t">Pick a state for its snow report, or go straight to a mountain.</p></div><div class="states">${STATES().map(t=>`<section><h2><a href="${url('state-'+slug(t))}">${e(t)}</a></h2>${inState(t).sort(ORD.az).map(l=>`<a href="/resorts/${e(l.id)}/">${e(l.name)}</a>`).join('')}</section>`).join('')}</div>`;
 // [title, description] of each page, for the browser tab and for search engines
 const winter=()=>{const d=updated||new Date(),y=d.getFullYear()-(d.getMonth()<7);return`${y}-${String(y+1).slice(2)}`};
 function about(k){
  const l=k.startsWith('resort-')&&by(k.slice(7)),t=stateOf(k),n=num(R.length),o=k in RANK&&rankBy(k)[0],lead=o?`${o.name} leads with ${long(RANK[k][3](snow(o)))}. `:'',end=' | '+NAME;
  if(l)return[`${l.name} Snow Report and Forecast, ${l.state}${end}`,`${told(l).join(' ')} See the 7-day snow forecast, temperature and wind for ${l.name}${l.town===l.name?'':` in ${l.town}`}, ${l.state}.`];
  if(t){const c=inState(t).length;return[`${t} Snow Report: ${c>1?`All ${c} Ski Areas`:inState(t)[0].name}${end}`,`${stateStory(t)} New snow, season totals and forecasts for ${c>1?`all ${c} ${t} ski areas`:'skiing in '+t}.`]}
- return{season:[`Ski Areas With the Most Snow in ${winter()}, Ranked${end}`,`${lead}Season snowfall since October 1 at ${n} US ski areas, ranked from most to least and updated through the day.`],
-  h24:[`Most New Snow at US Ski Areas, Last 24 Hours${end}`,`${lead}See which US ski areas got the most snow in the last 24 hours, ranked.`],
+ return{season:[`Ski Resort Snow Totals ${winter()}, Most to Least${end}`,`${lead}Ski resort snow since October 1 at ${n} US ski areas, ranked from most to least and updated through the day.`],
+  h24:[`Mountain Snow Report: Most New Snow, Last 24 Hours${end}`,`${lead}A mountain snow report for the whole US: which ski areas got the most snow in the last 24 hours, ranked.`],
   next24:[`Most Snow Expected at US Ski Areas, Next 24 Hours${end}`,`${lead}See which US ski areas have the most snow in the forecast for the next 24 hours, ranked.`],
   next:[`Ski Snow Forecast: Where It's Going to Snow This Week${end}`,`The US ski areas with the most snow in the forecast for the next 7 days, by region.`],
-  states:[`US Ski Areas by State: Snow Reports for All ${n}${end}`,`Every US ski area we could find with working lifts, state by state, each with its own snow report and forecast.`],
+  states:[`Skiing Snow Report by State: ${n} US Ski Areas${end}`,`A skiing snow report for every state with ski lifts, and for each of its ski areas: new snow, season totals and forecasts.`],
   how:[`How the Snow Report Works${end}`,'Where the snow totals and forecasts come from, how often they update and how close they are.'],
-  saved:[`Your Mountains${end}`,'The ski areas you saved.'],none:[`Page not found${end}`,'']}[k]||[`${NAME}: Snow Totals at ${n} US Ski Areas`,`See where the snow is coming down at ${n} US ski areas: new snow, season totals and forecasts, from the biggest resorts to the smallest hills.`]}
+  saved:[`Your Mountains${end}`,'The ski areas you saved.'],none:[`Page not found${end}`,'']}[k]||[`Ski Resort Snow Report for ${n} US Mountains${end}`,`A free skiing snow report for ${n} US ski resorts and hills. See where it's snowing now, new snow, season totals and the 7-day forecast for every mountain.`]}
 
 function drawResort(l){
  const s=snow(l),d=s.days||[],m=Math.max(...d.map(x=>x.snow),3),by3=R.filter(x=>x!==l).map(x=>[away(l,x),x]).sort((a,b)=>a[0]-b[0]).slice(0,3);
