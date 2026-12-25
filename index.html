@@ -294,7 +294,7 @@ const syncF=()=>{for(const k of['q','state','min','sort'])$('#'+k).value=F[k];sh
 const nsaved=()=>{const n=saved.filter(by).length;$('#nsaved').textContent=n?` (${n})`:''};
 function stamp(){
  const h=updated?(Date.now()-updated)/36e5:0,day=updated?updated.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
- $('#stamp').textContent=!updated?'':live&&Date.now()-live<15*6e4&&h<12?'Updated every 10 minutes':h<1?'Updated this hour':h<6?`Updated ${count(Math.floor(h),'hour')} ago`:`From ${day}`;$('#stamp2').textContent=updated?`${day}, your time.`:'The snow data didn\'t load.';
+ $('#stamp').textContent=!updated?'':live&&Date.now()-live<15*6e4&&h<12?'Live weather, every 10 minutes':h<1/30?'Updated just now':h<1?`Updated ${Math.floor(h*60)} minutes ago`:h<6?`Updated ${count(Math.floor(h),'hour')} ago`:`From ${day}`;$('#stamp2').textContent=updated?`${day}, your time.`:'The snow data didn\'t load.';
  const n=R.filter(l=>snow(l).snowing).length;$('#nowcount').textContent=updated?h<6?`Snowing at ${n} of ${R.length}`:`It was snowing at ${n} of ${R.length}`:''}
 function drawReel(){
  const t=top(l=>snow(l)[span],8),u=t.length?t:top(l=>snow(l).next72,8);$('#reelname').textContent=t.length||!updated?'Most new snow':'No new snow';
