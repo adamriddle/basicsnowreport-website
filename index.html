@@ -129,7 +129,7 @@ header .sub{width:clamp(190px,16vw,240px)}
 @media(max-width:820px){.mapbox{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.big a{grid-template-columns:2.1em minmax(0,1fr) auto;gap:2px 10px}.big .no{font-size:20px}.big .mute{grid-column:2/-1;grid-row:2;font-size:14px}.big i{grid-row:3;margin-top:6px}header .main{font-size:min(5.7vw,24px);gap:4px .5em}.week{grid-template-columns:minmax(0,1fr);gap:0}.week>div{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:0 12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.week .col{order:2;height:auto;margin:0;border:0;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:8px}.week .col i{height:18px!important;width:var(--w);border-radius:4px}.week .col b{font-size:20px;white-space:nowrap}.week .sky{display:none}.week .temps{order:3}.jobs a>:last-child{text-align:left}}
 </style></head><body>
-<header><nav class="main" aria-label="Main"><a class="name" href="#home" data-name></a><a href="#map">Map</a><a href="#resorts">Resorts</a><a href="#season">Season</a><a href="#next">Forecast</a></nav><nav class="sub" aria-label="More"><a href="#how">How it works</a><a href="#saved">Saved<span id="nsaved"></span></a></nav></header>
+<header><nav class="main" aria-label="Main"><a class="name" href="#home" data-name></a><a href="#map">Map</a><a href="#season">Season</a><a href="#resorts">Resorts</a><a href="#next">Forecast</a></nav><nav class="sub" aria-label="More"><a href="#how">How it works</a><a href="#saved">Saved<span id="nsaved"></span></a></nav></header>
 <main>
 <div id="v-home">
  <div class="hero"><h1 tabindex="-1">See where the snow is coming down</h1>
@@ -178,7 +178,7 @@ header .sub{width:clamp(190px,16vw,240px)}
 </div>
 <div id="v-page" hidden></div>
 </main>
-<footer><a class="name" href="#home" data-name></a><div><nav aria-label="Snow"><a href="#map">Map</a><a href="#resorts">Resorts</a><a href="#season">Season totals</a><a href="#next">Forecast</a></nav><nav aria-label="More"><a href="#saved">Saved</a><a href="#how">How it works</a></nav><p>Most snow amounts are estimates from NOAA and the National Weather Service, not the resorts' own counts. Other weather data by <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo.com</a>, CC BY 4.0. Check conditions and road closures before you travel.</p></div></footer>
+<footer><a class="name" href="#home" data-name></a><div><nav aria-label="Snow"><a href="#map">Map</a><a href="#season">Season totals</a><a href="#resorts">Resorts</a><a href="#next">Forecast</a></nav><nav aria-label="More"><a href="#saved">Saved</a><a href="#how">How it works</a></nav><p>Most snow amounts are estimates from NOAA and the National Weather Service, not the resorts' own counts. Other weather data by <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo.com</a>, CC BY 4.0. Check conditions and road closures before you travel.</p></div></footer>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
