@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # if a weather service is down, the site goes live with the snow it already shows
-      - run: node tools/update-snow.mjs || curl -fsSL http://www.basicsnowreport.com/snow.json -o snow.json
+      - run: node tools/update-snow.mjs || curl -fsSL https://www.basicsnowreport.com/snow.json -o snow.json
         env: {SNOCOUNTRY_KEY: '${{ secrets.SNOCOUNTRY_KEY }}'}
       - name: Keep what the next update needs
         run: |
