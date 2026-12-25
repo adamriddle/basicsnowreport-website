@@ -198,7 +198,7 @@ header .sub{width:clamp(190px,16vw,240px)}
 </div>
 <div id="v-page" hidden></div>
 </main>
-<footer><a class="name" href="/" data-name></a><div><nav aria-label="Snow"><a href="/#map">Map</a><a href="/season/">Season totals</a><a href="/#resorts">Resorts</a><a href="/forecast/">Forecast</a></nav><nav aria-label="More"><a href="/states/">Ski areas by state</a><a href="/saved/">Saved</a><a href="/how-it-works/">How it works</a></nav><p>Most snow amounts are estimates from NOAA and the National Weather Service, not the resorts' own counts. Other weather data by <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo.com</a>, CC BY 4.0. Check conditions and road closures before you travel.</p></div></footer>
+<footer><a class="name" href="/" data-name></a><div><nav aria-label="Snow"><a href="/#map">Map</a><a href="/season/">Season totals</a><a href="/#resorts">Resorts</a><a href="/forecast/">Forecast</a></nav><nav aria-label="More"><a href="/states/">Ski areas by state</a><a href="/saved/">Saved</a><a href="/how-it-works/">How it works</a><a href="/privacy/">Privacy</a></nav><p>Most snow amounts are estimates from NOAA and the National Weather Service, not the resorts' own counts. Other weather data by <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo.com</a>, CC BY 4.0. Check conditions and road closures before you travel.</p></div></footer>
 <script>{
 // a page other than the home page keeps the home page and "How it works" folded away in templates
 for(const t of document.querySelectorAll('template'))t.replaceWith(t.content);
@@ -208,7 +208,7 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('bsr-'+k))??d}catch
 const NAME='Basic Snow Report'; // the site's name, shown in the header and footer
 // every page has an address of its own. tools/build-pages.mjs writes a file for each one, so search engines can read it
 const SITE='https://www.basicsnowreport.com',slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const PAGES={home:'/',map:'/#map',resorts:'/#resorts',season:'/season/',h24:'/last-24-hours/',next24:'/next-24-hours/',next:'/forecast/',states:'/states/',how:'/how-it-works/',saved:'/saved/'};
+const PAGES={home:'/',map:'/#map',resorts:'/#resorts',season:'/season/',h24:'/last-24-hours/',next24:'/next-24-hours/',next:'/forecast/',states:'/states/',how:'/how-it-works/',privacy:'/privacy/',saved:'/saved/'};
 const url=k=>PAGES[k]||k.replace(/^(resort|state)-(.*)$/,'/$1s/$2/');
 const key=(p=location.pathname,h=location.hash)=>{if(p==='/'||p==='/index.html')return h.slice(1)||'home';const x=p.replace(/(index\.html|\/)$/,'')+'/',m=x.match(/^\/(resort|state)s\/([^/]+)\/$/);return m?m[1]+'-'+m[2]:Object.keys(PAGES).find(k=>PAGES[k]===x)||'none'};
 const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
@@ -476,6 +476,7 @@ function about(k){
   next:[`Ski Snow Forecast: Where It's Going to Snow This Week${end}`,`The US ski areas with the most snow in the forecast for the next 7 days, by region.`],
   states:[`Skiing Snow Report by State: ${n} US Ski Areas${end}`,`A skiing snow report for every state with ski lifts, and for each of its ski areas: new snow, season totals and forecasts.`],
   how:[`How the Snow Report Works${end}`,'Where the snow totals and forecasts come from, how often they update and how close they are.'],
+  privacy:[`Privacy${end}`,'What Basic Snow Report counts about visits, and what it never sees.'],
   saved:[`Your Mountains${end}`,'The ski areas you saved.'],none:[`Page not found${end}`,'']}[k]||[`Ski Resort Snow Report for ${n} US Mountains${end}`,`A free skiing snow report for ${n} US ski resorts and hills. See where it's snowing now, new snow, season totals and the 7-day forecast for every mountain.`]}
 
 function drawResort(l){
@@ -504,6 +505,14 @@ function drawSeason(k){
  const kind=k;for(const k of['region','state'])$('#sf-'+k).addEventListener('change',v=>{SF[k]=v.target.value;if(v.target.value)SF[k==='region'?'state':'region']='';drawSeason(kind);$('#sf-'+k).focus()})}
 const simple=(h,sub,items,none)=>P.innerHTML=`<div class="top"><h1 tabindex="-1">${h}</h1></div><div class="bar" style="margin-top:0"><p class="t mute">${sub}</p></div><div class="grid" style="margin-top:0">${items.length?mix(items):none}</div>`;
 const drawSaved=()=>simple('Your mountains','Most new snow first. Kept in this browser.',R.filter(l=>saved.includes(l.id)).sort(ORD.new),'<div class="empty"><h3>Nothing saved yet</h3><p>Tap the heart on any resort to keep it here.</p><a class="btn" href="/#resorts">Browse resorts</a></div>');
+const PRIVATE=[
+ ['What we count','How many people visit, which pages they look at, the city or region they are in, what kind of device they use, and the site or search that sent them here.'],
+ ['What we never see','Your name, your email address, your exact location or who you are.'],
+ ['Who does the counting','<a style="text-decoration:underline" href="https://policies.google.com/technologies/partner-sites">Google Analytics</a>. It keeps a cookie in your browser so that it can tell a new visit from a return one. We have turned off its advertising features. In Europe and the UK it runs without the cookie.'],
+ ['How to opt out','Block cookies for this site, or add <a style="text-decoration:underline" href="https://tools.google.com/dlpage/gaoptout">Google\'s opt-out</a> to your browser. Everything here still works.'],
+ ['Live weather','Your browser gets the temperature and wind straight from <a style="text-decoration:underline" href="https://open-meteo.com/en/terms">Open-Meteo</a>, which sees your internet address, as any website does.'],
+ ['Saved mountains','They stay in your browser and are never sent to us.']];
+const drawPrivacy=()=>P.innerHTML=`<div class="top"><h1 tabindex="-1">Privacy</h1></div><div class="bar" style="margin-top:0"><h2>Your visit</h2>${rows(PRIVATE)}</div>`;
 
 const jump=(id,b)=>$(id).scrollIntoView({behavior:b||'auto'});
 // the menu marks the page you're on, or on the home page the section you've scrolled to
@@ -536,7 +545,7 @@ addEventListener('popstate',v=>{old();route(false,v.state?.y)});
 const old=()=>{const h=location.pathname==='/'&&location.hash.slice(1);if(h&&(h==='how'||h==='saved'||h==='next'||h==='season'||h.startsWith('resort-'))){history.replaceState(history.state,'',url(h));scrollTo(0,0)}};
 function paint(h){
  const l=h.startsWith('resort-')&&by(h.slice(7)),t=stateOf(h);
- if(h==='saved')drawSaved();else if(h==='next')drawNext();else if(h in RANK)drawSeason(h);else if(l)drawResort(l);else if(t)drawState(t);else if(h==='states')drawStates();else simple('That page isn\'t here','It may have moved.','','<div class="empty"><a class="btn" href="/#resorts">Browse resorts</a></div>')}
+ if(h==='saved')drawSaved();else if(h==='privacy')drawPrivacy();else if(h==='next')drawNext();else if(h in RANK)drawSeason(h);else if(l)drawResort(l);else if(t)drawState(t);else if(h==='states')drawStates();else simple('That page isn\'t here','It may have moved.','','<div class="empty"><a class="btn" href="/#resorts">Browse resorts</a></div>')}
 
 document.addEventListener('click',v=>{const b=v.target.closest('button,a');if(!b)return;const t=b.dataset,h=b.getAttribute('href');
  if(h?.[0]==='/'&&!v.metaKey&&!v.ctrlKey&&!v.shiftKey&&!v.altKey){v.preventDefault();if(h===location.pathname+location.hash&&h.includes('#'))jump(h.slice(1)+'-top',smooth());else go(h)}

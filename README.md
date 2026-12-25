@@ -10,6 +10,8 @@ Served by GitHub Pages. Every push to `main`, and a timer every two hours, runs 
 - `CNAME` holds the web address. Don't delete it.
 - `googlea51bb0e2e1fb970e.html` proves to Google Search Console that the site is Adam's. Don't delete it either.
 
+Visits are counted with Google Analytics, in the "Basic Snow Report" property of Adam's account. `tools/build-pages.mjs` puts the counter on every page, and it only runs on www.basicsnowreport.com. `/privacy/` says what is counted, so keep the two in step.
+
 Where the snow comes from:
 
 - New snow and season totals: the resorts' own reports through SnoCountry, once a paid key is saved as the repository secret `SNOCOUNTRY_KEY`. Without it, NOAA's snowfall maps, and a weather model for Alaska.

@@ -41,6 +41,16 @@ let shell = swap(source, style[0], `<link rel="stylesheet" href="/site.css?${tag
 shell = swap(shell, script[0], `<script src="/site.js?${tag(script[1])}"></script>`);
 shell = shell.replace(/<meta name="claude:search"[^>]*>\n/, '').replace(/data-name><\/a>/g, `data-name>${site.NAME}</a>`);
 
+// Counts visits with Google Analytics, on the live address only. The number is in the Basic Snow Report site of Adam's Analytics
+// account. It counts the pages opened without a reload by itself. Its advertising features are off, and in Europe it keeps no cookie.
+const COUNTER = 'G-15NR96QHB4';
+const count = `<script>if(location.hostname==='www.basicsnowreport.com'){window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:${JSON.stringify('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB'.split(' '))}});
+gtag('js',new Date());gtag('config','${COUNTER}',{allow_google_signals:false,allow_ad_personalization_signals:false});
+document.head.appendChild(Object.assign(document.createElement('script'),{async:true,src:'https://www.googletagmanager.com/gtag/js?id=${COUNTER}'}))}</script>`;
+shell = swap(shell, '</head>', count + '</head>');
+
 function head(html, k, extra = '') {
   const [title, about] = site.about(k).map(esc), at = site.SITE + site.url(k);
   html = swap(html, /<title>.*?<\/title>/, `<title>${title}</title>`);
@@ -75,7 +85,7 @@ function write(k, extra) {
   }
   put(site.url(k).slice(1) + 'index.html', html);
 }
-const listed = ['season', 'h24', 'next24', 'next', 'states', 'how'];
+const listed = ['season', 'h24', 'next24', 'next', 'states', 'how', 'privacy'];
 for (const k of listed) write(k);
 write('saved', '\n<meta name="robots" content="noindex">');
 for (const t of site.STATES()) {
@@ -94,5 +104,5 @@ for (const l of resorts) {
 put('resorts/index.html', '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Resorts</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/#resorts"><a href="/#resorts">Resorts</a></html>');
 
 put('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.SITE}/sitemap.xml\n`);
-put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['home', ...listed].map(k => `<url><loc>${site.SITE}${site.url(k)}</loc>${k === 'how' ? '' : `<lastmod>${snow.updated}</lastmod>`}</url>`).join('\n')}\n</urlset>\n`);
+put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['home', ...listed].map(k => `<url><loc>${site.SITE}${site.url(k)}</loc>${k === 'how' || k === 'privacy' ? '' : `<lastmod>${snow.updated}</lastmod>`}</url>`).join('\n')}\n</urlset>\n`);
 console.log(`${listed.length + 1} pages for search engines, ${resorts.length} of them ski areas`);
