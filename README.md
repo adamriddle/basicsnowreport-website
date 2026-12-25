@@ -8,6 +8,7 @@ Served by GitHub Pages. Every push to `main`, and a timer every two hours, runs 
 - `map.json`: the US outline.
 - `snow.json`: the snow. `node tools/update-snow.mjs` makes it. It isn't kept in the repository.
 - `CNAME` holds the web address. Don't delete it.
+- `googlea51bb0e2e1fb970e.html` proves to Google Search Console that the site is Adam's. Don't delete it either.
 
 Where the snow comes from:
 
