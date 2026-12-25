@@ -78,9 +78,11 @@ for(let i=0;i<resorts.length;i+=40){
   // each hourly value is the snow of the hour that ends at its time
   const sum=(from,to)=>inch(h.time.reduce((s,t,n)=>t>now+from*3600&&t<=now+to*3600?s+(h.snowfall[n]||0):s,0));
   // from now on, each hour is the National Weather Service's where it has one
+  // whether the model that says if it's snowing now expects any until well after the next run
+  const soon=h.time.some((t,n)=>t>now-3600&&t<=now+4*3600&&h.snowfall[n]>0);
   const w=govt[r.id];if(w)h.time.forEach((t,n)=>{if(t>now&&w.has(t))h.snowfall[n]=w.get(t)});
   const day=t=>new Date((t+off)*1000).toISOString().slice(0,10),today=day(now);
-  out[r.id]={temp:round(c.temperature_2m),code:c.weather_code,snowing:c.snowfall>0,wind:round(c.wind_speed_10m),gust:round(c.wind_gusts_10m),
+  out[r.id]={temp:round(c.temperature_2m),code:c.weather_code,snowing:c.snowfall>0,...(soon&&{soon}),wind:round(c.wind_speed_10m),gust:round(c.wind_gusts_10m),
    h1:sum(-1,0),...behind(r,sum),next24:sum(0,24),next48:sum(0,48),next72:sum(0,72),nws:!!w,...(said[r.id]&&{said:said[r.id]}),
    days:d.time.map((t,n)=>({date:day(t),snow:inch(h.time.reduce((s,x,m)=>x>t&&x<=t+86400?s+(h.snowfall[m]||0):s,0)),hi:round(d.temperature_2m_max[n]),lo:round(d.temperature_2m_min[n]),code:d.weather_code[n]})).filter(x=>x.date>=today)}});
  await wait(1500);

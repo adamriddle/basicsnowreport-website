@@ -173,7 +173,7 @@ header .sub{width:clamp(190px,16vw,240px)}
   <div><dt>Alaska</dt><dd>NOAA's maps leave it out, so it uses a weather model until the resort's own number comes in.</dd></div>
   <div><dt>The forecast</dt><dd>The <a href="https://www.weather.gov/" style="text-decoration:underline">National Weather Service</a>, with <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo</a> for the days and places it doesn't cover. Open-Meteo also gives the temperature, the wind and whether it's snowing now.</dd></div>
   <div><dt>Before you drive</dt><dd>Check with the resort for open lifts and trails.</dd></div>
-  <div><dt>How often it updates</dt><dd>Temperature, wind, snowing now and the last hour refresh every 10 minutes while the page is open. Snow totals and the forecast are checked about every two hours, and NOAA issues new totals twice a day.</dd></div>
+  <div><dt>How often it updates</dt><dd>The temperature, the wind and whether it's snowing refresh every 10 minutes for the mountains on your screen. Snow totals and the forecast are checked about every two hours, and NOAA issues new totals twice a day.</dd></div>
   <div><dt>The last hour</dt><dd>A weather model's estimate, because nobody measures every mountain every hour. "Today" is the last 24 hours, the way resorts report it.</dd></div>
   <div><dt>Last full update</dt><dd id="stamp2"></dd></div></dl></div>
  <div class="bar" style="margin-top:30px"><h2>The ski areas</h2><dl>
@@ -230,7 +230,7 @@ const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C5 1
 const REGIONS=['Rockies','Sierra & California','Pacific Northwest','Southwest','Midwest','New England','New York & Mid-Atlantic','South','Alaska'];
 const MODES={now:['Snowing now',s=>s.snowing?Math.max(.1,s.next24):0],h24:['Last 24 hours',s=>s.h24],next72:['Next 3 days',s=>s.next72],d7:['Last 7 days',s=>s.d7],season:['This season',s=>s.season]};
 
-let R=[],S={},MAP={land:'',lines:''},updated=null,saved=get('saved',[]),F={q:'',state:'',min:'',sort:'new',region:'',now:false,soon:false},NF={region:'',days:7},SF={region:'',state:''},span='h24',live=null,shown=30,mode='h24',picked='';
+let R=[],S={},MAP={land:'',lines:''},updated=null,saved=get('saved',[]),F={q:'',state:'',min:'',sort:'new',region:'',now:false,soon:false},NF={region:'',days:7},SF={region:'',state:''},span='h24',shown=30,mode='h24',picked='';
 const snow=l=>S[l.id]||{},by=id=>R.find(l=>l.id===id),sum=(l,n=7)=>(snow(l).days||[]).slice(0,n).reduce((a,d)=>a+d.snow,0),
  // the next day or two are counted from this hour; longer spans are whole days
  week=(l,n=7)=>(n===1?snow(l).next24:n===2?snow(l).next48:null)??sum(l,n);
@@ -238,7 +238,7 @@ const dayName=(d,long)=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday
 const heart=l=>`<button class="save" data-save="${e(l.id)}" aria-pressed="${saved.includes(l.id)}" aria-label="Save ${e(l.name)}">${HEART}</button>`;
 // the menu beside "Most new snow": [choice, words under the amount]
 const SPANS={h1:['In the last hour','last hour'],h24:['Today','last 24 hours'],h48:['In the last 2 days','last 2 days'],h72:['In the last 3 days','last 3 days'],d7:['In the last week','last 7 days']};
-const cap=(l,k='h24')=>{const s=snow(l);return`<span class="cap"><span class="t">${e(l.name)}</span><span class="t">${inches(s[k])}</span><span class="mute">${e(place(l))}</span><span class="mute">${s[k]==null?'No reading':SPANS[k][1]}</span><span class="mute">${s.next72==null?'':`${long(s.next72)} in the next 3 days`}</span><span class="mute">${deg(s.temp)}</span></span>`};
+const cap=(l,k='h24')=>{const s=snow(l);return`<span class="cap"><span class="t">${e(l.name)}</span><span class="t">${inches(s[k])}</span><span class="mute">${e(place(l))}</span><span class="mute">${s[k]==null?'No reading':SPANS[k][1]}</span><span class="mute">${s.next72==null?'':`${long(s.next72)} in the next 3 days`}</span><span class="mute" data-temp="${e(l.id)}">${deg(s.temp)}</span></span>`};
 const flag=l=>snow(l).snowing?'<span class="now">Snowing now</span>':'';
 const card=l=>`<article class="card"><a href="/resorts/${e(l.id)}/">${poster(l)}${flag(l)}${cap(l)}</a>${heart(l)}</article>`;
 const best=(l,n=7)=>(snow(l).days||[]).slice(0,n).reduce((a,d)=>!a||d.snow>a.snow?d:a,null);
@@ -277,7 +277,7 @@ function tip(l,r){const t=$('#tip'),b=$('#us').getBoundingClientRect(),k=b.width
  const w=t.offsetWidth,h=t.offsetHeight,up=y-r*k-h-8;t.style.left=Math.max(0,Math.min(b.width-w,x-w/2))+'px';t.style.top=(up<-10?y+r*k+8:up)+'px'}
 for(const k of['mouseover','focusin'])$('#ranks').addEventListener(k,v=>light(v.target.closest('a')?.getAttribute('href').split('/')[2]));
 $('#ranks').addEventListener('mouseleave',()=>light());$('#ranks').addEventListener('focusout',()=>light());
-$('#us').addEventListener('pointermove',v=>{if(v.pointerType==='mouse'){light(near(v)?.id)}});
+$('#us').addEventListener('pointermove',v=>{if(v.pointerType==='mouse'){light(near(v)?.id);if(mode==='now')later()}});
 $('#us').addEventListener('pointerleave',v=>{if(v.pointerType==='mouse')light()});
 $('#us').addEventListener('click',v=>{const l=near(v);if(!l)return;if(v.pointerType==='mouse')go(url('resort-'+l.id));else light(l.id)});
 
@@ -294,7 +294,7 @@ const syncF=()=>{for(const k of['q','state','min','sort'])$('#'+k).value=F[k];sh
 const nsaved=()=>{const n=saved.filter(by).length;$('#nsaved').textContent=n?` (${n})`:''};
 function stamp(){
  const h=updated?(Date.now()-updated)/36e5:0,day=updated?updated.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
- $('#stamp').textContent=!updated?'':live&&Date.now()-live<15*6e4&&h<12?'Live weather, every 10 minutes':h<1/30?'Updated just now':h<1?`Updated ${Math.floor(h*60)} minutes ago`:h<6?`Updated ${count(Math.floor(h),'hour')} ago`:`From ${day}`;$('#stamp2').textContent=updated?`${day}, your time.`:'The snow data didn\'t load.';
+ $('#stamp').textContent=!updated?'':h<12&&isLive()?'Live weather, every 10 minutes':h<1/30?'Updated just now':h<1?`Updated ${Math.floor(h*60)} minutes ago`:h<6?`Updated ${count(Math.floor(h),'hour')} ago`:`From ${day}`;$('#stamp2').textContent=updated?`${day}, your time.`:'The snow data didn\'t load.';
  const n=R.filter(l=>snow(l).snowing).length;$('#nowcount').textContent=updated?h<6?`Snowing at ${n} of ${R.length}`:`It was snowing at ${n} of ${R.length}`:''}
 function drawReel(){
  const t=top(l=>snow(l)[span],8),u=t.length?t:top(l=>snow(l).next72,8);$('#reelname').textContent=t.length||!updated?'Most new snow':'No new snow';
@@ -397,6 +397,7 @@ function route(first,y){
  const [title]=about(h);document.title=title;$('[rel=canonical]').href=SITE+(home?'/':url(h));
  if(home||how)P.innerHTML='';else paint(h);here();
  if(y!=null)scrollTo(0,y);else if(h==='resorts'||h==='map')return jump(`#${h}-top`,!first&&onHome?smooth():'');else if(!first)scrollTo(0,0);
+ later();
  if(!first&&y==null)$(home?'#v-home h1':how?'#v-how h1':'#v-page h1')?.focus({preventScroll:true})}
 // moves to another page without loading it again, and remembers how far down this one was
 function go(to){history.scrollRestoration='manual';history.replaceState({y:scrollY},'');history.pushState(null,'',to);route()}
@@ -421,31 +422,57 @@ const walk=n=>$('#street').scrollBy({left:n*Math.max(240,$('#street').clientWidt
 $('#street').addEventListener('keydown',v=>{const n={ArrowLeft:-1,ArrowRight:1}[v.key];if(n){v.preventDefault();walk(n)}});
 
 const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()});
-// every 10 minutes the page asks Open-Meteo what it's doing right now, and picks up any new snow totals
-const TEN=6e5;let asked=0;
-const right=got=>{for(const[id,x]of got)if(S[id])Object.assign(S[id],x)};
+// Open-Meteo is free for 10,000 ski areas a day for each visitor, so the page only asks about the ones whose weather is
+// on screen, again every 10 minutes. For the map's count of where it's snowing, that is every one where snow is likely
+const TEN=6e5;let asked=0,wait=0,busy=false,settle=0,seen={};
+const right=()=>{for(const[id,{at,x}]of Object.entries(seen))if(S[id]&&at>+updated)Object.assign(S[id],x)};
+const inView=x=>{const b=x.getBoundingClientRect();return b.width>0&&b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth};
+const recent=(id,ms)=>seen[id]?.at>Date.now()-ms;
+const onScreen=()=>{const a=$$('[data-temp]').filter(x=>inView(x.closest('a'))).map(x=>x.dataset.temp),h=key();
+ if(h.startsWith('resort-'))a.push(h.slice(7));if(mode==='now'&&picked&&inView($('#us')))a.push(picked);return a.filter(id=>S[id]&&by(id))};
+const likely=()=>!$('#v-home').hidden&&(F.now||span==='h1'||inView($('#nowcount'))||inView($('#us')))?R.filter(l=>snow(l).snowing||snow(l).soon).map(l=>l.id):[];
+// the words by the page's first row say the weather is live only when every reading showing in that row is
+const isLive=()=>{const a=$$('#street [data-temp]'),b=a.filter(x=>inView(x.closest('a')));return a.length>0&&(b.length?b:a.slice(0,1)).every(x=>recent(x.dataset.temp,15*6e4))};
 async function ask(list){
  const u='https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:list.map(l=>l.lat).join(),longitude:list.map(l=>l.lon).join(),elevation:list.map(l=>Math.round((l.summit-l.vert/2)*.3048)).join(),current:'temperature_2m,snowfall,weather_code,wind_speed_10m,wind_gusts_10m',minutely_15:'snowfall',past_minutely_15:'5',forecast_minutely_15:'1',timeformat:'unixtime',temperature_unit:'fahrenheit',wind_speed_unit:'mph'});
- const a=await fetch(u);if(!a.ok)throw Error('Open-Meteo '+a.status);const g=await a.json();if(g.length!==list.length)throw Error('Open-Meteo sent too few');
+ const a=await fetch(u);if(!a.ok)throw Error('Open-Meteo '+a.status);const g=[].concat(await a.json());if(g.length!==list.length)throw Error('Open-Meteo sent too few');
  return g.map((x,i)=>{const c=x.current,m=x.minutely_15;return[list[i].id,{temp:Math.round(c.temperature_2m),code:c.weather_code,snowing:c.snowfall>0,wind:Math.round(c.wind_speed_10m),gust:Math.round(c.wind_gusts_10m),
   h1:Math.round(m.time.reduce((s,t,n)=>t>c.time-3600&&t<=c.time?s+(m.snowfall[n]||0):s,0)/2.54*10)/10}]})}
-async function refresh(again){
- if(document.hidden||!R.length||!updated||Date.now()-asked<TEN-5e3)return;asked=Date.now();
- if(again)try{take(await load('/snow.json'))}catch{}
- try{const got=[];for(let i=0;i<R.length;i+=100)got.push(...await ask(R.slice(i,i+100)));right(got);live=Date.now();put('live',{at:live,got})}catch{}
- const x=$('#street').scrollLeft;drawHome();$('#street').scrollLeft=x;
- if(!P.hidden&&!['SELECT','BUTTON','A'].includes(document.activeElement?.tagName))paint(key())}
+// puts new readings where they show, without redrawing the page under the reader
+const idle=()=>!['SELECT','BUTTON','A'].includes(document.activeElement?.tagName);
+function show(ids){
+ for(const id of ids)$$(`[data-temp="${CSS.escape(id)}"]`).forEach(x=>{const l=by(id),a=x.closest('a');x.textContent=deg(snow(l).temp);a.querySelector('.now')?.remove();a.querySelector('.cap').insertAdjacentHTML('beforebegin',flag(l))});
+ if(span==='h1'&&ids.length){const x=$('#street').scrollLeft;drawReel();$('#street').scrollLeft=x}
+ if(mode==='now'&&ids.length){if($('#tip').hidden)drawMap();else if(ids.includes(picked))light(picked)}
+ if(key().startsWith('resort-')&&ids.includes(key().slice(7))&&idle())paint(key());
+ stamp()}
+async function live(){
+ if(document.hidden||busy||!updated||!R.length||Date.now()<wait)return;
+ const need=[...new Set([...onScreen(),...likely()])].filter(id=>!recent(id,TEN-5e3)).map(by);if(!need.length)return stamp();
+ busy=true;const done=[];
+ try{for(let i=0;i<need.length;i+=100)for(const[id,x]of await ask(need.slice(i,i+100))){seen[id]={at:Date.now(),x};done.push(id)}}
+ catch(x){wait=Date.now()+(/429/.test(x.message)?TEN:6e4)}
+ busy=false;right();put('live',Object.fromEntries(Object.entries(seen).filter(([id])=>recent(id,TEN))));show(done);if(done.length)later()}
+// waits for a scroll, a tap or a pointer to settle
+function later(){clearTimeout(settle);settle=setTimeout(live,300)}
+addEventListener('scroll',later,{passive:true,capture:true});addEventListener('resize',later);for(const k of['click','input'])document.addEventListener(k,later);
+async function refresh(){
+ if(document.hidden)return;
+ if(R.length&&updated&&Date.now()-asked>=TEN-5e3){asked=Date.now();
+  try{const was=+updated;take(await load('/snow.json'));right();
+   if(+updated!==was){const x=$('#street').scrollLeft;drawHome();$('#street').scrollLeft=x;if(!P.hidden&&idle())paint(key())}}catch{}}
+ live()}
 const take=w=>{S=w.resorts;updated=new Date(w.updated);ranked=R.filter(l=>snow(l).season!=null).sort((a,b)=>snow(b).season-snow(a).season||a.rank-b.rank)};
-setInterval(()=>{stamp();refresh(true)},6e4);document.addEventListener('visibilitychange',()=>refresh(true));
+setInterval(()=>{stamp();refresh()},6e4);document.addEventListener('visibilitychange',refresh);
 async function start(){
  $$('[data-name]').forEach(x=>x.textContent=NAME);
  const [r,m,w]=await Promise.allSettled([load('/resorts.json'),load('/map.json'),load('/snow.json')]);
  if(r.status==='fulfilled')R=r.value;if(m.status==='fulfilled')MAP=m.value;if(w.status==='fulfilled')take(w.value);
- // a reading from the last 10 minutes is kept in the browser, so opening the page again doesn't spend another one
- const kept=get('live',null);if(kept?.got?.length===R.length&&Date.now()-kept.at<TEN&&kept.at>+updated){right(kept.got);asked=live=kept.at}
+ // readings are kept in the browser, so opening the page again doesn't ask for them twice
+ asked=Date.now();for(const[id,x]of Object.entries(get('live',null)||{}))if(S[id]&&x?.x&&x.at<=Date.now())seen[id]=x;right();
  drawHome();
  if(!updated||!R.length)$('.hero .bar').insertAdjacentHTML('afterend','<p class="note">The snow didn\'t load. Reload the page to try again.</p>');
- old();route(true);refresh()}
+ old();route(true);live()}
 // tools/build-pages.mjs runs this same script to write the pages; in a browser it just starts
 if(window.building)window.building({fill:(r,m,w)=>{R=r;MAP=m;take(w)},drawHome,paint,about,url,slug,STATES,by,NAME,SITE});else start();
 }</script>
