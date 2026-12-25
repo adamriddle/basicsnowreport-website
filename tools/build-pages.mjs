@@ -86,7 +86,7 @@ for (const t of site.STATES()) {
 for (const l of resorts) {
   const k = 'resort-' + l.id;
   write(k, facts({'@context': 'https://schema.org', '@graph': [
-    {'@type': 'SkiResort', name: l.name, address: {'@type': 'PostalAddress', addressLocality: l.town, addressRegion: l.state, addressCountry: 'US'}, geo: {'@type': 'GeoCoordinates', latitude: l.lat, longitude: l.lon}},
+    {'@type': 'SkiResort', name: l.name, ...(l.site && {sameAs: l.site}), address: {'@type': 'PostalAddress', addressLocality: l.town, addressRegion: l.state, addressCountry: 'US'}, geo: {'@type': 'GeoCoordinates', latitude: l.lat, longitude: l.lon}},
     crumbs([['Ski areas by state', 'states'], [l.state, 'state-' + site.slug(l.state)], [l.name, k]])]}));
   listed.push(k);
 }

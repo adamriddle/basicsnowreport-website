@@ -1,6 +1,7 @@
 """Builds resorts.json: every US ski area that is open to the public and running lifts.
 The 200 biggest by size (vertical feet x skiable acres) come from resort-sources.json, which holds one record
 per ski area with every published coordinate matched to it. The rest are in more-areas.json, ready to use.
+websites.json holds each ski area's own website, where one is known.
 Run it with: python3 tools/build_resorts.py tools/resort-sources.json tools/map-positions.json resorts.json"""
 import json,sys,os,statistics as st
 R=json.load(open(sys.argv[1]));PROJ=json.load(open(sys.argv[2])) if len(sys.argv)>3 else {}
@@ -249,6 +250,7 @@ O.sort(key=lambda x:-x['k']);print(len(O),'candidates; dropped:',[o['name'] for 
 # The rest, biggest first. Many publish no acreage: those are ordered by their vertical drop and a typical acreage for it.
 MORE=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'more-areas.json')))
 MORE.sort(key=lambda x:-x['vert']*(x['acres'] or x['vert']*.15));O+=[dict(x,k=0) for x in MORE]
+SITES=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'websites.json')))
 ids=set()
 for i,o in enumerate(O):
     s=slug(o['name'])
@@ -256,4 +258,6 @@ for i,o in enumerate(O):
     assert s not in ids;ids.add(s);del o['k'];o.update(id=s,rank=i+1,region=region[o['state']])
     if s in PROJ:o['x'],o['y']=PROJ[s]
     else:print('no map position:',s)
+    if s in SITES:o['site']=SITES[s]
+print('website without a ski area:',set(SITES)-ids)
 json.dump(O,open(sys.argv[-1],'w'),indent=0,ensure_ascii=False)

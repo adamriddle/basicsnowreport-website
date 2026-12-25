@@ -4,7 +4,7 @@ Served by GitHub Pages. Every push to `main`, and a timer every two hours, runs 
 
 `index.html` is the source of the whole site, with the site's name near the top of its script. `node tools/build-pages.mjs` turns it into `_site`: the home page plus a page with its own address, title and snow for each ski area (`/resorts/vail/`), state (`/states/colorado/`) and ranking, and the sitemap for search engines. To look at the site, run that and serve `_site`; `index.html` on its own only shows the home page. The titles and descriptions search engines show are in `about()`. The style is copied from Basic Home Services, which this project never changes.
 
-- `resorts.json`: 481 ski areas, every one we could find with working lifts, by vertical drop times skiable acres. `tools/build_resorts.py` makes it, from `tools/resort-sources.json` (the 200 biggest) and `tools/more-areas.json` (the rest). An `access` there marks one the public can't ski. To add or drop a small ski area, edit `tools/more-areas.json`, and give a new one its place on the map in `tools/map-positions.json`.
+- `resorts.json`: 481 ski areas, every one we could find with working lifts, by vertical drop times skiable acres. `tools/build_resorts.py` makes it, from `tools/resort-sources.json` (the 200 biggest) and `tools/more-areas.json` (the rest). An `access` there marks one the public can't ski. To add or drop a small ski area, edit `tools/more-areas.json`, and give a new one its place on the map in `tools/map-positions.json`. `tools/websites.json` holds each area's own website, which its name links to on its page; an area that isn't in it gets a plain name.
 - `map.json`: the US outline.
 - `snow.json`: the snow. `node tools/update-snow.mjs` makes it. It isn't kept in the repository.
 - `CNAME` holds the web address. Don't delete it.
@@ -18,6 +18,6 @@ Where the snow comes from:
 - Temperature, wind and "snowing now": Open-Meteo (CC BY 4.0). Its free service is for non-commercial sites only: ads or subscriptions need a paid plan.
 - Temperature, wind, snowing now and the last hour are refreshed in the visitor's browser every 10 minutes, straight from Open-Meteo. The free limit is 10,000 calls a day for each address and one refresh is 481, so the workflow could not do this itself, and it runs every two hours for the same reason.
 
-Names, places and elevations of the smaller ski areas come from OpenSkiMap and OpenSkiStats, which are built from OpenStreetMap: © OpenStreetMap contributors, under the Open Database License (ODbL) 1.0. `tools/more-areas.json` is available under that same license.
+Names, places and elevations of the smaller ski areas, and most of the websites, come from OpenSkiMap and OpenSkiStats, which are built from OpenStreetMap: © OpenStreetMap contributors, under the Open Database License (ODbL) 1.0. `tools/more-areas.json` and `tools/websites.json` are available under that same license.
 
 Host Grotesk and Inter Tight are used under the SIL Open Font License (`fonts/OFL.txt`, `fonts/OFL-inter-tight.txt`).

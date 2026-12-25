@@ -12,7 +12,8 @@
 "rank": 1,
 "region": "Rockies",
 "x": 254.6,
-"y": 135.3
+"y": 135.3,
+"site": "https://bigskyresort.com"
 },
 {
 "name": "Park City",
@@ -27,7 +28,8 @@
 "rank": 2,
 "region": "Rockies",
 "x": 234.5,
-"y": 238.8
+"y": 238.8,
+"site": "https://parkcitymountain.com/"
 },
 {
 "name": "Vail",
@@ -42,7 +44,8 @@
 "rank": 3,
 "region": "Rockies",
 "x": 318.8,
-"y": 273.7
+"y": 273.7,
+"site": "https://www.vail.com"
 },
 {
 "name": "Palisades Tahoe",
@@ -57,7 +60,8 @@
 "rank": 4,
 "region": "Sierra & California",
 "x": 80.1,
-"y": 240.2
+"y": 240.2,
+"site": "https://www.palisadestahoe.com"
 },
 {
 "name": "Heavenly",
@@ -72,7 +76,8 @@
 "rank": 5,
 "region": "Sierra & California",
 "x": 84,
-"y": 247.2
+"y": 247.2,
+"site": "https://www.skiheavenly.com/"
 },
 {
 "name": "Snowmass",
@@ -87,7 +92,8 @@
 "rank": 6,
 "region": "Rockies",
 "x": 307.7,
-"y": 282.9
+"y": 282.9,
+"site": "https://www.aspensnowmass.com/four-mountains/snowmass"
 },
 {
 "name": "Mt. Bachelor",
@@ -102,7 +108,8 @@
 "rank": 7,
 "region": "Pacific Northwest",
 "x": 85.3,
-"y": 128.1
+"y": 128.1,
+"site": "https://www.mtbachelor.com/"
 },
 {
 "name": "Deer Valley",
@@ -117,7 +124,8 @@
 "rank": 8,
 "region": "Rockies",
 "x": 234.7,
-"y": 239.5
+"y": 239.5,
+"site": "https://www.deervalley.com/"
 },
 {
 "name": "Powder Mountain",
@@ -132,7 +140,8 @@
 "rank": 9,
 "region": "Rockies",
 "x": 232.7,
-"y": 221.6
+"y": 221.6,
+"site": "https://powdermountain.com/"
 },
 {
 "name": "Steamboat",
@@ -147,7 +156,8 @@
 "rank": 10,
 "region": "Rockies",
 "x": 313.4,
-"y": 254
+"y": 254,
+"site": "https://www.steamboat.com/"
 },
 {
 "name": "Mammoth Mountain",
@@ -162,7 +172,8 @@
 "rank": 11,
 "region": "Sierra & California",
 "x": 92.7,
-"y": 279.8
+"y": 279.8,
+"site": "https://www.mammothmountain.com/"
 },
 {
 "name": "Jackson Hole",
@@ -177,7 +188,8 @@
 "rank": 12,
 "region": "Rockies",
 "x": 256.4,
-"y": 174.4
+"y": 174.4,
+"site": "https://www.jacksonhole.com"
 },
 {
 "name": "Breckenridge",
@@ -192,7 +204,8 @@
 "rank": 13,
 "region": "Rockies",
 "x": 324,
-"y": 277.9
+"y": 277.9,
+"site": "https://www.breckenridge.com/"
 },
 {
 "name": "Keystone",
@@ -207,7 +220,8 @@
 "rank": 14,
 "region": "Rockies",
 "x": 326,
-"y": 275.3
+"y": 275.3,
+"site": "https://www.keystoneresort.com/"
 },
 {
 "name": "Winter Park",
@@ -222,7 +236,8 @@
 "rank": 15,
 "region": "Rockies",
 "x": 329.9,
-"y": 269.1
+"y": 269.1,
+"site": "https://www.winterparkresort.com"
 },
 {
 "name": "Telluride",
@@ -237,7 +252,8 @@
 "rank": 16,
 "region": "Rockies",
 "x": 288.7,
-"y": 309.5
+"y": 309.5,
+"site": "https://tellurideskiresort.com"
 },
 {
 "name": "Snowbasin",
@@ -252,7 +268,8 @@
 "rank": 17,
 "region": "Rockies",
 "x": 230.8,
-"y": 225.1
+"y": 225.1,
+"site": "https://www.snowbasin.com/"
 },
 {
 "name": "Snowbird",
@@ -267,7 +284,8 @@
 "rank": 18,
 "region": "Rockies",
 "x": 231.8,
-"y": 239.9
+"y": 239.9,
+"site": "https://www.snowbird.com/"
 },
 {
 "name": "Crystal Mountain",
@@ -282,7 +300,8 @@
 "rank": 19,
 "region": "Pacific Northwest",
 "x": 105.6,
-"y": 64.1
+"y": 64.1,
+"site": "https://www.crystalmountainresort.com/"
 },
 {
 "name": "Northstar",
@@ -297,7 +316,8 @@
 "rank": 20,
 "region": "Sierra & California",
 "x": 82.5,
-"y": 238.2
+"y": 238.2,
+"site": "https://www.northstarcalifornia.com/"
 },
 {
 "name": "Whitefish Mountain Resort",
@@ -312,7 +332,8 @@
 "rank": 21,
 "region": "Rockies",
 "x": 220.8,
-"y": 55.6
+"y": 55.6,
+"site": "https://skiwhitefish.com"
 },
 {
 "name": "Sun Valley",
@@ -327,7 +348,8 @@
 "rank": 22,
 "region": "Rockies",
 "x": 200.1,
-"y": 162
+"y": 162,
+"site": "https://www.sunvalley.com/"
 },
 {
 "name": "Schweitzer",
@@ -342,7 +364,8 @@
 "rank": 23,
 "region": "Rockies",
 "x": 186.6,
-"y": 51.1
+"y": 51.1,
+"site": "https://www.schweitzer.com/"
 },
 {
 "name": "Copper Mountain",
@@ -357,7 +380,8 @@
 "rank": 24,
 "region": "Rockies",
 "x": 322.3,
-"y": 277.3
+"y": 277.3,
+"site": "https://www.coppercolorado.com/"
 },
 {
 "name": "Alta",
@@ -372,7 +396,8 @@
 "rank": 25,
 "region": "Rockies",
 "x": 232.1,
-"y": 239.9
+"y": 239.9,
+"site": "https://www.alta.com/"
 },
 {
 "name": "Beaver Creek",
@@ -387,7 +412,8 @@
 "rank": 26,
 "region": "Rockies",
 "x": 316.3,
-"y": 274.3
+"y": 274.3,
+"site": "https://www.beavercreek.com/"
 },
 {
 "name": "Mt. Hood Meadows",
@@ -402,7 +428,8 @@
 "rank": 27,
 "region": "Pacific Northwest",
 "x": 93.8,
-"y": 98.7
+"y": 98.7,
+"site": "https://www.skihood.com/"
 },
 {
 "name": "Grand Targhee",
@@ -417,7 +444,8 @@
 "rank": 28,
 "region": "Rockies",
 "x": 255,
-"y": 169.5
+"y": 169.5,
+"site": "https://www.grandtarghee.com/"
 },
 {
 "name": "Discovery",
@@ -432,7 +460,8 @@
 "rank": 29,
 "region": "Rockies",
 "x": 228.4,
-"y": 108.2
+"y": 108.2,
+"site": "https://www.skidiscovery.com/"
 },
 {
 "name": "Silverton Mountain",
@@ -447,7 +476,8 @@
 "rank": 30,
 "region": "Rockies",
 "x": 291.7,
-"y": 311.1
+"y": 311.1,
+"site": "https://www.silvertonmountain.com/"
 },
 {
 "name": "Timberline Lodge",
@@ -462,7 +492,8 @@
 "rank": 31,
 "region": "Pacific Northwest",
 "x": 93.1,
-"y": 98.5
+"y": 98.5,
+"site": "https://www.timberlinelodge.com/"
 },
 {
 "name": "Bridger Bowl",
@@ -477,7 +508,8 @@
 "rank": 32,
 "region": "Rockies",
 "x": 263.2,
-"y": 124.1
+"y": 124.1,
+"site": "https://bridgerbowl.com"
 },
 {
 "name": "Crested Butte",
@@ -492,7 +524,8 @@
 "rank": 33,
 "region": "Rockies",
 "x": 306.7,
-"y": 289.4
+"y": 289.4,
+"site": "https://www.skicb.com/"
 },
 {
 "name": "Bogus Basin",
@@ -507,7 +540,8 @@
 "rank": 34,
 "region": "Rockies",
 "x": 172.4,
-"y": 154.7
+"y": 154.7,
+"site": "https://bogusbasin.org"
 },
 {
 "name": "Killington",
@@ -522,7 +556,8 @@
 "rank": 35,
 "region": "New England",
 "x": 873.6,
-"y": 146.3
+"y": 146.3,
+"site": "https://www.killington.com/"
 },
 {
 "name": "Kirkwood",
@@ -537,7 +572,8 @@
 "rank": 36,
 "region": "Sierra & California",
 "x": 80.3,
-"y": 252.2
+"y": 252.2,
+"site": "https://www.kirkwood.com/"
 },
 {
 "name": "Mission Ridge",
@@ -552,7 +588,8 @@
 "rank": 37,
 "region": "Pacific Northwest",
 "x": 124.7,
-"y": 60.8
+"y": 60.8,
+"site": "https://missionridge.com"
 },
 {
 "name": "Sierra-at-Tahoe",
@@ -567,7 +604,8 @@
 "rank": 38,
 "region": "Sierra & California",
 "x": 80.8,
-"y": 249.6
+"y": 249.6,
+"site": "https://www.sierraattahoe.com/"
 },
 {
 "name": "49 Degrees North",
@@ -582,7 +620,8 @@
 "rank": 39,
 "region": "Pacific Northwest",
 "x": 172.3,
-"y": 49.4
+"y": 49.4,
+"site": "https://www.ski49n.com"
 },
 {
 "name": "Taos",
@@ -597,7 +636,8 @@
 "rank": 40,
 "region": "Southwest",
 "x": 327.8,
-"y": 344.8
+"y": 344.8,
+"site": "https://www.skitaos.com/"
 },
 {
 "name": "Alyeska",
@@ -612,7 +652,8 @@
 "rank": 41,
 "region": "Alaska",
 "x": 115.5,
-"y": 546.1
+"y": 546.1,
+"site": "https://www.alyeskaresort.com/"
 },
 {
 "name": "Loveland",
@@ -627,7 +668,8 @@
 "rank": 42,
 "region": "Rockies",
 "x": 327.1,
-"y": 273.7
+"y": 273.7,
+"site": "https://www.skiloveland.com/"
 },
 {
 "name": "Red Lodge Mountain",
@@ -642,7 +684,8 @@
 "rank": 43,
 "region": "Rockies",
 "x": 285.7,
-"y": 141.9
+"y": 141.9,
+"site": "https://www.redlodgemountain.com/"
 },
 {
 "name": "June Mountain",
@@ -657,7 +700,8 @@
 "rank": 44,
 "region": "Sierra & California",
 "x": 91.9,
-"y": 276.8
+"y": 276.8,
+"site": "https://www.junemountain.com/"
 },
 {
 "name": "Aspen Highlands",
@@ -672,7 +716,8 @@
 "rank": 45,
 "region": "Rockies",
 "x": 309.1,
-"y": 283.5
+"y": 283.5,
+"site": "https://www.aspensnowmass.com/four-mountains/aspen-highlands"
 },
 {
 "name": "Arapahoe Basin",
@@ -687,7 +732,8 @@
 "rank": 46,
 "region": "Rockies",
 "x": 327.5,
-"y": 274.6
+"y": 274.6,
+"site": "https://www.arapahoebasin.com/"
 },
 {
 "name": "Silver Mountain",
@@ -702,7 +748,8 @@
 "rank": 47,
 "region": "Rockies",
 "x": 189.9,
-"y": 70.9
+"y": 70.9,
+"site": "https://www.silvermt.com/"
 },
 {
 "name": "Sugarloaf",
@@ -717,7 +764,8 @@
 "rank": 48,
 "region": "New England",
 "x": 904.2,
-"y": 104.7
+"y": 104.7,
+"site": "https://www.sugarloaf.com/"
 },
 {
 "name": "Brundage Mountain",
@@ -732,7 +780,8 @@
 "rank": 49,
 "region": "Rockies",
 "x": 177.5,
-"y": 126.9
+"y": 126.9,
+"site": "https://brundage.com/"
 },
 {
 "name": "Mt. Spokane",
@@ -747,7 +796,8 @@
 "rank": 50,
 "region": "Pacific Northwest",
 "x": 177.3,
-"y": 59.3
+"y": 59.3,
+"site": "https://www.mtspokane.com/"
 },
 {
 "name": "Purgatory",
@@ -762,7 +812,8 @@
 "rank": 51,
 "region": "Rockies",
 "x": 288.4,
-"y": 316.5
+"y": 316.5,
+"site": "https://www.purgatory.ski/"
 },
 {
 "name": "Lost Trail Powder Mountain",
@@ -777,7 +828,8 @@
 "rank": 52,
 "region": "Rockies",
 "x": 215,
-"y": 118.6
+"y": 118.6,
+"site": "https://losttrail.com/"
 },
 {
 "name": "Bear Valley",
@@ -792,7 +844,8 @@
 "rank": 53,
 "region": "Sierra & California",
 "x": 79.7,
-"y": 257.3
+"y": 257.3,
+"site": "https://www.bearvalley.com/"
 },
 {
 "name": "Solitude",
@@ -807,7 +860,8 @@
 "rank": 54,
 "region": "Rockies",
 "x": 232.9,
-"y": 239.2
+"y": 239.2,
+"site": "https://solitudemountain.com/"
 },
 {
 "name": "White Pass",
@@ -822,7 +876,8 @@
 "rank": 55,
 "region": "Pacific Northwest",
 "x": 105.8,
-"y": 71.3
+"y": 71.3,
+"site": "https://www.skiwhitepass.com"
 },
 {
 "name": "Tamarack",
@@ -837,7 +892,8 @@
 "rank": 56,
 "region": "Rockies",
 "x": 176.4,
-"y": 134.4
+"y": 134.4,
+"site": "https://tamarackidaho.com"
 },
 {
 "name": "Aspen Mountain",
@@ -852,7 +908,8 @@
 "rank": 57,
 "region": "Rockies",
 "x": 309.9,
-"y": 283.6
+"y": 283.6,
+"site": "https://www.aspensnowmass.com/four-mountains/aspen-mountain"
 },
 {
 "name": "Powderhorn",
@@ -867,7 +924,8 @@
 "rank": 58,
 "region": "Rockies",
 "x": 286.6,
-"y": 283
+"y": 283,
+"site": "https://www.powderhorn.com/"
 },
 {
 "name": "Smugglers' Notch",
@@ -882,7 +940,8 @@
 "rank": 59,
 "region": "New England",
 "x": 868.5,
-"y": 125
+"y": 125,
+"site": "https://www.smuggs.com/"
 },
 {
 "name": "Wolf Creek",
@@ -897,7 +956,8 @@
 "rank": 60,
 "region": "Rockies",
 "x": 306,
-"y": 322.2
+"y": 322.2,
+"site": "https://wolfcreekski.com/"
 },
 {
 "name": "Great Divide",
@@ -912,7 +972,8 @@
 "rank": 61,
 "region": "Rockies",
 "x": 244.8,
-"y": 99.7
+"y": 99.7,
+"site": "https://www.skigd.com/"
 },
 {
 "name": "Sugar Bowl",
@@ -927,7 +988,8 @@
 "rank": 62,
 "region": "Sierra & California",
 "x": 79.5,
-"y": 237.3
+"y": 237.3,
+"site": "https://www.sugarbowl.com/"
 },
 {
 "name": "Montana Snowbowl",
@@ -942,7 +1004,8 @@
 "rank": 63,
 "region": "Rockies",
 "x": 220,
-"y": 89.1
+"y": 89.1,
+"site": "https://www.montanasnowbowl.com/"
 },
 {
 "name": "Pebble Creek",
@@ -957,7 +1020,8 @@
 "rank": 64,
 "region": "Rockies",
 "x": 231.8,
-"y": 189
+"y": 189,
+"site": "https://www.pebblecreekskiarea.com/"
 },
 {
 "name": "China Peak",
@@ -972,7 +1036,8 @@
 "rank": 65,
 "region": "Sierra & California",
 "x": 87.7,
-"y": 288.3
+"y": 288.3,
+"site": "https://www.skichinapeak.com/"
 },
 {
 "name": "Mt. Rose",
@@ -987,7 +1052,8 @@
 "rank": 66,
 "region": "Sierra & California",
 "x": 87.1,
-"y": 238.7
+"y": 238.7,
+"site": "https://skirose.com/"
 },
 {
 "name": "Homewood",
@@ -1002,7 +1068,8 @@
 "rank": 67,
 "region": "Sierra & California",
 "x": 80.9,
-"y": 243
+"y": 243,
+"site": "https://www.skihomewood.com/"
 },
 {
 "name": "Summit at Snoqualmie",
@@ -1017,7 +1084,8 @@
 "rank": 68,
 "region": "Pacific Northwest",
 "x": 110.2,
-"y": 54
+"y": 54,
+"site": "https://www.summitatsnoqualmie.com/"
 },
 {
 "name": "Sunday River",
@@ -1032,7 +1100,8 @@
 "rank": 69,
 "region": "New England",
 "x": 899.3,
-"y": 119.7
+"y": 119.7,
+"site": "https://www.sundayriver.com/"
 },
 {
 "name": "Stevens Pass",
@@ -1047,7 +1116,8 @@
 "rank": 70,
 "region": "Pacific Northwest",
 "x": 112.9,
-"y": 47.3
+"y": 47.3,
+"site": "https://www.stevenspass.com/"
 },
 {
 "name": "Alpental",
@@ -1062,7 +1132,8 @@
 "rank": 71,
 "region": "Pacific Northwest",
 "x": 110.2,
-"y": 54.8
+"y": 54.8,
+"site": "https://summitatsnoqualmie.com/"
 },
 {
 "name": "Brighton",
@@ -1077,7 +1148,8 @@
 "rank": 72,
 "region": "Rockies",
 "x": 233,
-"y": 239.3
+"y": 239.3,
+"site": "https://brightonresort.com/"
 },
 {
 "name": "Arizona Snowbowl",
@@ -1092,7 +1164,8 @@
 "rank": 73,
 "region": "Southwest",
 "x": 211.1,
-"y": 358.5
+"y": 358.5,
+"site": "https://www.snowbowl.ski/"
 },
 {
 "name": "Soldier Mountain",
@@ -1107,7 +1180,8 @@
 "rank": 74,
 "region": "Rockies",
 "x": 191.5,
-"y": 165.2
+"y": 165.2,
+"site": "https://soldiermountain.com"
 },
 {
 "name": "Sugarbush",
@@ -1122,7 +1196,8 @@
 "rank": 75,
 "region": "New England",
 "x": 869.5,
-"y": 135.4
+"y": 135.4,
+"site": "https://www.sugarbush.com/"
 },
 {
 "name": "Mt. Baker",
@@ -1137,7 +1212,8 @@
 "rank": 76,
 "region": "Pacific Northwest",
 "x": 115,
-"y": 22
+"y": 22,
+"site": "https://www.mtbaker.us/"
 },
 {
 "name": "Okemo",
@@ -1152,7 +1228,8 @@
 "rank": 77,
 "region": "New England",
 "x": 876.2,
-"y": 151
+"y": 151,
+"site": "https://www.okemo.com"
 },
 {
 "name": "Sunrise Park",
@@ -1167,7 +1244,8 @@
 "rank": 78,
 "region": "Southwest",
 "x": 245.6,
-"y": 395.1
+"y": 395.1,
+"site": "https://www.sunriseskiparkaz.com/"
 },
 {
 "name": "Blacktail Mountain",
@@ -1182,7 +1260,8 @@
 "rank": 79,
 "region": "Rockies",
 "x": 220.7,
-"y": 66.6
+"y": 66.6,
+"site": "https://blacktailmountain.com/"
 },
 {
 "name": "Mt. Hood Skibowl",
@@ -1197,7 +1276,8 @@
 "rank": 80,
 "region": "Pacific Northwest",
 "x": 91.9,
-"y": 98.9
+"y": 98.9,
+"site": "https://www.skibowl.com/"
 },
 {
 "name": "Ski Apache",
@@ -1212,7 +1292,8 @@
 "rank": 81,
 "region": "Southwest",
 "x": 314.2,
-"y": 417
+"y": 417,
+"site": "https://www.skiapache.com/"
 },
 {
 "name": "Dodge Ridge",
@@ -1227,7 +1308,8 @@
 "rank": 82,
 "region": "Sierra & California",
 "x": 79.4,
-"y": 263.7
+"y": 263.7,
+"site": "https://www.dodgeridge.com/"
 },
 {
 "name": "Sunlight Mountain",
@@ -1242,7 +1324,8 @@
 "rank": 83,
 "region": "Rockies",
 "x": 301.6,
-"y": 277.3
+"y": 277.3,
+"site": "https://sunlightmtn.com/"
 },
 {
 "name": "Stratton Mountain",
@@ -1257,7 +1340,8 @@
 "rank": 84,
 "region": "New England",
 "x": 874.7,
-"y": 158.1
+"y": 158.1,
+"site": "https://www.stratton.com/"
 },
 {
 "name": "Diamond Peak",
@@ -1272,7 +1356,8 @@
 "rank": 85,
 "region": "Sierra & California",
 "x": 86,
-"y": 240.2
+"y": 240.2,
+"site": "https://www.diamondpeak.com/"
 },
 {
 "name": "Saddleback",
@@ -1287,7 +1372,8 @@
 "rank": 86,
 "region": "New England",
 "x": 901.6,
-"y": 107.9
+"y": 107.9,
+"site": "https://www.saddlebackmaine.com/"
 },
 {
 "name": "Angel Fire",
@@ -1302,7 +1388,8 @@
 "rank": 87,
 "region": "Southwest",
 "x": 330.5,
-"y": 349.8
+"y": 349.8,
+"site": "https://www.angelfireresort.com/"
 },
 {
 "name": "Stowe",
@@ -1317,7 +1404,8 @@
 "rank": 88,
 "region": "New England",
 "x": 868.9,
-"y": 126.3
+"y": 126.3,
+"site": "https://www.stowe.com"
 },
 {
 "name": "Ski Santa Fe",
@@ -1332,7 +1420,8 @@
 "rank": 89,
 "region": "Southwest",
 "x": 319.6,
-"y": 362.3
+"y": 362.3,
+"site": "https://www.skisantafe.com/"
 },
 {
 "name": "Gore Mountain",
@@ -1347,7 +1436,8 @@
 "rank": 90,
 "region": "New York & Mid-Atlantic",
 "x": 854.2,
-"y": 149.9
+"y": 149.9,
+"site": "https://goremountain.com"
 },
 {
 "name": "Pajarito Mountain",
@@ -1362,7 +1452,8 @@
 "rank": 91,
 "region": "Southwest",
 "x": 309.2,
-"y": 359.1
+"y": 359.1,
+"site": "https://www.pajarito.ski/"
 },
 {
 "name": "Mount Snow",
@@ -1377,7 +1468,8 @@
 "rank": 92,
 "region": "New England",
 "x": 875.5,
-"y": 161.4
+"y": 161.4,
+"site": "https://www.mountsnow.com/"
 },
 {
 "name": "Brian Head",
@@ -1392,7 +1484,8 @@
 "rank": 93,
 "region": "Rockies",
 "x": 200,
-"y": 301.6
+"y": 301.6,
+"site": "https://www.brianhead.com"
 },
 {
 "name": "Anthony Lakes",
@@ -1407,7 +1500,8 @@
 "rank": 94,
 "region": "Pacific Northwest",
 "x": 145,
-"y": 120.1
+"y": 120.1,
+"site": "https://anthonylakes.com/"
 },
 {
 "name": "Whiteface",
@@ -1422,7 +1516,8 @@
 "rank": 95,
 "region": "New York & Mid-Atlantic",
 "x": 852.2,
-"y": 134.2
+"y": 134.2,
+"site": "https://www.whiteface.com/"
 },
 {
 "name": "Eaglecrest",
@@ -1437,7 +1532,8 @@
 "rank": 96,
 "region": "Alaska",
 "x": 176.6,
-"y": 556.3
+"y": 556.3,
+"site": "https://skieaglecrest.com/"
 },
 {
 "name": "Sundance",
@@ -1452,7 +1548,8 @@
 "rank": 97,
 "region": "Rockies",
 "x": 232.3,
-"y": 244.5
+"y": 244.5,
+"site": "https://www.sundanceresort.com/"
 },
 {
 "name": "Eldora",
@@ -1467,7 +1564,8 @@
 "rank": 98,
 "region": "Rockies",
 "x": 333.1,
-"y": 268.4
+"y": 268.4,
+"site": "https://www.eldora.com/"
 },
 {
 "name": "Monarch Mountain",
@@ -1482,7 +1580,8 @@
 "rank": 99,
 "region": "Rockies",
 "x": 316.7,
-"y": 299.5
+"y": 299.5,
+"site": "https://skimonarch.com/"
 },
 {
 "name": "Buttermilk",
@@ -1497,7 +1596,8 @@
 "rank": 100,
 "region": "Rockies",
 "x": 309.2,
-"y": 282.8
+"y": 282.8,
+"site": "https://www.aspensnowmass.com/four-mountains/buttermilk"
 },
 {
 "name": "Showdown Montana",
@@ -1512,7 +1612,8 @@
 "rank": 101,
 "region": "Rockies",
 "x": 269.7,
-"y": 101.8
+"y": 101.8,
+"site": "https://www.showdownmontana.com/"
 },
 {
 "name": "Willamette Pass",
@@ -1527,7 +1628,8 @@
 "rank": 102,
 "region": "Pacific Northwest",
 "x": 77.4,
-"y": 135
+"y": 135,
+"site": "https://www.willamettepass.ski/"
 },
 {
 "name": "Mt. Baldy",
@@ -1542,7 +1644,8 @@
 "rank": 103,
 "region": "Sierra & California",
 "x": 99.2,
-"y": 360.9
+"y": 360.9,
+"site": "https://www.mtbaldyresort.com/"
 },
 {
 "name": "Hoodoo",
@@ -1557,7 +1660,8 @@
 "rank": 104,
 "region": "Pacific Northwest",
 "x": 85,
-"y": 118
+"y": 118,
+"site": "https://skihoodoo.com/"
 },
 {
 "name": "Jay Peak",
@@ -1572,7 +1676,8 @@
 "rank": 105,
 "region": "New England",
 "x": 871,
-"y": 116.4
+"y": 116.4,
+"site": "https://jaypeakresort.com/"
 },
 {
 "name": "Loon Mountain",
@@ -1587,7 +1692,8 @@
 "rank": 106,
 "region": "New England",
 "x": 889.7,
-"y": 132.1
+"y": 132.1,
+"site": "https://www.loonmtn.com/"
 },
 {
 "name": "Beaver Mountain",
@@ -1602,7 +1708,8 @@
 "rank": 107,
 "region": "Rockies",
 "x": 238.9,
-"y": 209
+"y": 209,
+"site": "https://www.skithebeav.com/"
 },
 {
 "name": "Kelly Canyon",
@@ -1617,7 +1724,8 @@
 "rank": 108,
 "region": "Rockies",
 "x": 243.7,
-"y": 171
+"y": 171,
+"site": "https://skikelly.com/"
 },
 {
 "name": "Mt. Abram",
@@ -1632,7 +1740,8 @@
 "rank": 109,
 "region": "New England",
 "x": 902.2,
-"y": 121.1
+"y": 121.1,
+"site": "https://www.mtabram.com/"
 },
 {
 "name": "Bretton Woods",
@@ -1647,7 +1756,8 @@
 "rank": 110,
 "region": "New England",
 "x": 891.4,
-"y": 127
+"y": 127,
+"site": "https://www.brettonwoods.com/"
 },
 {
 "name": "Loup Loup",
@@ -1662,7 +1772,8 @@
 "rank": 111,
 "region": "Pacific Northwest",
 "x": 138,
-"y": 38.9
+"y": 38.9,
+"site": "https://skitheloup.org/"
 },
 {
 "name": "Snow King",
@@ -1677,7 +1788,8 @@
 "rank": 112,
 "region": "Rockies",
 "x": 257.1,
-"y": 177.1
+"y": 177.1,
+"site": "https://snowkingmountain.com/"
 },
 {
 "name": "Cannon Mountain",
@@ -1692,7 +1804,8 @@
 "rank": 113,
 "region": "New England",
 "x": 888.1,
-"y": 130.2
+"y": 130.2,
+"site": "https://www.cannonmt.com/"
 },
 {
 "name": "Lookout Pass",
@@ -1707,7 +1820,8 @@
 "rank": 114,
 "region": "Rockies",
 "x": 196.1,
-"y": 74.1
+"y": 74.1,
+"site": "https://skilookout.com/"
 },
 {
 "name": "Mt. Shasta Ski Park",
@@ -1722,7 +1836,8 @@
 "rank": 115,
 "region": "Sierra & California",
 "x": 60.6,
-"y": 184.4
+"y": 184.4,
+"site": "https://www.skipark.com/"
 },
 {
 "name": "Attitash",
@@ -1737,7 +1852,8 @@
 "rank": 116,
 "region": "New England",
 "x": 895.8,
-"y": 129.9
+"y": 129.9,
+"site": "https://www.attitash.com/"
 },
 {
 "name": "Waterville Valley",
@@ -1752,7 +1868,8 @@
 "rank": 117,
 "region": "New England",
 "x": 892.1,
-"y": 133.8
+"y": 133.8,
+"site": "https://www.waterville.com/"
 },
 {
 "name": "Mount Bohemia",
@@ -1767,7 +1884,8 @@
 "rank": 118,
 "region": "Midwest",
 "x": 621.2,
-"y": 102
+"y": 102,
+"site": "https://www.mtbohemia.com/"
 },
 {
 "name": "Hunter Mountain",
@@ -1782,7 +1900,8 @@
 "rank": 119,
 "region": "New York & Mid-Atlantic",
 "x": 858.6,
-"y": 183.3
+"y": 183.3,
+"site": "https://www.huntermtn.com"
 },
 {
 "name": "Pico Mountain",
@@ -1797,7 +1916,8 @@
 "rank": 120,
 "region": "New England",
 "x": 872.7,
-"y": 145.7
+"y": 145.7,
+"site": "https://www.picomountain.com/"
 },
 {
 "name": "Bolton Valley",
@@ -1812,7 +1932,8 @@
 "rank": 121,
 "region": "New England",
 "x": 868.5,
-"y": 128.9
+"y": 128.9,
+"site": "https://www.boltonvalley.com"
 },
 {
 "name": "Pomerelle",
@@ -1827,7 +1948,8 @@
 "rank": 122,
 "region": "Rockies",
 "x": 206.3,
-"y": 195.1
+"y": 195.1,
+"site": "https://www.pomerelle-mtn.com/"
 },
 {
 "name": "Terry Peak",
@@ -1842,7 +1964,8 @@
 "rank": 123,
 "region": "Midwest",
 "x": 371.5,
-"y": 170.7
+"y": 170.7,
+"site": "https://terrypeak.com/"
 },
 {
 "name": "Ski Cooper",
@@ -1857,7 +1980,8 @@
 "rank": 124,
 "region": "Rockies",
 "x": 319.4,
-"y": 280.2
+"y": 280.2,
+"site": "https://www.skicooper.com/"
 },
 {
 "name": "Wildcat Mountain",
@@ -1872,7 +1996,8 @@
 "rank": 125,
 "region": "New England",
 "x": 894.6,
-"y": 125.9
+"y": 125.9,
+"site": "https://www.skiwildcat.com/"
 },
 {
 "name": "Mountain High",
@@ -1887,7 +2012,8 @@
 "rank": 126,
 "region": "Sierra & California",
 "x": 98.5,
-"y": 358.2
+"y": 358.2,
+"site": "https://www.mthigh.com/"
 },
 {
 "name": "Windham Mountain",
@@ -1902,7 +2028,8 @@
 "rank": 127,
 "region": "New York & Mid-Atlantic",
 "x": 857.3,
-"y": 181.4
+"y": 181.4,
+"site": "https://www.windhammountainclub.com/"
 },
 {
 "name": "White Pine",
@@ -1917,7 +2044,8 @@
 "rank": 128,
 "region": "Rockies",
 "x": 271.7,
-"y": 190.8
+"y": 190.8,
+"site": "https://www.whitepineresort.com/"
 },
 {
 "name": "Granby Ranch",
@@ -1932,7 +2060,8 @@
 "rank": 129,
 "region": "Rockies",
 "x": 327.6,
-"y": 264.9
+"y": 264.9,
+"site": "https://granbyranch.com/"
 },
 {
 "name": "Bluewood",
@@ -1947,7 +2076,8 @@
 "rank": 130,
 "region": "Pacific Northwest",
 "x": 156.6,
-"y": 97.1
+"y": 97.1,
+"site": "https://www.bluewood.com"
 },
 {
 "name": "Snowshoe",
@@ -1962,7 +2092,8 @@
 "rank": 131,
 "region": "South",
 "x": 778.5,
-"y": 288
+"y": 288,
+"site": "https://www.snowshoemtn.com/"
 },
 {
 "name": "Kissing Bridge",
@@ -1977,7 +2108,8 @@
 "rank": 132,
 "region": "New York & Mid-Atlantic",
 "x": 784.3,
-"y": 189.6
+"y": 189.6,
+"site": "https://www.kissingbridge.com/"
 },
 {
 "name": "Donner Ski Ranch",
@@ -1992,7 +2124,8 @@
 "rank": 133,
 "region": "Sierra & California",
 "x": 79.6,
-"y": 237
+"y": 237,
+"site": "https://www.donnerskiranch.com/"
 },
 {
 "name": "Burke Mountain",
@@ -2007,7 +2140,8 @@
 "rank": 134,
 "region": "New England",
 "x": 882.1,
-"y": 121.6
+"y": 121.6,
+"site": "https://www.skiburke.com/"
 },
 {
 "name": "Mount Sunapee",
@@ -2022,7 +2156,8 @@
 "rank": 135,
 "region": "New England",
 "x": 886.8,
-"y": 149.9
+"y": 149.9,
+"site": "https://www.mountsunapee.com/"
 },
 {
 "name": "Sandia Peak",
@@ -2037,7 +2172,8 @@
 "rank": 136,
 "region": "Southwest",
 "x": 307,
-"y": 374.5
+"y": 374.5,
+"site": "https://www.sandia.ski/"
 },
 {
 "name": "Red River",
@@ -2052,7 +2188,8 @@
 "rank": 137,
 "region": "Southwest",
 "x": 328.8,
-"y": 342.3
+"y": 342.3,
+"site": "https://www.redriverskiarea.com/"
 },
 {
 "name": "Teton Pass",
@@ -2067,7 +2204,8 @@
 "rank": 138,
 "region": "Rockies",
 "x": 241.7,
-"y": 72.2
+"y": 72.2,
+"site": "https://www.skitetonmt.com/"
 },
 {
 "name": "Hunt Hollow",
@@ -2082,7 +2220,8 @@
 "rank": 139,
 "region": "New York & Mid-Atlantic",
 "x": 804.6,
-"y": 183.1
+"y": 183.1,
+"site": "https://www.hunthollow.com/"
 },
 {
 "name": "Bear Mountain",
@@ -2097,7 +2236,8 @@
 "rank": 140,
 "region": "Sierra & California",
 "x": 112.8,
-"y": 365
+"y": 365,
+"site": "https://www.bigbearmountainresort.com/"
 },
 {
 "name": "Lutsen Mountains",
@@ -2112,7 +2252,8 @@
 "rank": 141,
 "region": "Midwest",
 "x": 579.3,
-"y": 98.8
+"y": 98.8,
+"site": "https://www.lutsen.com/"
 },
 {
 "name": "Pleasant Mountain",
@@ -2127,7 +2268,8 @@
 "rank": 142,
 "region": "New England",
 "x": 902.4,
-"y": 128.7
+"y": 128.7,
+"site": "https://www.pleasantmountain.com"
 },
 {
 "name": "Gunstock",
@@ -2142,7 +2284,8 @@
 "rank": 143,
 "region": "New England",
 "x": 896.8,
-"y": 142.2
+"y": 142.2,
+"site": "https://www.gunstock.com/"
 },
 {
 "name": "Ragged Mountain",
@@ -2157,7 +2300,8 @@
 "rank": 144,
 "region": "New England",
 "x": 889.6,
-"y": 145.5
+"y": 145.5,
+"site": "https://www.raggedmountainresort.com/"
 },
 {
 "name": "Magic Mountain",
@@ -2172,7 +2316,8 @@
 "rank": 145,
 "region": "New England",
 "x": 876.4,
-"y": 155.5
+"y": 155.5,
+"site": "https://www.magicmtn.com"
 },
 {
 "name": "Meadowlark Ski Lodge",
@@ -2187,7 +2332,8 @@
 "rank": 146,
 "region": "Rockies",
 "x": 315.1,
-"y": 169.7
+"y": 169.7,
+"site": "https://visitmeadowlark.com/"
 },
 {
 "name": "Snow Summit",
@@ -2202,7 +2348,8 @@
 "rank": 147,
 "region": "Sierra & California",
 "x": 112.4,
-"y": 364.7
+"y": 364.7,
+"site": "https://www.bigbearmountainresort.com/"
 },
 {
 "name": "Mt. Ashland",
@@ -2217,7 +2364,8 @@
 "rank": 148,
 "region": "Pacific Northwest",
 "x": 57.2,
-"y": 165.3
+"y": 165.3,
+"site": "https://www.mtashland.com/"
 },
 {
 "name": "Snow Valley",
@@ -2232,7 +2380,8 @@
 "rank": 149,
 "region": "Sierra & California",
 "x": 109.6,
-"y": 364.3
+"y": 364.3,
+"site": "https://snow-valley.com"
 },
 {
 "name": "Belleayre",
@@ -2247,7 +2396,8 @@
 "rank": 150,
 "region": "New York & Mid-Atlantic",
 "x": 854.2,
-"y": 186
+"y": 186,
+"site": "https://www.belleayre.com/"
 },
 {
 "name": "The Highlands",
@@ -2262,7 +2412,8 @@
 "rank": 151,
 "region": "Midwest",
 "x": 673.7,
-"y": 140.2
+"y": 140.2,
+"site": "https://www.highlandsharborsprings.com/"
 },
 {
 "name": "Cranmore",
@@ -2277,7 +2428,8 @@
 "rank": 152,
 "region": "New England",
 "x": 897.7,
-"y": 130
+"y": 130,
+"site": "https://www.cranmore.com/"
 },
 {
 "name": "Titus Mountain",
@@ -2292,7 +2444,8 @@
 "rank": 153,
 "region": "New York & Mid-Atlantic",
 "x": 844.8,
-"y": 126.5
+"y": 126.5,
+"site": "https://www.titusmountain.com/"
 },
 {
 "name": "Bromley Mountain",
@@ -2307,7 +2460,8 @@
 "rank": 154,
 "region": "New England",
 "x": 873.7,
-"y": 156
+"y": 156,
+"site": "https://www.bromley.com/"
 },
 {
 "name": "Mad River Glen",
@@ -2322,7 +2476,8 @@
 "rank": 155,
 "region": "New England",
 "x": 868.6,
-"y": 134.1
+"y": 134.1,
+"site": "https://www.madriverglen.com"
 },
 {
 "name": "Holiday Valley",
@@ -2337,7 +2492,8 @@
 "rank": 156,
 "region": "New York & Mid-Atlantic",
 "x": 785.5,
-"y": 197.2
+"y": 197.2,
+"site": "https://www.holidayvalley.com/"
 },
 {
 "name": "Seven Springs",
@@ -2352,7 +2508,8 @@
 "rank": 157,
 "region": "New York & Mid-Atlantic",
 "x": 784.1,
-"y": 249.5
+"y": 249.5,
+"site": "https://www.7springs.com/"
 },
 {
 "name": "Berkshire East",
@@ -2367,7 +2524,8 @@
 "rank": 158,
 "region": "New England",
 "x": 877.9,
-"y": 168.9
+"y": 168.9,
+"site": "https://berkshireeast.com/"
 },
 {
 "name": "Sipapu",
@@ -2382,7 +2540,8 @@
 "rank": 159,
 "region": "Southwest",
 "x": 325,
-"y": 354.7
+"y": 354.7,
+"site": "https://www.sipapu.ski/"
 },
 {
 "name": "Greek Peak",
@@ -2397,7 +2556,8 @@
 "rank": 160,
 "region": "New York & Mid-Atlantic",
 "x": 825.7,
-"y": 183.6
+"y": 183.6,
+"site": "https://greekpeakmtnresort.com/"
 },
 {
 "name": "Boyne Mountain",
@@ -2412,7 +2572,8 @@
 "rank": 161,
 "region": "Midwest",
 "x": 674.7,
-"y": 147
+"y": 147,
+"site": "https://www.boynemountain.com/"
 },
 {
 "name": "Magic Mountain",
@@ -2427,7 +2588,8 @@
 "rank": 162,
 "region": "Rockies",
 "x": 194.6,
-"y": 195.9
+"y": 195.9,
+"site": "https://magicmountainresort.com/"
 },
 {
 "name": "Jiminy Peak",
@@ -2442,7 +2604,8 @@
 "rank": 163,
 "region": "New England",
 "x": 871.6,
-"y": 171.9
+"y": 171.9,
+"site": "https://www.jiminypeak.com/"
 },
 {
 "name": "Bristol Mountain",
@@ -2457,7 +2620,8 @@
 "rank": 164,
 "region": "New York & Mid-Atlantic",
 "x": 804.1,
-"y": 182.5
+"y": 182.5,
+"site": "https://www.bristolmountain.com/"
 },
 {
 "name": "Boreal",
@@ -2472,7 +2636,8 @@
 "rank": 165,
 "region": "Sierra & California",
 "x": 80.7,
-"y": 237
+"y": 237,
+"site": "https://www.rideboreal.com/"
 },
 {
 "name": "Elk Mountain",
@@ -2487,7 +2652,8 @@
 "rank": 166,
 "region": "New York & Mid-Atlantic",
 "x": 839,
-"y": 199.1
+"y": 199.1,
+"site": "https://www.elkskier.com/"
 },
 {
 "name": "Blue Mountain Resort",
@@ -2502,7 +2668,8 @@
 "rank": 167,
 "region": "New York & Mid-Atlantic",
 "x": 844.1,
-"y": 219
+"y": 219,
+"site": "https://www.skibluemt.com/"
 },
 {
 "name": "Labrador Mountain",
@@ -2517,7 +2684,8 @@
 "rank": 168,
 "region": "New York & Mid-Atlantic",
 "x": 826.4,
-"y": 178
+"y": 178,
+"site": "https://www.skicny.com/labrador/"
 },
 {
 "name": "Mountain Creek",
@@ -2532,7 +2700,8 @@
 "rank": 169,
 "region": "New York & Mid-Atlantic",
 "x": 858.9,
-"y": 207
+"y": 207,
+"site": "https://www.mountaincreek.com/"
 },
 {
 "name": "Lee Canyon",
@@ -2547,7 +2716,8 @@
 "rank": 170,
 "region": "Sierra & California",
 "x": 144.1,
-"y": 323.2
+"y": 323.2,
+"site": "https://www.leecanyonlv.com/"
 },
 {
 "name": "Whitecap Mountain",
@@ -2562,7 +2732,8 @@
 "rank": 171,
 "region": "Midwest",
 "x": 585.9,
-"y": 126.6
+"y": 126.6,
+"site": "https://whitecapresort.com/"
 },
 {
 "name": "Black Mountain",
@@ -2577,7 +2748,8 @@
 "rank": 172,
 "region": "New England",
 "x": 896.3,
-"y": 127.7
+"y": 127.7,
+"site": "https://www.blackmt.com"
 },
 {
 "name": "Granite Peak",
@@ -2592,7 +2764,8 @@
 "rank": 173,
 "region": "Midwest",
 "x": 599.3,
-"y": 159.3
+"y": 159.3,
+"site": "https://www.skigranitepeak.com/"
 },
 {
 "name": "Snowriver",
@@ -2607,7 +2780,8 @@
 "rank": 174,
 "region": "Midwest",
 "x": 592.4,
-"y": 124.1
+"y": 124.1,
+"site": "https://www.snowriver.com/"
 },
 {
 "name": "Big Powderhorn Mountain",
@@ -2622,7 +2796,8 @@
 "rank": 175,
 "region": "Midwest",
 "x": 590.5,
-"y": 124
+"y": 124,
+"site": "https://bigpowderhorn.net/"
 },
 {
 "name": "Bousquet",
@@ -2637,7 +2812,8 @@
 "rank": 176,
 "region": "New England",
 "x": 872.7,
-"y": 175
+"y": 175,
+"site": "https://bousquetmountain.com/"
 },
 {
 "name": "Sugar Mountain",
@@ -2652,7 +2828,8 @@
 "rank": 177,
 "region": "South",
 "x": 753.6,
-"y": 344.8
+"y": 344.8,
+"site": "https://skisugar.com/"
 },
 {
 "name": "Montage Mountain",
@@ -2667,7 +2844,8 @@
 "rank": 178,
 "region": "New York & Mid-Atlantic",
 "x": 839,
-"y": 207.6
+"y": 207.6,
+"site": "https://www.montagemountainresorts.com/"
 },
 {
 "name": "Nordic Valley",
@@ -2682,7 +2860,8 @@
 "rank": 179,
 "region": "Rockies",
 "x": 230.9,
-"y": 222.9
+"y": 222.9,
+"site": "https://nordicvalley.ski/"
 },
 {
 "name": "Catamount",
@@ -2697,7 +2876,8 @@
 "rank": 180,
 "region": "New York & Mid-Atlantic",
 "x": 870.7,
-"y": 181.3
+"y": 181.3,
+"site": "https://www.catamountski.com/"
 },
 {
 "name": "Camelback",
@@ -2712,7 +2892,8 @@
 "rank": 181,
 "region": "New York & Mid-Atlantic",
 "x": 845.6,
-"y": 213.3
+"y": 213.3,
+"site": "https://www.skicamelback.com/"
 },
 {
 "name": "Soda Springs",
@@ -2727,7 +2908,8 @@
 "rank": 182,
 "region": "Sierra & California",
 "x": 80.5,
-"y": 237
+"y": 237,
+"site": "https://www.skisodasprings.com/"
 },
 {
 "name": "Devil's Head",
@@ -2742,7 +2924,8 @@
 "rank": 183,
 "region": "Midwest",
 "x": 602.5,
-"y": 193.7
+"y": 193.7,
+"site": "https://www.devilsheadresort.com/"
 },
 {
 "name": "Wintergreen",
@@ -2757,7 +2940,8 @@
 "rank": 184,
 "region": "South",
 "x": 798.8,
-"y": 296
+"y": 296,
+"site": "https://www.wintergreenresort.com"
 },
 {
 "name": "West Mountain",
@@ -2772,7 +2956,8 @@
 "rank": 185,
 "region": "New York & Mid-Atlantic",
 "x": 860.7,
-"y": 157.5
+"y": 157.5,
+"site": "https://westmountain.com/"
 },
 {
 "name": "Spirit Mountain",
@@ -2787,7 +2972,8 @@
 "rank": 186,
 "region": "Midwest",
 "x": 557.1,
-"y": 121
+"y": 121,
+"site": "https://spiritmt.com/"
 },
 {
 "name": "Plattekill Mountain",
@@ -2802,7 +2988,8 @@
 "rank": 187,
 "region": "New York & Mid-Atlantic",
 "x": 850.9,
-"y": 183.1
+"y": 183.1,
+"site": "https://plattekill.com"
 },
 {
 "name": "Wisp",
@@ -2817,7 +3004,8 @@
 "rank": 188,
 "region": "New York & Mid-Atlantic",
 "x": 784.9,
-"y": 260.2
+"y": 260.2,
+"site": "https://www.wispresort.com/"
 },
 {
 "name": "Whitetail",
@@ -2832,7 +3020,8 @@
 "rank": 189,
 "region": "New York & Mid-Atlantic",
 "x": 808.4,
-"y": 251.6
+"y": 251.6,
+"site": "https://www.skiwhitetail.com/"
 },
 {
 "name": "Wachusett Mountain",
@@ -2847,7 +3036,8 @@
 "rank": 190,
 "region": "New England",
 "x": 894.5,
-"y": 167.4
+"y": 167.4,
+"site": "https://www.wachusett.com/"
 },
 {
 "name": "Ski Butternut",
@@ -2862,7 +3052,8 @@
 "rank": 191,
 "region": "New England",
 "x": 873.2,
-"y": 180.3
+"y": 180.3,
+"site": "https://skibutternut.com/"
 },
 {
 "name": "Blue Knob",
@@ -2877,7 +3068,8 @@
 "rank": 192,
 "region": "New York & Mid-Atlantic",
 "x": 795.7,
-"y": 241.1
+"y": 241.1,
+"site": "https://www.blueknob.com/"
 },
 {
 "name": "Nub's Nob",
@@ -2892,7 +3084,8 @@
 "rank": 193,
 "region": "Midwest",
 "x": 674.1,
-"y": 140.1
+"y": 140.1,
+"site": "https://www.nubsnob.com/"
 },
 {
 "name": "Dartmouth Skiway",
@@ -2907,7 +3100,8 @@
 "rank": 194,
 "region": "New England",
 "x": 883.9,
-"y": 140.2
+"y": 140.2,
+"site": "https://skiway.dartmouth.edu/"
 },
 {
 "name": "Crotched Mountain",
@@ -2922,7 +3116,8 @@
 "rank": 195,
 "region": "New England",
 "x": 891.7,
-"y": 156.2
+"y": 156.2,
+"site": "https://www.crotchedmtn.com/"
 },
 {
 "name": "Marquette Mountain",
@@ -2937,7 +3132,8 @@
 "rank": 196,
 "region": "Midwest",
 "x": 632.2,
-"y": 120.9
+"y": 120.9,
+"site": "https://marquettemountain.com/"
 },
 {
 "name": "Giants Ridge",
@@ -2952,7 +3148,8 @@
 "rank": 197,
 "region": "Midwest",
 "x": 555,
-"y": 101.7
+"y": 101.7,
+"site": "https://www.giantsridge.com/"
 },
 {
 "name": "Timberline Mountain",
@@ -2967,7 +3164,8 @@
 "rank": 198,
 "region": "South",
 "x": 786.3,
-"y": 272
+"y": 272,
+"site": "https://timberlinemountain.com"
 },
 {
 "name": "Caberfae Peaks",
@@ -2982,7 +3180,8 @@
 "rank": 199,
 "region": "Midwest",
 "x": 664.3,
-"y": 169.3
+"y": 169.3,
+"site": "https://caberfaepeaks.com"
 },
 {
 "name": "Norway Mountain",
@@ -2997,7 +3196,8 @@
 "rank": 200,
 "region": "Midwest",
 "x": 626.3,
-"y": 137.7
+"y": 137.7,
+"site": "https://www.norwaymountain.com/"
 },
 {
 "name": "Wasatch Peaks Ranch",
@@ -3013,7 +3213,8 @@
 "rank": 201,
 "region": "Rockies",
 "x": 230.8,
-"y": 227.9
+"y": 227.9,
+"site": "https://wasatchpeaksranch.com/"
 },
 {
 "name": "Yellowstone Club",
@@ -3029,7 +3230,8 @@
 "rank": 202,
 "region": "Rockies",
 "x": 252.7,
-"y": 135.7
+"y": 135.7,
+"site": "https://yellowstoneclub.com/"
 },
 {
 "name": "Turner Mountain",
@@ -3044,7 +3246,8 @@
 "rank": 203,
 "region": "Rockies",
 "x": 202.3,
-"y": 49.0
+"y": 49.0,
+"site": "https://www.skiturner.com/"
 },
 {
 "name": "Big Moose Mountain",
@@ -3059,7 +3262,8 @@
 "rank": 204,
 "region": "New England",
 "x": 910.9,
-"y": 92.4
+"y": 92.4,
+"site": "https://skibigmoose.com/"
 },
 {
 "name": "Arctic Valley",
@@ -3074,7 +3278,8 @@
 "rank": 205,
 "region": "Alaska",
 "x": 113.7,
-"y": 543.9
+"y": 543.9,
+"site": "https://arcticvalley.org/"
 },
 {
 "name": "Cuchara",
@@ -3089,7 +3294,8 @@
 "rank": 206,
 "region": "Rockies",
 "x": 335.2,
-"y": 328.3
+"y": 328.3,
+"site": "https://cucharamountainpark.org"
 },
 {
 "name": "Tenney Mountain",
@@ -3104,7 +3310,8 @@
 "rank": 207,
 "region": "New England",
 "x": 889.2,
-"y": 139.6
+"y": 139.6,
+"site": "https://www.skitenney.com/"
 },
 {
 "name": "The Hermitage Club",
@@ -3120,7 +3327,8 @@
 "rank": 208,
 "region": "New England",
 "x": 875.8,
-"y": 162.3
+"y": 162.3,
+"site": "http://hermitageclub.com"
 },
 {
 "name": "Pine Creek",
@@ -3135,7 +3343,8 @@
 "rank": 209,
 "region": "Rockies",
 "x": 251.2,
-"y": 208.0
+"y": 208.0,
+"site": "https://www.pinecreekskiresort.com/"
 },
 {
 "name": "Moose Mountain",
@@ -3150,7 +3359,8 @@
 "rank": 210,
 "region": "Alaska",
 "x": 116.9,
-"y": 514.2
+"y": 514.2,
+"site": "https://shredthemoose.com/"
 },
 {
 "name": "Black Mountain of Maine",
@@ -3165,7 +3375,8 @@
 "rank": 211,
 "region": "New England",
 "x": 902.3,
-"y": 116.4
+"y": 116.4,
+"site": "https://www.skiblackmountain.org/"
 },
 {
 "name": "Utah Olympic Park",
@@ -3181,7 +3392,8 @@
 "rank": 212,
 "region": "Rockies",
 "x": 233.8,
-"y": 237.3
+"y": 237.3,
+"site": "https://utaholympiclegacy.org/location/utah-olympic-park/"
 },
 {
 "name": "Cherry Peak",
@@ -3196,7 +3408,8 @@
 "rank": 213,
 "region": "Rockies",
 "x": 235.2,
-"y": 209.5
+"y": 209.5,
+"site": "https://www.skicpr.com/"
 },
 {
 "name": "Ski Land",
@@ -3211,7 +3424,8 @@
 "rank": 214,
 "region": "Alaska",
 "x": 118.7,
-"y": 513.1
+"y": 513.1,
+"site": "https://skilandfairbanks.com/"
 },
 {
 "name": "Antelope Butte",
@@ -3226,7 +3440,8 @@
 "rank": 215,
 "region": "Rockies",
 "x": 312.9,
-"y": 158.9
+"y": 158.9,
+"site": "https://www.skiantelopebutte.com/"
 },
 {
 "name": "Middlebury Snowbowl",
@@ -3241,7 +3456,8 @@
 "rank": 216,
 "region": "New England",
 "x": 869.5,
-"y": 140.2
+"y": 140.2,
+"site": "https://www.middleburysnowbowl.com/"
 },
 {
 "name": "BigRock Mountain",
@@ -3256,7 +3472,8 @@
 "rank": 217,
 "region": "New England",
 "x": 932.8,
-"y": 61.6
+"y": 61.6,
+"site": "https://www.bigrockmaine.com"
 },
 {
 "name": "Bear Paw Ski Bowl",
@@ -3271,7 +3488,8 @@
 "rank": 218,
 "region": "Rockies",
 "x": 289.9,
-"y": 74.6
+"y": 74.6,
+"site": "https://www.bearpawskibowl.org/"
 },
 {
 "name": "Buffalo Ski Club",
@@ -3286,7 +3504,8 @@
 "rank": 219,
 "region": "New York & Mid-Atlantic",
 "x": 783.3,
-"y": 188.0
+"y": 188.0,
+"site": "https://www.buffaloskicenter.com/"
 },
 {
 "name": "Mount Eyak",
@@ -3301,7 +3520,8 @@
 "rank": 220,
 "region": "Alaska",
 "x": 128.7,
-"y": 548.1
+"y": 548.1,
+"site": "https://www.mteyak.org/"
 },
 {
 "name": "HoliMont",
@@ -3316,7 +3536,8 @@
 "rank": 221,
 "region": "New York & Mid-Atlantic",
 "x": 785.2,
-"y": 197.1
+"y": 197.1,
+"site": "https://holimont.com/"
 },
 {
 "name": "Pats Peak",
@@ -3331,7 +3552,8 @@
 "rank": 222,
 "region": "New England",
 "x": 892.2,
-"y": 152.6
+"y": 152.6,
+"site": "https://www.patspeak.com/"
 },
 {
 "name": "Mount Lemmon Ski Valley",
@@ -3346,7 +3568,8 @@
 "rank": 223,
 "region": "Southwest",
 "x": 217.7,
-"y": 426.3
+"y": 426.3,
+"site": "https://www.skithelemmon.com/"
 },
 {
 "name": "Afton Alps",
@@ -3361,7 +3584,8 @@
 "rank": 224,
 "region": "Midwest",
 "x": 549.6,
-"y": 163.6
+"y": 163.6,
+"site": "https://www.aftonalps.com/"
 },
 {
 "name": "Shawnee Mountain",
@@ -3376,7 +3600,8 @@
 "rank": 225,
 "region": "New York & Mid-Atlantic",
 "x": 850.3,
-"y": 212.6
+"y": 212.6,
+"site": "https://www.shawneemt.com/"
 },
 {
 "name": "Laurel Mountain",
@@ -3391,7 +3616,8 @@
 "rank": 226,
 "region": "New York & Mid-Atlantic",
 "x": 785.7,
-"y": 245.9
+"y": 245.9,
+"site": "https://www.laurelmountainski.com/"
 },
 {
 "name": "Blizzard Mountain",
@@ -3421,7 +3647,8 @@
 "rank": 228,
 "region": "Pacific Northwest",
 "x": 97.0,
-"y": 172.6
+"y": 172.6,
+"site": "https://www.warner-canyon.com/"
 },
 {
 "name": "Camden Snow Bowl",
@@ -3436,7 +3663,8 @@
 "rank": 229,
 "region": "New England",
 "x": 927.6,
-"y": 117.9
+"y": 117.9,
+"site": "https://www.camdensnowbowl.com/"
 },
 {
 "name": "Swain",
@@ -3451,7 +3679,8 @@
 "rank": 230,
 "region": "New York & Mid-Atlantic",
 "x": 797.9,
-"y": 190.0
+"y": 190.0,
+"site": "https://www.swain.com/"
 },
 {
 "name": "Snow Ridge",
@@ -3466,7 +3695,8 @@
 "rank": 231,
 "region": "New York & Mid-Atlantic",
 "x": 831.8,
-"y": 155.8
+"y": 155.8,
+"site": "https://snowridge.com"
 },
 {
 "name": "Canaan Valley",
@@ -3481,7 +3711,8 @@
 "rank": 232,
 "region": "South",
 "x": 785.8,
-"y": 272.9
+"y": 272.9,
+"site": "https://www.canaanresort.com/"
 },
 {
 "name": "Cascade Mountain",
@@ -3496,7 +3727,8 @@
 "rank": 233,
 "region": "Midwest",
 "x": 604.2,
-"y": 191.7
+"y": 191.7,
+"site": "https://www.cascademountain.com/"
 },
 {
 "name": "Pine Mountain",
@@ -3511,7 +3743,8 @@
 "rank": 234,
 "region": "Midwest",
 "x": 623.1,
-"y": 136.9
+"y": 136.9,
+"site": "https://www.pinemountainresort.com/"
 },
 {
 "name": "Beech Mountain",
@@ -3526,7 +3759,8 @@
 "rank": 235,
 "region": "South",
 "x": 753.2,
-"y": 343.6
+"y": 343.6,
+"site": "https://www.beechmountainresort.com/"
 },
 {
 "name": "Massanutten",
@@ -3541,7 +3775,8 @@
 "rank": 236,
 "region": "South",
 "x": 799.9,
-"y": 284.5
+"y": 284.5,
+"site": "https://www.massresort.com/"
 },
 {
 "name": "Ski Brule",
@@ -3556,7 +3791,8 @@
 "rank": 237,
 "region": "Midwest",
 "x": 613.0,
-"y": 133.4
+"y": 133.4,
+"site": "https://skibrule.com/"
 },
 {
 "name": "Snowy Range",
@@ -3571,7 +3807,8 @@
 "rank": 238,
 "region": "Rockies",
 "x": 326.3,
-"y": 235.4
+"y": 235.4,
+"site": "https://snowyrangeski.com/"
 },
 {
 "name": "Tahoe Donner",
@@ -3586,7 +3823,8 @@
 "rank": 239,
 "region": "Sierra & California",
 "x": 80.9,
-"y": 236.6
+"y": 236.6,
+"site": "https://www.tahoedonner.com/"
 },
 {
 "name": "Mohawk Mountain",
@@ -3601,7 +3839,8 @@
 "rank": 240,
 "region": "New England",
 "x": 875.2,
-"y": 188.1
+"y": 188.1,
+"site": "https://www.mohawkmtn.com/"
 },
 {
 "name": "Sky Tavern",
@@ -3616,7 +3855,8 @@
 "rank": 241,
 "region": "Sierra & California",
 "x": 87.3,
-"y": 238.6
+"y": 238.6,
+"site": "https://www.skytavern.org/"
 },
 {
 "name": "Cottonwood Butte",
@@ -3631,7 +3871,8 @@
 "rank": 242,
 "region": "Rockies",
 "x": 178.0,
-"y": 102.2
+"y": 102.2,
+"site": "https://www.cottonwoodbutte.org/"
 },
 {
 "name": "Chestnut Mountain",
@@ -3646,7 +3887,8 @@
 "rank": 243,
 "region": "Midwest",
 "x": 591.3,
-"y": 219.5
+"y": 219.5,
+"site": "https://www.chestnutmtn.com/"
 },
 {
 "name": "Song Mountain",
@@ -3661,7 +3903,8 @@
 "rank": 244,
 "region": "New York & Mid-Atlantic",
 "x": 824.1,
-"y": 177.8
+"y": 177.8,
+"site": "https://www.skicny.com/"
 },
 {
 "name": "Saskadena Six",
@@ -3676,7 +3919,8 @@
 "rank": 245,
 "region": "New England",
 "x": 877.4,
-"y": 144.5
+"y": 144.5,
+"site": "https://www.saskadenasix.com"
 },
 {
 "name": "Bald Mountain",
@@ -3691,7 +3935,8 @@
 "rank": 246,
 "region": "Rockies",
 "x": 189.3,
-"y": 93.2
+"y": 93.2,
+"site": "https://skibaldmountain.com/"
 },
 {
 "name": "Ferguson Ridge",
@@ -3706,7 +3951,8 @@
 "rank": 247,
 "region": "Pacific Northwest",
 "x": 163.9,
-"y": 117.5
+"y": 117.5,
+"site": "https://www.skifergi.com/"
 },
 {
 "name": "Liberty Mountain",
@@ -3721,7 +3967,8 @@
 "rank": 248,
 "region": "New York & Mid-Atlantic",
 "x": 817.9,
-"y": 249.3
+"y": 249.3,
+"site": "https://www.libertymountainresort.com/"
 },
 {
 "name": "Roundtop Mountain",
@@ -3736,7 +3983,8 @@
 "rank": 249,
 "region": "New York & Mid-Atlantic",
 "x": 823.8,
-"y": 240.0
+"y": 240.0,
+"site": "https://www.skiroundtop.com/"
 },
 {
 "name": "Ski Cloudcroft",
@@ -3751,7 +3999,8 @@
 "rank": 250,
 "region": "Southwest",
 "x": 314.6,
-"y": 427.3
+"y": 427.3,
+"site": "https://skicloudcroft.net"
 },
 {
 "name": "Jack Frost",
@@ -3766,7 +4015,8 @@
 "rank": 251,
 "region": "New York & Mid-Atlantic",
 "x": 840.4,
-"y": 213.1
+"y": 213.1,
+"site": "https://jfbb.com/"
 },
 {
 "name": "Whaleback Mountain",
@@ -3781,7 +4031,8 @@
 "rank": 252,
 "region": "New England",
 "x": 883.6,
-"y": 144.5
+"y": 144.5,
+"site": "https://www.whaleback.com/"
 },
 {
 "name": "Porcupine Mountains",
@@ -3796,7 +4047,8 @@
 "rank": 253,
 "region": "Midwest",
 "x": 596.9,
-"y": 116.7
+"y": 116.7,
+"site": "https://www.michigan.gov/skitheporkies"
 },
 {
 "name": "Hogadon Basin",
@@ -3811,7 +4063,8 @@
 "rank": 254,
 "region": "Rockies",
 "x": 327.1,
-"y": 203.1
+"y": 203.1,
+"site": "https://www.casperwy.gov/explore/hogadon_basin_ski_area/index.php"
 },
 {
 "name": "Deer Mountain",
@@ -3827,7 +4080,8 @@
 "rank": 255,
 "region": "Midwest",
 "x": 371.5,
-"y": 171.7
+"y": 171.7,
+"site": "https://deermountainvillage.com/"
 },
 {
 "name": "Winterplace",
@@ -3842,7 +4096,8 @@
 "rank": 256,
 "region": "South",
 "x": 761.9,
-"y": 309.7
+"y": 309.7,
+"site": "https://www.winterplace.com/"
 },
 {
 "name": "Ober Mountain",
@@ -3857,7 +4112,8 @@
 "rank": 257,
 "region": "South",
 "x": 724.5,
-"y": 358.9
+"y": 358.9,
+"site": "https://obermountain.com/"
 },
 {
 "name": "Echo Mountain",
@@ -3872,7 +4128,8 @@
 "rank": 258,
 "region": "Rockies",
 "x": 333.6,
-"y": 274.2
+"y": 274.2,
+"site": "https://echomntn.com/"
 },
 {
 "name": "Bear Canyon",
@@ -3903,7 +4160,8 @@
 "rank": 260,
 "region": "New England",
 "x": 879.0,
-"y": 144.1
+"y": 144.1,
+"site": "https://quecheeclub.com/web/pages/skiquechee"
 },
 {
 "name": "Mt. La Crosse",
@@ -3918,7 +4176,8 @@
 "rank": 261,
 "region": "Midwest",
 "x": 576.6,
-"y": 187.8
+"y": 187.8,
+"site": "https://www.mtlacrosse.com/"
 },
 {
 "name": "Thunder Ridge",
@@ -3933,7 +4192,8 @@
 "rank": 262,
 "region": "New York & Mid-Atlantic",
 "x": 872.5,
-"y": 196.4
+"y": 196.4,
+"site": "https://thunderridgeski.com/"
 },
 {
 "name": "Hurricane Ridge",
@@ -3948,7 +4208,8 @@
 "rank": 263,
 "region": "Pacific Northwest",
 "x": 82.8,
-"y": 33.4
+"y": 33.4,
+"site": "https://hurricaneridge.com/"
 },
 {
 "name": "Mont Ripley",
@@ -3963,7 +4224,8 @@
 "rank": 264,
 "region": "Midwest",
 "x": 613.3,
-"y": 108.4
+"y": 108.4,
+"site": "https://www.mtu.edu/mont-ripley/"
 },
 {
 "name": "Badger Pass",
@@ -3978,7 +4240,8 @@
 "rank": 265,
 "region": "Sierra & California",
 "x": 81.5,
-"y": 276.8
+"y": 276.8,
+"site": "https://www.travelyosemite.com/winter/badger-pass-ski-area/"
 },
 {
 "name": "Hatley Pointe",
@@ -3993,7 +4256,8 @@
 "rank": 266,
 "region": "South",
 "x": 742.8,
-"y": 350.6
+"y": 350.6,
+"site": "https://hatleypointe.com/"
 },
 {
 "name": "Coppervale",
@@ -4008,7 +4272,8 @@
 "rank": 267,
 "region": "Sierra & California",
 "x": 76.0,
-"y": 211.8
+"y": 211.8,
+"site": "https://www.lassencollege.edu/about-us/about-the-area/coppervale"
 },
 {
 "name": "Eagle Rock",
@@ -4023,7 +4288,8 @@
 "rank": 268,
 "region": "New York & Mid-Atlantic",
 "x": 833.7,
-"y": 218.8
+"y": 218.8,
+"site": "https://www.eaglerockresort.com/"
 },
 {
 "name": "National Winter Activity Center",
@@ -4039,7 +4305,8 @@
 "rank": 269,
 "region": "New York & Mid-Atlantic",
 "x": 859.4,
-"y": 207.1
+"y": 207.1,
+"site": "https://winter4kids.org/"
 },
 {
 "name": "Welch Village",
@@ -4054,7 +4321,8 @@
 "rank": 270,
 "region": "Midwest",
 "x": 550.8,
-"y": 170.3
+"y": 170.3,
+"site": "https://www.welchvillage.com"
 },
 {
 "name": "McCauley Mountain",
@@ -4069,7 +4337,8 @@
 "rank": 271,
 "region": "New York & Mid-Atlantic",
 "x": 838.9,
-"y": 152.9
+"y": 152.9,
+"site": "https://mccauleyny.com/"
 },
 {
 "name": "Powder Ridge",
@@ -4084,7 +4353,8 @@
 "rank": 272,
 "region": "New England",
 "x": 886.3,
-"y": 193.2
+"y": 193.2,
+"site": "https://powderridgepark.com/"
 },
 {
 "name": "Peek'n Peak",
@@ -4099,7 +4369,8 @@
 "rank": 273,
 "region": "New York & Mid-Atlantic",
 "x": 768.7,
-"y": 204.8
+"y": 204.8,
+"site": "https://pknpk.com/"
 },
 {
 "name": "Bear Creek",
@@ -4114,7 +4385,8 @@
 "rank": 274,
 "region": "New York & Mid-Atlantic",
 "x": 843.9,
-"y": 227.2
+"y": 227.2,
+"site": "https://www.bcmountainresort.com/"
 },
 {
 "name": "Ski Sundown",
@@ -4129,7 +4401,8 @@
 "rank": 275,
 "region": "New England",
 "x": 880.9,
-"y": 185.5
+"y": 185.5,
+"site": "https://skisundown.com"
 },
 {
 "name": "Birch Hill",
@@ -4144,7 +4417,8 @@
 "rank": 276,
 "region": "Alaska",
 "x": 118.1,
-"y": 514.7
+"y": 514.7,
+"site": "https://wainwright.armymwr.com/programs/birch-hill-ski-snowboard-area"
 },
 {
 "name": "Mad River Mountain",
@@ -4159,7 +4433,8 @@
 "rank": 277,
 "region": "Midwest",
 "x": 708.8,
-"y": 254.4
+"y": 254.4,
+"site": "https://www.skimadriver.com/"
 },
 {
 "name": "Elko SnoBowl",
@@ -4189,7 +4464,8 @@
 "rank": 279,
 "region": "Midwest",
 "x": 691.3,
-"y": 283.5
+"y": 283.5,
+"site": "https://www.perfectnorth.com/"
 },
 {
 "name": "Victor Constant",
@@ -4204,7 +4480,8 @@
 "rank": 280,
 "region": "New York & Mid-Atlantic",
 "x": 866.5,
-"y": 200.5
+"y": 200.5,
+"site": "https://www.westpointmwr.com/ski/"
 },
 {
 "name": "Crystal Mountain",
@@ -4219,7 +4496,8 @@
 "rank": 281,
 "region": "Midwest",
 "x": 659.1,
-"y": 163.5
+"y": 163.5,
+"site": "https://www.crystalmountain.com"
 },
 {
 "name": "Granite Gorge",
@@ -4234,7 +4512,8 @@
 "rank": 282,
 "region": "New England",
 "x": 886.6,
-"y": 158.5
+"y": 158.5,
+"site": "https://granitegorge.com/"
 },
 {
 "name": "Sitzmark",
@@ -4264,7 +4543,8 @@
 "rank": 284,
 "region": "South",
 "x": 733.5,
-"y": 361.0
+"y": 361.0,
+"site": "https://cataloochee.com/"
 },
 {
 "name": "Hidden Valley",
@@ -4279,7 +4559,8 @@
 "rank": 285,
 "region": "New York & Mid-Atlantic",
 "x": 784.7,
-"y": 248.6
+"y": 248.6,
+"site": "https://www.hiddenvalleyresort.com/"
 },
 {
 "name": "Bittersweet",
@@ -4294,7 +4575,8 @@
 "rank": 286,
 "region": "Midwest",
 "x": 668.0,
-"y": 209.7
+"y": 209.7,
+"site": "https://skibittersweet.com/"
 },
 {
 "name": "Mt. Holly",
@@ -4309,7 +4591,8 @@
 "rank": 287,
 "region": "Midwest",
 "x": 703.1,
-"y": 197.2
+"y": 197.2,
+"site": "https://www.skimtholly.com/"
 },
 {
 "name": "Alpine Valley",
@@ -4324,7 +4607,8 @@
 "rank": 288,
 "region": "Midwest",
 "x": 623.3,
-"y": 207.8
+"y": 207.8,
+"site": "https://www.alpinevalleyresort.com/"
 },
 {
 "name": "Echo Valley",
@@ -4339,7 +4623,8 @@
 "rank": 289,
 "region": "Pacific Northwest",
 "x": 133.3,
-"y": 48.3
+"y": 48.3,
+"site": "https://skiechovalley.com/"
 },
 {
 "name": "Cazenovia Ski Club",
@@ -4355,7 +4640,8 @@
 "rank": 290,
 "region": "New York & Mid-Atlantic",
 "x": 828.1,
-"y": 172.1
+"y": 172.1,
+"site": "https://skicaz.com/"
 },
 {
 "name": "Meany Lodge",
@@ -4370,7 +4656,8 @@
 "rank": 291,
 "region": "Pacific Northwest",
 "x": 110.7,
-"y": 57.6
+"y": 57.6,
+"site": "https://www.mountaineers.org/locations-lodges/meany-lodge"
 },
 {
 "name": "Shanty Creek",
@@ -4385,7 +4672,8 @@
 "rank": 292,
 "region": "Midwest",
 "x": 671.8,
-"y": 152.5
+"y": 152.5,
+"site": "https://www.shantycreek.com/"
 },
 {
 "name": "Omni Homestead",
@@ -4400,7 +4688,8 @@
 "rank": 293,
 "region": "South",
 "x": 783.1,
-"y": 296.9
+"y": 296.9,
+"site": "https://www.omnihotels.com/hotels/homestead-virginia/things-to-do/ski"
 },
 {
 "name": "Mount Peter",
@@ -4415,7 +4704,8 @@
 "rank": 294,
 "region": "New York & Mid-Atlantic",
 "x": 862.2,
-"y": 205.0
+"y": 205.0,
+"site": "https://www.mtpeter.com/"
 },
 {
 "name": "Wilmot Mountain",
@@ -4430,7 +4720,8 @@
 "rank": 295,
 "region": "Midwest",
 "x": 627.7,
-"y": 212.8
+"y": 212.8,
+"site": "https://www.wilmotmountain.com/"
 },
 {
 "name": "Wild Mountain",
@@ -4445,7 +4736,8 @@
 "rank": 296,
 "region": "Midwest",
 "x": 550.4,
-"y": 149.1
+"y": 149.1,
+"site": "https://wildmountain.com/"
 },
 {
 "name": "Mt. Brighton",
@@ -4460,7 +4752,8 @@
 "rank": 297,
 "region": "Midwest",
 "x": 700.0,
-"y": 204.2
+"y": 204.2,
+"site": "https://www.mtbrighton.com/"
 },
 {
 "name": "Oak Mountain",
@@ -4475,7 +4768,8 @@
 "rank": 298,
 "region": "New York & Mid-Atlantic",
 "x": 849.3,
-"y": 154.7
+"y": 154.7,
+"site": "https://oakmountainski.com/oak/"
 },
 {
 "name": "Ascutney Outdoors",
@@ -4490,7 +4784,8 @@
 "rank": 299,
 "region": "New England",
 "x": 879.9,
-"y": 148.6
+"y": 148.6,
+"site": "https://www.ascutneyoutdoors.org/"
 },
 {
 "name": "Easton Ski Area",
@@ -4521,7 +4816,8 @@
 "rank": 301,
 "region": "New England",
 "x": 916.6,
-"y": 49.6
+"y": 49.6,
+"site": "https://www.lonesomepines.org/"
 },
 {
 "name": "Sundown Mountain",
@@ -4536,7 +4832,8 @@
 "rank": 302,
 "region": "Midwest",
 "x": 584.0,
-"y": 215.4
+"y": 215.4,
+"site": "https://sundownmtn.com/"
 },
 {
 "name": "Big Boulder",
@@ -4551,7 +4848,8 @@
 "rank": 303,
 "region": "New York & Mid-Atlantic",
 "x": 841.5,
-"y": 214.3
+"y": 214.3,
+"site": "https://jfbb.com/"
 },
 {
 "name": "Proctor Ski Area",
@@ -4567,7 +4865,8 @@
 "rank": 304,
 "region": "New England",
 "x": 890.1,
-"y": 146.8
+"y": 146.8,
+"site": "https://www.proctoracademy.org/athletics/proctor-on-snow/proctor-ski-area"
 },
 {
 "name": "Willard Mountain",
@@ -4582,7 +4881,8 @@
 "rank": 305,
 "region": "New York & Mid-Atlantic",
 "x": 865.4,
-"y": 162.5
+"y": 162.5,
+"site": "https://www.willardmountain.com/"
 },
 {
 "name": "Cannonsburg",
@@ -4597,7 +4897,8 @@
 "rank": 306,
 "region": "Midwest",
 "x": 670.7,
-"y": 196.0
+"y": 196.0,
+"site": "https://cannonsburg.com"
 },
 {
 "name": "Hermon Mountain",
@@ -4612,7 +4913,8 @@
 "rank": 307,
 "region": "New England",
 "x": 926.8,
-"y": 104.7
+"y": 104.7,
+"site": "https://skihermonmountain.com/"
 },
 {
 "name": "Snow Trails",
@@ -4627,7 +4929,8 @@
 "rank": 308,
 "region": "Midwest",
 "x": 727.5,
-"y": 243.6
+"y": 243.6,
+"site": "https://www.snowtrails.com"
 },
 {
 "name": "Otis Ridge",
@@ -4642,7 +4945,8 @@
 "rank": 309,
 "region": "New England",
 "x": 876.6,
-"y": 179.2
+"y": 179.2,
+"site": "https://www.otisridge.com/"
 },
 {
 "name": "Pine Knob",
@@ -4657,7 +4961,8 @@
 "rank": 310,
 "region": "Midwest",
 "x": 706.6,
-"y": 198.6
+"y": 198.6,
+"site": "https://www.skipineknob.com/"
 },
 {
 "name": "Alpine Valley",
@@ -4672,7 +4977,8 @@
 "rank": 311,
 "region": "Midwest",
 "x": 704.3,
-"y": 201.0
+"y": 201.0,
+"site": "http://www.skialpinevalley.com/"
 },
 {
 "name": "Little Ski Hill",
@@ -4687,7 +4993,8 @@
 "rank": 312,
 "region": "Rockies",
 "x": 177.1,
-"y": 128.6
+"y": 128.6,
+"site": "https://payettelakesskiclub.org/pages/little-ski-hill"
 },
 {
 "name": "Baker Mountain",
@@ -4717,7 +5024,8 @@
 "rank": 314,
 "region": "New England",
 "x": 881.4,
-"y": 123.1
+"y": 123.1,
+"site": "https://www.skilyndon.com/"
 },
 {
 "name": "Rotarun",
@@ -4732,7 +5040,8 @@
 "rank": 315,
 "region": "Rockies",
 "x": 199.0,
-"y": 166.4
+"y": 166.4,
+"site": "https://rotarun.org/"
 },
 {
 "name": "Cedar Pass",
@@ -4762,7 +5071,8 @@
 "rank": 317,
 "region": "Midwest",
 "x": 551.9,
-"y": 152.3
+"y": 152.3,
+"site": "https://www.trollhaugen.com/"
 },
 {
 "name": "Alta Sierra",
@@ -4777,7 +5087,8 @@
 "rank": 318,
 "region": "Sierra & California",
 "x": 90.0,
-"y": 324.9
+"y": 324.9,
+"site": "https://www.altasierra.com/"
 },
 {
 "name": "Howelsen Hill",
@@ -4792,7 +5103,8 @@
 "rank": 319,
 "region": "Rockies",
 "x": 313.0,
-"y": 253.7
+"y": 253.7,
+"site": "https://steamboatsprings.net/131/Howelsen-Hill-Ski-Area"
 },
 {
 "name": "Mount Southington",
@@ -4807,7 +5119,8 @@
 "rank": 320,
 "region": "New England",
 "x": 882.8,
-"y": 192.2
+"y": 192.2,
+"site": "https://mountsouthington.com/"
 },
 {
 "name": "Holiday Mountain",
@@ -4822,7 +5135,8 @@
 "rank": 321,
 "region": "New York & Mid-Atlantic",
 "x": 855.0,
-"y": 197.7
+"y": 197.7,
+"site": "https://skiholidaymtn.com/"
 },
 {
 "name": "Snowhaven",
@@ -4837,7 +5151,8 @@
 "rank": 322,
 "region": "Rockies",
 "x": 182.6,
-"y": 108.0
+"y": 108.0,
+"site": "https://grangeville.us/snowhaven-facebook2/"
 },
 {
 "name": "Brandywine",
@@ -4852,7 +5167,8 @@
 "rank": 323,
 "region": "Midwest",
 "x": 741.4,
-"y": 227.3
+"y": 227.3,
+"site": "https://www.bmbw.com/"
 },
 {
 "name": "Spring Mountain",
@@ -4867,7 +5183,8 @@
 "rank": 324,
 "region": "New York & Mid-Atlantic",
 "x": 847.8,
-"y": 231.1
+"y": 231.1,
+"site": "https://springmountainadventures.com/"
 },
 {
 "name": "Tussey Mountain",
@@ -4882,7 +5199,8 @@
 "rank": 325,
 "region": "New York & Mid-Atlantic",
 "x": 807.1,
-"y": 227.9
+"y": 227.9,
+"site": "https://tusseymountain.com/"
 },
 {
 "name": "Paoli Peaks",
@@ -4897,7 +5215,8 @@
 "rank": 326,
 "region": "Midwest",
 "x": 664.5,
-"y": 300.0
+"y": 300.0,
+"site": "https://www.paolipeaks.com/"
 },
 {
 "name": "Royal Mountain",
@@ -4912,7 +5231,8 @@
 "rank": 327,
 "region": "New York & Mid-Atlantic",
 "x": 849.2,
-"y": 164.9
+"y": 164.9,
+"site": "https://www.royalmountain.com/"
 },
 {
 "name": "Woodward Park City",
@@ -4927,7 +5247,8 @@
 "rank": 328,
 "region": "Rockies",
 "x": 233.6,
-"y": 236.3
+"y": 236.3,
+"site": "https://www.woodwardparkcity.com/"
 },
 {
 "name": "Badger Mountain",
@@ -4942,7 +5263,8 @@
 "rank": 329,
 "region": "Pacific Northwest",
 "x": 130.4,
-"y": 55.1
+"y": 55.1,
+"site": "https://skibadgermt.com/"
 },
 {
 "name": "Blue Hills",
@@ -4957,7 +5279,8 @@
 "rank": 330,
 "region": "New England",
 "x": 908.6,
-"y": 170.5
+"y": 170.5,
+"site": "https://www.bluehillsboston.com/"
 },
 {
 "name": "Treetops",
@@ -4972,7 +5295,8 @@
 "rank": 331,
 "region": "Midwest",
 "x": 680.3,
-"y": 149.3
+"y": 149.3,
+"site": "https://www.treetops.com/winter-getaway/skiing/"
 },
 {
 "name": "Powder Ridge",
@@ -4987,7 +5311,8 @@
 "rank": 332,
 "region": "Midwest",
 "x": 525.0,
-"y": 153.1
+"y": 153.1,
+"site": "https://powderridge.com/"
 },
 {
 "name": "Huff Hills",
@@ -5002,7 +5327,8 @@
 "rank": 333,
 "region": "Midwest",
 "x": 424.2,
-"y": 122.4
+"y": 122.4,
+"site": "https://www.huffhills.com/"
 },
 {
 "name": "Cooper Spur",
@@ -5017,7 +5343,8 @@
 "rank": 334,
 "region": "Pacific Northwest",
 "x": 95.2,
-"y": 97.2
+"y": 97.2,
+"site": "https://cooperspur.com/"
 },
 {
 "name": "Coffee Mill",
@@ -5032,7 +5359,8 @@
 "rank": 335,
 "region": "Midwest",
 "x": 562.0,
-"y": 174.4
+"y": 174.4,
+"site": "https://cmskiarea.com/"
 },
 {
 "name": "Frost Fire Park",
@@ -5047,7 +5375,8 @@
 "rank": 336,
 "region": "Midwest",
 "x": 466.8,
-"y": 72.5
+"y": 72.5,
+"site": "https://frostfirepark.org/"
 },
 {
 "name": "Northeast Slopes",
@@ -5062,7 +5391,8 @@
 "rank": 337,
 "region": "New England",
 "x": 879.8,
-"y": 134.3
+"y": 134.3,
+"site": "https://www.northeastslopes.org/"
 },
 {
 "name": "Ski Big Bear",
@@ -5077,7 +5407,8 @@
 "rank": 338,
 "region": "New York & Mid-Atlantic",
 "x": 848.8,
-"y": 201.4
+"y": 201.4,
+"site": "https://www.ski-bigbear.com/"
 },
 {
 "name": "King Pine",
@@ -5092,7 +5423,8 @@
 "rank": 339,
 "region": "New England",
 "x": 899.2,
-"y": 133.9
+"y": 133.9,
+"site": "https://www.kingpine.com"
 },
 {
 "name": "Cranor Hill",
@@ -5107,7 +5439,8 @@
 "rank": 340,
 "region": "Rockies",
 "x": 307.1,
-"y": 296.7
+"y": 296.7,
+"site": "https://www.gunnisonco.gov/departments/parks___recreation/cranor_ski_area.php"
 },
 {
 "name": "Snowland",
@@ -5122,7 +5455,8 @@
 "rank": 341,
 "region": "Rockies",
 "x": 234.0,
-"y": 261.4
+"y": 261.4,
+"site": "https://www.snowlandutah.com/"
 },
 {
 "name": "Alpine Valley",
@@ -5137,7 +5471,8 @@
 "rank": 342,
 "region": "Midwest",
 "x": 745.4,
-"y": 221.1
+"y": 221.1,
+"site": "https://www.alpinevalleyohio.com/"
 },
 {
 "name": "Nordic Mountain",
@@ -5152,7 +5487,8 @@
 "rank": 343,
 "region": "Midwest",
 "x": 608.6,
-"y": 177.2
+"y": 177.2,
+"site": "https://www.nordicmountain.com/"
 },
 {
 "name": "Christie Mountain",
@@ -5167,7 +5503,8 @@
 "rank": 344,
 "region": "Midwest",
 "x": 571.4,
-"y": 147.8
+"y": 147.8,
+"site": "https://www.christiemountain.com/"
 },
 {
 "name": "Cochran's",
@@ -5182,7 +5519,8 @@
 "rank": 345,
 "region": "New England",
 "x": 866.6,
-"y": 130.1
+"y": 130.1,
+"site": "https://cochranskiarea.com/"
 },
 {
 "name": "Mt. Greylock Ski Club",
@@ -5213,7 +5551,8 @@
 "rank": 347,
 "region": "Midwest",
 "x": 679.3,
-"y": 149.4
+"y": 149.4,
+"site": "https://otsegoclub.com/"
 },
 {
 "name": "Mt. Crescent",
@@ -5228,7 +5567,8 @@
 "rank": 348,
 "region": "Midwest",
 "x": 500.3,
-"y": 243.4
+"y": 243.4,
+"site": "https://explorecrescenthill.com/"
 },
 {
 "name": "Bruce Mound",
@@ -5243,7 +5583,8 @@
 "rank": 349,
 "region": "Midwest",
 "x": 582.2,
-"y": 171.4
+"y": 171.4,
+"site": "https://www.clarkcountywi.gov/brucemound"
 },
 {
 "name": "Storrs Hill",
@@ -5258,7 +5599,8 @@
 "rank": 350,
 "region": "New England",
 "x": 882.3,
-"y": 144.0
+"y": 144.0,
+"site": "https://skistorrshill.com/"
 },
 {
 "name": "Chapman Hill",
@@ -5273,7 +5615,8 @@
 "rank": 351,
 "region": "Rockies",
 "x": 286.4,
-"y": 324.3
+"y": 324.3,
+"site": "https://www.durangogov.org/index.aspx?NID=544"
 },
 {
 "name": "Campton Mountain",
@@ -5288,7 +5631,8 @@
 "rank": 352,
 "region": "New England",
 "x": 891.1,
-"y": 136.2
+"y": 136.2,
+"site": "https://camptonmountain.com/"
 },
 {
 "name": "Skaneateles Ski Club",
@@ -5304,7 +5648,8 @@
 "rank": 353,
 "region": "New York & Mid-Atlantic",
 "x": 820.6,
-"y": 175.1
+"y": 175.1,
+"site": "https://www.skiskan.com/"
 },
 {
 "name": "Chipmunk Hill",
@@ -5319,7 +5664,8 @@
 "rank": 354,
 "region": "Rockies",
 "x": 204.0,
-"y": 144.8
+"y": 144.8,
+"site": "https://challischamber.com/destinations/chipmunk-ski-hill/"
 },
 {
 "name": "Buck Hill",
@@ -5334,7 +5680,8 @@
 "rank": 355,
 "region": "Midwest",
 "x": 541.7,
-"y": 166.8
+"y": 166.8,
+"site": "https://buckhill.com/"
 },
 {
 "name": "Titcomb Mountain",
@@ -5349,7 +5696,8 @@
 "rank": 356,
 "region": "New England",
 "x": 908.9,
-"y": 113.0
+"y": 113.0,
+"site": "https://www.titcombmountain.com/"
 },
 {
 "name": "Mount Pleasant",
@@ -5364,7 +5712,8 @@
 "rank": 357,
 "region": "New York & Mid-Atlantic",
 "x": 764.0,
-"y": 210.6
+"y": 210.6,
+"site": "https://www.skimountpleasant.com/"
 },
 {
 "name": "Swiss Valley",
@@ -5379,7 +5728,8 @@
 "rank": 358,
 "region": "Midwest",
 "x": 668.2,
-"y": 221.5
+"y": 221.5,
+"site": "https://www.skiswissvalley.com/"
 },
 {
 "name": "Mount Kato",
@@ -5394,7 +5744,8 @@
 "rank": 359,
 "region": "Midwest",
 "x": 529.9,
-"y": 180.6
+"y": 180.6,
+"site": "https://mountkato.com/"
 },
 {
 "name": "Mt. Zion",
@@ -5409,7 +5760,8 @@
 "rank": 360,
 "region": "Midwest",
 "x": 589.4,
-"y": 124.9
+"y": 124.9,
+"site": "https://www.gogebic.edu/community/mtzion.html"
 },
 {
 "name": "Timber Ridge",
@@ -5424,7 +5776,8 @@
 "rank": 361,
 "region": "Midwest",
 "x": 667.8,
-"y": 211.4
+"y": 211.4,
+"site": "https://www.timberridgeski.com/"
 },
 {
 "name": "Woods Valley",
@@ -5439,7 +5792,8 @@
 "rank": 362,
 "region": "New York & Mid-Atlantic",
 "x": 834.2,
-"y": 163.3
+"y": 163.3,
+"site": "https://www.woodsvalleyskiarea.com/"
 },
 {
 "name": "Bryce Resort",
@@ -5454,7 +5808,8 @@
 "rank": 363,
 "region": "South",
 "x": 798.1,
-"y": 275.2
+"y": 275.2,
+"site": "https://bryceresort.com/"
 },
 {
 "name": "Nashoba Valley",
@@ -5469,7 +5824,8 @@
 "rank": 364,
 "region": "New England",
 "x": 901.4,
-"y": 164.7
+"y": 164.7,
+"site": "https://www.skinashoba.com/"
 },
 {
 "name": "Mystic Mountain",
@@ -5484,7 +5840,8 @@
 "rank": 365,
 "region": "New York & Mid-Atlantic",
 "x": 780.7,
-"y": 255.0
+"y": 255.0,
+"site": "https://www.nemacolin.com/"
 },
 {
 "name": "Skeetawk",
@@ -5499,7 +5856,8 @@
 "rank": 366,
 "region": "Alaska",
 "x": 114.5,
-"y": 539.9
+"y": 539.9,
+"site": "https://skeetawk.com/"
 },
 {
 "name": "Ski Bradford",
@@ -5514,7 +5872,8 @@
 "rank": 367,
 "region": "New England",
 "x": 906.4,
-"y": 158.6
+"y": 158.6,
+"site": "https://skibradford.com/"
 },
 {
 "name": "Mont du Lac",
@@ -5529,7 +5888,8 @@
 "rank": 368,
 "region": "Midwest",
 "x": 556.1,
-"y": 122.6
+"y": 122.6,
+"site": "https://www.mdlresort.com"
 },
 {
 "name": "Mount Pisgah",
@@ -5544,7 +5904,8 @@
 "rank": 369,
 "region": "New York & Mid-Atlantic",
 "x": 848.8,
-"y": 135.5
+"y": 135.5,
+"site": "https://saranaclakeny.gov/mount-pisgah/"
 },
 {
 "name": "Maple Ski Ridge",
@@ -5559,7 +5920,8 @@
 "rank": 370,
 "region": "New York & Mid-Atlantic",
 "x": 858.2,
-"y": 169.1
+"y": 169.1,
+"site": "https://www.mapleskiridge.com/"
 },
 {
 "name": "Lost Valley",
@@ -5574,7 +5936,8 @@
 "rank": 371,
 "region": "New England",
 "x": 910.3,
-"y": 124.7
+"y": 124.7,
+"site": "https://www.lostvalleyski.com/"
 },
 {
 "name": "Mt. Eustis",
@@ -5589,7 +5952,8 @@
 "rank": 372,
 "region": "New England",
 "x": 886.0,
-"y": 127.4
+"y": 127.4,
+"site": "https://www.mteustis.org/"
 },
 {
 "name": "Leavenworth Ski Hill",
@@ -5604,7 +5968,8 @@
 "rank": 373,
 "region": "Pacific Northwest",
 "x": 122.4,
-"y": 52.9
+"y": 52.9,
+"site": "https://skileavenworth.com/"
 },
 {
 "name": "Boston Mills",
@@ -5619,7 +5984,8 @@
 "rank": 374,
 "region": "Midwest",
 "x": 741.3,
-"y": 227.8
+"y": 227.8,
+"site": "https://www.bmbw.com/"
 },
 {
 "name": "Dry Hill",
@@ -5634,7 +6000,8 @@
 "rank": 375,
 "region": "New York & Mid-Atlantic",
 "x": 822.8,
-"y": 151.0
+"y": 151.0,
+"site": "https://skidryhill.com/"
 },
 {
 "name": "Andes Tower Hills",
@@ -5649,7 +6016,8 @@
 "rank": 376,
 "region": "Midwest",
 "x": 503.9,
-"y": 141.8
+"y": 141.8,
+"site": "https://www.andestowerhills.com/"
 },
 {
 "name": "Christmas Mountain",
@@ -5664,7 +6032,8 @@
 "rank": 377,
 "region": "Midwest",
 "x": 598.4,
-"y": 189.6
+"y": 189.6,
+"site": "https://christmasmountainvillage.co/"
 },
 {
 "name": "Little Switzerland",
@@ -5679,7 +6048,8 @@
 "rank": 378,
 "region": "Midwest",
 "x": 624.7,
-"y": 193.8
+"y": 193.8,
+"site": "https://www.littleswitz.com/"
 },
 {
 "name": "Quarry Road",
@@ -5694,7 +6064,8 @@
 "rank": 379,
 "region": "New England",
 "x": 917.4,
-"y": 112.2
+"y": 112.2,
+"site": "https://quarryroad.org/"
 },
 {
 "name": "Appalachian Ski Mtn.",
@@ -5709,7 +6080,8 @@
 "rank": 380,
 "region": "South",
 "x": 757.2,
-"y": 343.4
+"y": 343.4,
+"site": "https://appskimtn.com/"
 },
 {
 "name": "Thrill Hills",
@@ -5724,7 +6096,8 @@
 "rank": 381,
 "region": "Midwest",
 "x": 467.7,
-"y": 126.1
+"y": 126.1,
+"site": "https://skithrillhills.com/"
 },
 {
 "name": "Pocono Ranch Lands",
@@ -5755,7 +6128,8 @@
 "rank": 383,
 "region": "Midwest",
 "x": 532.2,
-"y": 228.5
+"y": 228.5,
+"site": "https://sevenoaksrec.com"
 },
 {
 "name": "Tyrol Basin",
@@ -5770,7 +6144,8 @@
 "rank": 384,
 "region": "Midwest",
 "x": 600.4,
-"y": 202.3
+"y": 202.3,
+"site": "https://www.tyrolbasin.com"
 },
 {
 "name": "Heiliger Huegel",
@@ -5786,7 +6161,8 @@
 "rank": 385,
 "region": "Midwest",
 "x": 624.3,
-"y": 195.8
+"y": 195.8,
+"site": "https://www.hhskiclub.com/"
 },
 {
 "name": "Ski Ward",
@@ -5801,7 +6177,8 @@
 "rank": 386,
 "region": "New England",
 "x": 899.0,
-"y": 171.1
+"y": 171.1,
+"site": "https://skiward.com/"
 },
 {
 "name": "Val Bialas",
@@ -5816,7 +6193,8 @@
 "rank": 387,
 "region": "New York & Mid-Atlantic",
 "x": 837.3,
-"y": 167.6
+"y": 167.6,
+"site": "https://www.cityofutica.com/departments/parks-and-recreation/parks-open-spaces/index"
 },
 {
 "name": "Hidden Valley",
@@ -5831,7 +6209,8 @@
 "rank": 388,
 "region": "Midwest",
 "x": 591.9,
-"y": 306.2
+"y": 306.2,
+"site": "https://www.hiddenvalleyski.com/"
 },
 {
 "name": "Mt. Holiday",
@@ -5846,7 +6225,8 @@
 "rank": 389,
 "region": "Midwest",
 "x": 666.3,
-"y": 157.7
+"y": 157.7,
+"site": "https://www.mt-holiday.com/"
 },
 {
 "name": "Snow Creek",
@@ -5861,7 +6241,8 @@
 "rank": 390,
 "region": "Midwest",
 "x": 515.9,
-"y": 287.4
+"y": 287.4,
+"site": "https://skisnowcreek.com/"
 },
 {
 "name": "Kanc Recreation Area",
@@ -5876,7 +6257,8 @@
 "rank": 391,
 "region": "New England",
 "x": 889.2,
-"y": 132.3
+"y": 132.3,
+"site": "https://www.lincolnnh.org/recreation"
 },
 {
 "name": "Mt. Ashwabay",
@@ -5891,7 +6273,8 @@
 "rank": 392,
 "region": "Midwest",
 "x": 577.6,
-"y": 118.8
+"y": 118.8,
+"site": "https://www.mtashwabay.org/"
 },
 {
 "name": "Hilltop",
@@ -5906,7 +6289,8 @@
 "rank": 393,
 "region": "Alaska",
 "x": 113.0,
-"y": 544.8
+"y": 544.8,
+"site": "https://www.hilltopskiarea.org/"
 },
 {
 "name": "Mount Prospect",
@@ -5921,7 +6305,8 @@
 "rank": 394,
 "region": "New England",
 "x": 888.2,
-"y": 123.1
+"y": 123.1,
+"site": "https://www.mountprospectskitow.com/"
 },
 {
 "name": "Hillberg",
@@ -5937,7 +6322,8 @@
 "rank": 395,
 "region": "Alaska",
 "x": 112.6,
-"y": 543.8
+"y": 543.8,
+"site": "https://jberlife.com/Hillberg/"
 },
 {
 "name": "Snow Snake",
@@ -5952,7 +6338,8 @@
 "rank": 396,
 "region": "Midwest",
 "x": 680.1,
-"y": 174.1
+"y": 174.1,
+"site": "https://www.snowsnake.net/"
 },
 {
 "name": "Franklin Veterans Memorial",
@@ -5967,7 +6354,8 @@
 "rank": 397,
 "region": "New England",
 "x": 892.2,
-"y": 145.9
+"y": 145.9,
+"site": "https://www.skithevets.org/"
 },
 {
 "name": "Spruce Mountain",
@@ -5982,7 +6370,8 @@
 "rank": 398,
 "region": "New England",
 "x": 909.4,
-"y": 116.8
+"y": 116.8,
+"site": "https://sprucemountain.org"
 },
 {
 "name": "Bellows Falls Ski Tow",
@@ -5997,7 +6386,8 @@
 "rank": 399,
 "region": "New England",
 "x": 881.9,
-"y": 156.0
+"y": 156.0,
+"site": "https://www.rockinghamvt.org/recreationcenter"
 },
 {
 "name": "Sunburst",
@@ -6012,7 +6402,8 @@
 "rank": 400,
 "region": "Midwest",
 "x": 625.3,
-"y": 190.2
+"y": 190.2,
+"site": "https://skisunburst.com/"
 },
 {
 "name": "Kendall Mountain",
@@ -6027,7 +6418,8 @@
 "rank": 401,
 "region": "Rockies",
 "x": 291.7,
-"y": 312.7
+"y": 312.7,
+"site": "https://www.skikendall.com/"
 },
 {
 "name": "Ski Sawmill",
@@ -6042,7 +6434,8 @@
 "rank": 402,
 "region": "New York & Mid-Atlantic",
 "x": 811.4,
-"y": 209.6
+"y": 209.6,
+"site": "https://skisawmill.com/"
 },
 {
 "name": "The Rock Snowpark",
@@ -6057,7 +6450,8 @@
 "rank": 403,
 "region": "Midwest",
 "x": 629.7,
-"y": 202.9
+"y": 202.9,
+"site": "https://crystalridge.com/"
 },
 {
 "name": "Fox Hill",
@@ -6073,7 +6467,8 @@
 "rank": 404,
 "region": "Midwest",
 "x": 625.0,
-"y": 193.0
+"y": 193.0,
+"site": "https://www.foxhill.org/"
 },
 {
 "name": "Lake City Ski Hill",
@@ -6088,7 +6483,8 @@
 "rank": 405,
 "region": "Rockies",
 "x": 298.2,
-"y": 308.9
+"y": 308.9,
+"site": "https://www.skilakecity.com/"
 },
 {
 "name": "Yawgoo Valley",
@@ -6103,7 +6499,8 @@
 "rank": 406,
 "region": "New England",
 "x": 906.0,
-"y": 187.7
+"y": 187.7,
+"site": "https://yawgoo.com/"
 },
 {
 "name": "Ski Snowstar",
@@ -6118,7 +6515,8 @@
 "rank": 407,
 "region": "Midwest",
 "x": 586.7,
-"y": 240.2
+"y": 240.2,
+"site": "https://www.skisnowstar.com/"
 },
 {
 "name": "Hickory Hills",
@@ -6133,7 +6531,8 @@
 "rank": 408,
 "region": "Midwest",
 "x": 663.9,
-"y": 157.4
+"y": 157.4,
+"site": "https://www.traversecitymi.gov/government/city-departments/hickory-hills/hickory-hills.html"
 },
 {
 "name": "Steeplechase",
@@ -6148,7 +6547,8 @@
 "rank": 409,
 "region": "Midwest",
 "x": 554.5,
-"y": 177.3
+"y": 177.3,
+"site": "https://www.steeplechaseevents.com/"
 },
 {
 "name": "Buena Vista",
@@ -6163,7 +6563,8 @@
 "rank": 410,
 "region": "Midwest",
 "x": 515.3,
-"y": 100.9
+"y": 100.9,
+"site": "https://bvskiarea.com/"
 },
 {
 "name": "Red Hill",
@@ -6178,7 +6579,8 @@
 "rank": 411,
 "region": "New England",
 "x": 894.8,
-"y": 138.0
+"y": 138.0,
+"site": "https://www.redhillskiclub.org/"
 },
 {
 "name": "Granlibakken",
@@ -6193,7 +6595,8 @@
 "rank": 412,
 "region": "Sierra & California",
 "x": 81.6,
-"y": 241.4
+"y": 241.4,
+"site": "https://www.granlibakken.com/"
 },
 {
 "name": "The Mountain Top",
@@ -6208,7 +6611,8 @@
 "rank": 413,
 "region": "Midwest",
 "x": 624.2,
-"y": 210.5
+"y": 210.5,
+"site": "https://www.grandgeneva.com/ski-snow-sports"
 },
 {
 "name": "Camp 10",
@@ -6223,7 +6627,8 @@
 "rank": 414,
 "region": "Midwest",
 "x": 601.2,
-"y": 145.1
+"y": 145.1,
+"site": "https://www.townofharrisonwisconsin.com/pg/ski"
 },
 {
 "name": "Campgaw Mountain",
@@ -6238,7 +6643,8 @@
 "rank": 415,
 "region": "New York & Mid-Atlantic",
 "x": 864.7,
-"y": 208.8
+"y": 208.8,
+"site": "https://www.skicampgaw.com/"
 },
 {
 "name": "Hyland Hills",
@@ -6253,7 +6659,8 @@
 "rank": 416,
 "region": "Midwest",
 "x": 540.3,
-"y": 164.1
+"y": 164.1,
+"site": "https://www.threeriversparks.org/location/hyland-hills-ski-area"
 },
 {
 "name": "Camp Ethan Allen",
@@ -6284,7 +6691,8 @@
 "rank": 418,
 "region": "New England",
 "x": 898.6,
-"y": 140.3
+"y": 140.3,
+"site": "https://www.wolfeboronh.us/abenaki-ski-areapop-whalen-ice-arts-center/abenaki-ski-area"
 },
 {
 "name": "Wissahickon Ski Club",
@@ -6300,7 +6708,8 @@
 "rank": 419,
 "region": "New York & Mid-Atlantic",
 "x": 851.8,
-"y": 234.8
+"y": 234.8,
+"site": "https://wsc1945.wildapricot.org/"
 },
 {
 "name": "Mount Ski Gull",
@@ -6315,7 +6724,8 @@
 "rank": 420,
 "region": "Midwest",
 "x": 523.4,
-"y": 128.2
+"y": 128.2,
+"site": "https://www.mountskigull.com"
 },
 {
 "name": "Detroit Mountain",
@@ -6330,7 +6740,8 @@
 "rank": 421,
 "region": "Midwest",
 "x": 501.4,
-"y": 120.0
+"y": 120.0,
+"site": "https://detroitmountain.com"
 },
 {
 "name": "Kettlebowl",
@@ -6345,7 +6756,8 @@
 "rank": 422,
 "region": "Midwest",
 "x": 611.2,
-"y": 150.7
+"y": 150.7,
+"site": "https://kettlebowl.org/"
 },
 {
 "name": "Villa Roma",
@@ -6360,7 +6772,8 @@
 "rank": 423,
 "region": "New York & Mid-Atlantic",
 "x": 848.4,
-"y": 196.0
+"y": 196.0,
+"site": "https://www.villaroma.com/"
 },
 {
 "name": "Mt. Jefferson",
@@ -6390,7 +6803,8 @@
 "rank": 425,
 "region": "Midwest",
 "x": 584.1,
-"y": 180.8
+"y": 180.8,
+"site": "https://mccoy.armymwr.com/programs/whitetail-ridge-ski-area"
 },
 {
 "name": "The Homestead",
@@ -6405,7 +6819,8 @@
 "rank": 426,
 "region": "Midwest",
 "x": 658.7,
-"y": 154.5
+"y": 154.5,
+"site": "https://www.thehomesteadresort.com/"
 },
 {
 "name": "Ausblick",
@@ -6421,7 +6836,8 @@
 "rank": 427,
 "region": "Midwest",
 "x": 625.3,
-"y": 198.5
+"y": 198.5,
+"site": "https://www.ausblick.org/"
 },
 {
 "name": "Saw Creek Estates",
@@ -6437,7 +6853,8 @@
 "rank": 428,
 "region": "New York & Mid-Atlantic",
 "x": 850.3,
-"y": 210.5
+"y": 210.5,
+"site": "https://www.sawcreek.org/"
 },
 {
 "name": "Brantling",
@@ -6452,7 +6869,8 @@
 "rank": 429,
 "region": "New York & Mid-Atlantic",
 "x": 807.7,
-"y": 172.3
+"y": 172.3,
+"site": "https://www.brantling.com/"
 },
 {
 "name": "Salmonberry Hill",
@@ -6467,7 +6885,8 @@
 "rank": 430,
 "region": "Alaska",
 "x": 126.7,
-"y": 544.1
+"y": 544.1,
+"site": "https://www.valdezak.gov/754/Salmonberry-Ski-Hill"
 },
 {
 "name": "Bottineau Winter Park",
@@ -6482,7 +6901,8 @@
 "rank": 431,
 "region": "Midwest",
 "x": 430.6,
-"y": 70.3
+"y": 70.3,
+"site": "https://skibwp.com/"
 },
 {
 "name": "Skytop",
@@ -6498,7 +6918,8 @@
 "rank": 432,
 "region": "New York & Mid-Atlantic",
 "x": 846.7,
-"y": 208.6
+"y": 208.6,
+"site": "https://www.skytop.com/activity/skiing/"
 },
 {
 "name": "Keyes Peak",
@@ -6513,7 +6934,8 @@
 "rank": 433,
 "region": "Midwest",
 "x": 619.7,
-"y": 135.9
+"y": 135.9,
+"site": "https://www.exploreflorencecounty.com/tourism/featured-destinations/keyes-peak-recreation-area/"
 },
 {
 "name": "Missaukee Mountain",
@@ -6528,7 +6950,8 @@
 "rank": 434,
 "region": "Midwest",
 "x": 671.8,
-"y": 165.1
+"y": 165.1,
+"site": "https://cityoflakecity.com/missaukee-mountain/"
 },
 {
 "name": "Mount Itasca",
@@ -6543,7 +6966,8 @@
 "rank": 435,
 "region": "Midwest",
 "x": 537.5,
-"y": 108.9
+"y": 108.9,
+"site": "https://www.mtitasca.com/"
 },
 {
 "name": "Quoggy Jo",
@@ -6558,7 +6982,8 @@
 "rank": 436,
 "region": "New England",
 "x": 929.9,
-"y": 57.8
+"y": 57.8,
+"site": "https://www.skiquoggyjo.org/"
 },
 {
 "name": "Newcomb Ski Slope",
@@ -6573,7 +6998,8 @@
 "rank": 437,
 "region": "New York & Mid-Atlantic",
 "x": 850.0,
-"y": 144.2
+"y": 144.2,
+"site": "https://www.newcombny.gov/home/public-facilities/"
 },
 {
 "name": "Oglebay",
@@ -6588,7 +7014,8 @@
 "rank": 438,
 "region": "South",
 "x": 760.8,
-"y": 251.5
+"y": 251.5,
+"site": "https://oglebay.com/explore/winter-sports/"
 },
 {
 "name": "Great Bear",
@@ -6603,7 +7030,8 @@
 "rank": 439,
 "region": "Midwest",
 "x": 487.1,
-"y": 193.5
+"y": 193.5,
+"site": "https://www.greatbearpark.com/"
 },
 {
 "name": "Harrington Hill",
@@ -6633,7 +7061,8 @@
 "rank": 441,
 "region": "New England",
 "x": 881.4,
-"y": 162.7
+"y": 162.7,
+"site": "https://www.brattski.org/"
 },
 {
 "name": "Boyce Park",
@@ -6648,7 +7077,8 @@
 "rank": 442,
 "region": "New York & Mid-Atlantic",
 "x": 774.8,
-"y": 241.0
+"y": 241.0,
+"site": "https://www.alleghenycounty.us/Parks-and-Events/Activities/Skiing-and-Snowboarding"
 },
 {
 "name": "McIntyre",
@@ -6663,7 +7093,8 @@
 "rank": 443,
 "region": "New England",
 "x": 898.8,
-"y": 154.5
+"y": 154.5,
+"site": "https://www.mcintyreskiarea.com/"
 },
 {
 "name": "Arrowhead",
@@ -6678,7 +7109,8 @@
 "rank": 444,
 "region": "New England",
 "x": 882.5,
-"y": 150.3
+"y": 150.3,
+"site": "https://www.arrowheadnh.com/"
 },
 {
 "name": "Hard'ack",
@@ -6724,7 +7156,8 @@
 "rank": 447,
 "region": "Midwest",
 "x": 558.9,
-"y": 118.8
+"y": 118.8,
+"site": "https://duluthmn.gov/parks/parks-listing/chester-park/"
 },
 {
 "name": "Mt. McSauba",
@@ -6739,7 +7172,8 @@
 "rank": 448,
 "region": "Midwest",
 "x": 669.1,
-"y": 143.8
+"y": 143.8,
+"site": "https://www.charlevoixmi.gov/331/Mt-McSauba"
 },
 {
 "name": "Blackhawk Ski Club",
@@ -6755,7 +7189,8 @@
 "rank": 449,
 "region": "Midwest",
 "x": 603.9,
-"y": 201.2
+"y": 201.2,
+"site": "https://www.blackhawkskiclub.org/"
 },
 {
 "name": "Locust Lake Village",
@@ -6771,7 +7206,8 @@
 "rank": 450,
 "region": "New York & Mid-Atlantic",
 "x": 841.8,
-"y": 212.0
+"y": 212.0,
+"site": "https://locustlakevillage.org/ski-slope/"
 },
 {
 "name": "Forest Springs",
@@ -6787,7 +7223,8 @@
 "rank": 451,
 "region": "Midwest",
 "x": 590.0,
-"y": 150.2
+"y": 150.2,
+"site": "https://forestsprings.us/"
 },
 {
 "name": "Big Creek",
@@ -6803,7 +7240,8 @@
 "rank": 452,
 "region": "Midwest",
 "x": 746.3,
-"y": 218.2
+"y": 218.2,
+"site": "https://www.clevelandskiclub.com/about"
 },
 {
 "name": "Villa Olivia",
@@ -6818,7 +7256,8 @@
 "rank": 453,
 "region": "Midwest",
 "x": 628.1,
-"y": 223.9
+"y": 223.9,
+"site": "https://bartlettparks.org/villa-olivia/"
 },
 {
 "name": "Beartown",
@@ -6833,7 +7272,8 @@
 "rank": 454,
 "region": "New York & Mid-Atlantic",
 "x": 855.1,
-"y": 124.2
+"y": 124.2,
+"site": "https://www.beartownskiarea.com/"
 },
 {
 "name": "Powderhouse Hill",
@@ -6879,7 +7319,8 @@
 "rank": 457,
 "region": "Midwest",
 "x": 617.1,
-"y": 149.1
+"y": 149.1,
+"site": "https://skipaulbunyan.com/"
 },
 {
 "name": "The Hideout",
@@ -6895,7 +7336,8 @@
 "rank": 458,
 "region": "New York & Mid-Atlantic",
 "x": 843.7,
-"y": 204.8
+"y": 204.8,
+"site": "https://www.hideoutassoc.com/Amenities/Ski_Hill.aspx"
 },
 {
 "name": "Kewaunee County Winter Park",
@@ -6910,7 +7352,8 @@
 "rank": 459,
 "region": "Midwest",
 "x": 634.2,
-"y": 167.4
+"y": 167.4,
+"site": "https://www.kewauneeco.org/departments/promotions-recreation/county-parks/winter-park/"
 },
 {
 "name": "Nutt Hill",
@@ -6925,7 +7368,8 @@
 "rank": 460,
 "region": "Midwest",
 "x": 628.6,
-"y": 184.0
+"y": 184.0,
+"site": "https://nutthillwinterpark.com/"
 },
 {
 "name": "Standing Rocks",
@@ -6940,7 +7384,8 @@
 "rank": 461,
 "region": "Midwest",
 "x": 604.6,
-"y": 170.3
+"y": 170.3,
+"site": "https://www.co.portage.wi.gov/329/Standing-Rocks-Park"
 },
 {
 "name": "Cloudmont",
@@ -6955,7 +7400,8 @@
 "rank": 462,
 "region": "South",
 "x": 690.4,
-"y": 389.9
+"y": 389.9,
+"site": "https://cloudmont.com/"
 },
 {
 "name": "Sleepy Hollow",
@@ -6970,7 +7416,8 @@
 "rank": 463,
 "region": "Midwest",
 "x": 539.5,
-"y": 238.4
+"y": 238.4,
+"site": "https://sleepyhollowsportspark.com/"
 },
 {
 "name": "Powers Bluff",
@@ -6985,7 +7432,8 @@
 "rank": 464,
 "region": "Midwest",
 "x": 593.6,
-"y": 168.8
+"y": 168.8,
+"site": "https://www.woodcountywi.gov/departments/parks/PowersBluff.aspx"
 },
 {
 "name": "Gladstone Sports Park",
@@ -7000,7 +7448,8 @@
 "rank": 465,
 "region": "Midwest",
 "x": 639.6,
-"y": 134.9
+"y": 134.9,
+"site": "https://gladstonemi.org/parks-and-recreation/page/john-melissa-besse-sports-park"
 },
 {
 "name": "Sahalie Ski Club",
@@ -7031,7 +7480,8 @@
 "rank": 467,
 "region": "New England",
 "x": 920.1,
-"y": 106.3
+"y": 106.3,
+"site": "https://www.pinnacleskiclub.com/"
 },
 {
 "name": "Sapphire Valley",
@@ -7046,7 +7496,8 @@
 "rank": 468,
 "region": "South",
 "x": 735.4,
-"y": 370.8
+"y": 370.8,
+"site": "https://skisapphirevalley.com/"
 },
 {
 "name": "Crystella Ski Hill",
@@ -7061,7 +7512,8 @@
 "rank": 469,
 "region": "Midwest",
 "x": 618.6,
-"y": 131.5
+"y": 131.5,
+"site": "https://crystalfalls.org/skiing"
 },
 {
 "name": "Mulligan's Hollow",
@@ -7076,7 +7528,8 @@
 "rank": 470,
 "region": "Midwest",
 "x": 658.7,
-"y": 197.1
+"y": 197.1,
+"site": "https://www.mulliganshollow.org"
 },
 {
 "name": "Northampton Park",
@@ -7091,7 +7544,8 @@
 "rank": 471,
 "region": "New York & Mid-Atlantic",
 "x": 794.5,
-"y": 174.1
+"y": 174.1,
+"site": "https://www.monroecounty.gov/parks-northampton"
 },
 {
 "name": "Big Valley",
@@ -7121,7 +7575,8 @@
 "rank": 473,
 "region": "Midwest",
 "x": 673.8,
-"y": 142.4
+"y": 142.4,
+"site": "https://www.petoskey.us/services/parks___recreation/parks/winter_sports_park.php"
 },
 {
 "name": "Triangle Sports Area",
@@ -7151,7 +7606,8 @@
 "rank": 475,
 "region": "Midwest",
 "x": 630.8,
-"y": 229.0
+"y": 229.0,
+"site": "https://www.fourlakessnowsports.com/"
 },
 {
 "name": "Sault Seal",
@@ -7166,7 +7622,8 @@
 "rank": 476,
 "region": "Midwest",
 "x": 680.2,
-"y": 116.5
+"y": 116.5,
+"site": "https://www.saultcity.com/parksrec/page/sault-seal-recreation-area"
 },
 {
 "name": "Dynamite Hill",
@@ -7181,7 +7638,8 @@
 "rank": 477,
 "region": "New York & Mid-Atlantic",
 "x": 857.6,
-"y": 149.4
+"y": 149.4,
+"site": "https://www.chesterwcny.gov/dynamite-hill"
 },
 {
 "name": "Elm Creek",
@@ -7196,7 +7654,8 @@
 "rank": 478,
 "region": "Midwest",
 "x": 539.0,
-"y": 157.4
+"y": 157.4,
+"site": "https://www.threeriversparks.org/location/elm-creek-winter-recreation-area"
 },
 {
 "name": "Lee's Ski Hill",
@@ -7211,7 +7670,8 @@
 "rank": 479,
 "region": "Rockies",
 "x": 292.0,
-"y": 308.0
+"y": 308.0,
+"site": "https://www.cityofouray.com/city_offices/city_resources/lee_s_ski_hill.php"
 },
 {
 "name": "Plumtree",
@@ -7227,7 +7687,8 @@
 "rank": 480,
 "region": "Midwest",
 "x": 600.0,
-"y": 222.5
+"y": 222.5,
+"site": "https://www.golakecarroll.com/"
 },
 {
 "name": "Snow Park at Alpine Hills",
