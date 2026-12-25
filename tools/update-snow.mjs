@@ -81,7 +81,7 @@ for(let i=0;i<resorts.length;i+=40){
   const w=govt[r.id];if(w)h.time.forEach((t,n)=>{if(t>now&&w.has(t))h.snowfall[n]=w.get(t)});
   const day=t=>new Date((t+off)*1000).toISOString().slice(0,10),today=day(now);
   out[r.id]={temp:round(c.temperature_2m),code:c.weather_code,snowing:c.snowfall>0,wind:round(c.wind_speed_10m),gust:round(c.wind_gusts_10m),
-   h1:sum(-1,0),...behind(r,sum),next24:sum(0,24),next72:sum(0,72),nws:!!w,...(said[r.id]&&{said:said[r.id]}),
+   h1:sum(-1,0),...behind(r,sum),next24:sum(0,24),next48:sum(0,48),next72:sum(0,72),nws:!!w,...(said[r.id]&&{said:said[r.id]}),
    days:d.time.map((t,n)=>({date:day(t),snow:inch(h.time.reduce((s,x,m)=>x>t&&x<=t+86400?s+(h.snowfall[m]||0):s,0)),hi:round(d.temperature_2m_max[n]),lo:round(d.temperature_2m_min[n]),code:d.weather_code[n]})).filter(x=>x.date>=today)}});
  await wait(1500);
 }

@@ -212,13 +212,16 @@ const poster=l=>{const h=hash(l.id),p=h%PAL.length,v=(n,c)=>PAL[c].slice(1).map(
 
 const SKY={0:'Clear',1:'Mostly clear',2:'Some clouds',3:'Cloudy',45:'Fog',48:'Freezing fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Heavy snow showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
 const num=v=>v==null?'–':(+v).toLocaleString('en-US'),inches=v=>v==null?'–':v<=0?'0 in':v<1?`${(+v).toFixed(1)} in`:`${Math.round(v)} in`,long=v=>v>0&&v<1?`${(+v).toFixed(1)} inches`:`${Math.round(v||0)} inch${Math.round(v)===1?'':'es'}`,deg=v=>v==null?'–':`${Math.round(v)}°`;
+const ahead=n=>n===1?'24 hours':n+' days';
 const count=(n,w)=>`${num(n)} ${w}${n===1?'':'s'}`,place=l=>`${l.town}, ${l.state}`;
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C5 15.500 3 12 3 8.700A4.700 4.700 0 0 1 12 7a4.700 4.700 0 0 1 9 1.700c0 3.300-2 6.800-9 11.800z"/></svg>';
 const REGIONS=['Rockies','Sierra & California','Pacific Northwest','Southwest','Midwest','New England','New York & Mid-Atlantic','South','Alaska'];
 const MODES={now:['Snowing now',s=>s.snowing?Math.max(.1,s.next24):0],h24:['Last 24 hours',s=>s.h24],next72:['Next 3 days',s=>s.next72],d7:['Last 7 days',s=>s.d7],season:['This season',s=>s.season]};
 
 let R=[],S={},MAP={land:'',lines:''},updated=null,saved=get('saved',[]),F={q:'',state:'',min:'',sort:'new',region:'',now:false,soon:false},NF={region:'',days:7},SF={region:'',state:'',by:'season'},span='h24',live=null,shown=30,mode='h24',picked='';
-const snow=l=>S[l.id]||{},by=id=>R.find(l=>l.id===id),week=(l,n=7)=>(snow(l).days||[]).slice(0,n).reduce((a,d)=>a+d.snow,0);
+const snow=l=>S[l.id]||{},by=id=>R.find(l=>l.id===id),sum=(l,n=7)=>(snow(l).days||[]).slice(0,n).reduce((a,d)=>a+d.snow,0),
+ // the next day or two are counted from this hour; longer spans are whole days
+ week=(l,n=7)=>(n===1?snow(l).next24:n===2?snow(l).next48:null)??sum(l,n);
 const dayName=(d,long)=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:long?'long':'short'});
 const heart=l=>`<button class="save" data-save="${e(l.id)}" aria-pressed="${saved.includes(l.id)}" aria-label="Save ${e(l.name)}">${HEART}</button>`;
 // the menu beside "Most new snow": [choice, words under the amount]
@@ -239,7 +242,7 @@ const RANK={
  next24:['Next 24 hours','Most snow in the next 24 hours','on the way',s=>s.next24,'ahead','What the forecast expects, mostly from the National Weather Service. It changes through the day.']};
 const rankBy=k=>k==='season'?ranked:R.filter(l=>RANK[k][3](snow(l))>=.05).sort((a,b)=>RANK[k][3](snow(b))-RANK[k][3](snow(a))||a.rank-b.rank);
 const bigRow=(l,n,k='season',most=snow(ranked[0]).season)=>{const s=snow(l),x=RANK[k][3](s),own=k==='season'&&s.seasonSrc==='resort';return`<li><a href="#resort-${e(l.id)}"><span class="no">${n}</span><b>${e(l.name)}</b><span class="mute">${e(place(l))}${own?`<br>Resort's own total, ${onDay(s.seasonDate)}`:''}</span><span class="amt">${inches(x)}</span><i class="${RANK[k][4]}" style="width:${(x/(most||1)*100).toFixed(1)}%">${k==='season'&&fresh(s)>=.5?`<s role="img" aria-label="${long(fresh(s))} of it in the last 24 hours" style="width:${(fresh(s)/s.season*100).toFixed(1)}%"></s>`:''}</i></a></li>`};
-const nextRow=(l,n=7)=>{const b=best(l,n);return`<a href="#resort-${e(l.id)}">${poster(l)}<b>${e(l.name)}</b><span class="mute">${e(place(l))}<br>${b&&b.snow>0?`Most on ${dayName(b.date,true)}`:'No snow expected'}</span><span class="mute"><span class="t" style="color:var(--ink)">${inches(week(l,n))}</span><br>next ${n} days</span></a>`};
+const nextRow=(l,n=7)=>{const b=best(l,n);return`<a href="#resort-${e(l.id)}">${poster(l)}<b>${e(l.name)}</b><span class="mute">${e(place(l))}${n===1?'':`<br>${b&&b.snow>0?`Most on ${dayName(b.date,true)}`:'No snow expected'}`}</span><span class="mute"><span class="t" style="color:var(--ink)">${inches(week(l,n))}</span><br>next ${ahead(n)}</span></a>`};
 const opt=(list,v,none)=>`<option value="">${none}</option>`+list.map(x=>`<option${x===v?' selected':''}>${e(x)}</option>`).join('');
 const top=(f,n)=>R.filter(l=>S[l.id]&&f(l)>0).sort((a,b)=>f(b)-f(a)||a.rank-b.rank).slice(0,n);
 
@@ -308,8 +311,8 @@ function drawResort(l){
  <div class="bar"><h2>Nearby</h2><p class="t mute">${count(Math.round(by3[0]?.[0]||0),'mile')} to the closest</p></div><div class="grid three" style="margin-top:0">${by3.map(x=>card(x[1])).join('')}</div>`}
 function drawNext(){
  const n=NF.days,all=R.filter(l=>!NF.region||l.region===NF.region).filter(l=>week(l,n)>0).sort((a,b)=>week(b,n)-week(a,n)||a.rank-b.rank),r=all.slice(0,40),w=r[0];
- P.innerHTML=`<div class="top"><h1 tabindex="-1">Where it's going to snow</h1></div>${w?`<a class="offer" href="#resort-${e(w.id)}"><b>${e(w.name)}</b><span class="t">${long(week(w,n))} in the next ${n} days →</span></a>`:''}
- <div class="tools" style="grid-template-columns:1fr 1fr;margin:20px 0 32px"><label class="f">Region<select id="nf-region">${opt(REGIONS,NF.region,'All regions')}</select></label><label class="f" style="grid-column:auto">How far ahead<select id="nf-days">${[3,5,7].map(x=>`<option value="${x}"${x===n?' selected':''}>Next ${x} days</option>`).join('')}</select></label></div>
+ P.innerHTML=`<div class="top"><h1 tabindex="-1">Where it's going to snow</h1></div>${w?`<a class="offer" href="#resort-${e(w.id)}"><b>${e(w.name)}</b><span class="t">${long(week(w,n))} in the next ${ahead(n)} →</span></a>`:''}
+ <div class="tools" style="grid-template-columns:1fr 1fr;margin:20px 0 32px"><label class="f">Region<select id="nf-region">${opt(REGIONS,NF.region,'All regions')}</select></label><label class="f" style="grid-column:auto">How far ahead<select id="nf-days">${[1,2,3,5,7].map(x=>`<option value="${x}"${x===n?' selected':''}>Next ${count(x,'day')}</option>`).join('')}</select></label></div>
  <div class="jobs" style="border-top:1px solid var(--line)">${r.map(l=>nextRow(l,n)).join('')}</div>${r.length?all.length>40?`<p class="small mute" style="margin-top:28px">The top 40 of ${num(all.length)} resorts with snow on the way.</p>`:'':`<div class="empty" style="padding-top:20px"><h3>${updated?'No snow on the way':'The forecast didn\'t load'}</h3><p>${updated?'Try another region or look further ahead.':'Reload the page to try again.'}</p></div>`}`;
  for(const k of['region','days'])$('#nf-'+k).addEventListener('change',v=>{NF[k]=k==='days'?+v.target.value:v.target.value;drawNext();$('#nf-'+k).focus()})}
 function drawSeason(){
