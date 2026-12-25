@@ -1,0 +1,27 @@
+name: Update the snow and the site
+on:
+  push: {branches: [main]}
+  schedule: [{cron: '17 * * * *'}]
+  workflow_dispatch:
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: snow
+jobs:
+  snow:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: '${{ steps.live.outputs.page_url }}'}
+    steps:
+      - uses: actions/checkout@v7
+      - run: node tools/update-snow.mjs
+        env: {SNOCOUNTRY_KEY: '${{ secrets.SNOCOUNTRY_KEY }}'}
+      - name: Keep what the next update needs
+        run: |
+          git config user.name "snow bot"
+          git config user.email "snow-bot@users.noreply.github.com"
+          git add tools/*.json
+          git diff --cached --quiet || (git commit -m "Save the season so far" && git pull --rebase && git push)
+      - name: Gather the site
+        run: mkdir _site && cp -r index.html 404.html CNAME share.png *.json fonts _site/
+      - uses: actions/upload-pages-artifact@v5
+        with: {path: _site}
+      - id: live
+        uses: actions/deploy-pages@v5
