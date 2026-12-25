@@ -19,7 +19,9 @@ function lzw(s){
   if(c===257)break;if(c===256){fresh();continue}
   const e=c<t.length?t[c]:Buffer.concat([prev,prev.subarray(0,1)]);out.push(e);if(prev)t.push(Buffer.concat([prev,e.subarray(0,1)]));prev=e;if(t.length>=(1<<bits)-1&&bits<12)bits++}
  return Buffer.concat(out)}
-export const pick=(g,r)=>{const x=Math.floor((r.lon-g.west)/g.step),y=Math.floor((g.north-r.lat)/g.step);if(x<1||y<1||x>g.w-2||y>g.h-2)return null;let m=0;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)m=Math.max(m,g.v(x+i,y+j));return m};
+// A small hill takes its own square only: it would borrow the snow of the high peaks beside its town.
+const small=r=>r.rank>200&&r.vert<1000;
+export const pick=(g,r)=>{const x=Math.floor((r.lon-g.west)/g.step),y=Math.floor((g.north-r.lat)/g.step);if(x<1||y<1||x>g.w-2||y>g.h-2)return null;let m=0;const n=small(r)?0:1;for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)m=Math.max(m,g.v(x+i,y+j));return m};
 export async function noaa(resorts){
  const now=new Date(),t=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours()>=12?12:0));
  // the maps come out at midnight and noon UTC, some hours late; the season map only at noon

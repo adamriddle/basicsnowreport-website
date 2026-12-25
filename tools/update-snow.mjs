@@ -35,7 +35,7 @@ const govt={};{let i=0;await Promise.all(Array.from({length:6},async()=>{while(i
 writeFileSync(gridFile,JSON.stringify(grid,null,0));
 
 // SnoCountry: what the resorts reported
-const ST={Alaska:'ak',Arizona:'az',California:'ca',Colorado:'co',Idaho:'id',Maine:'me',Maryland:'md',Massachusetts:'ma',Michigan:'mi',Minnesota:'mn',Montana:'mt',Nevada:'nv','New Hampshire':'nh','New Jersey':'nj','New Mexico':'nm','New York':'ny','North Carolina':'nc',Oregon:'or',Pennsylvania:'pa','South Dakota':'sd',Utah:'ut',Vermont:'vt',Virginia:'va',Washington:'wa','West Virginia':'wv',Wisconsin:'wi',Wyoming:'wy'};
+const ST={Alaska:'ak',Arizona:'az',California:'ca',Colorado:'co',Idaho:'id',Maine:'me',Maryland:'md',Alabama:'al',Connecticut:'ct',Illinois:'il',Indiana:'in',Iowa:'ia',Missouri:'mo','North Dakota':'nd',Ohio:'oh','Rhode Island':'ri',Tennessee:'tn',Massachusetts:'ma',Michigan:'mi',Minnesota:'mn',Montana:'mt',Nevada:'nv','New Hampshire':'nh','New Jersey':'nj','New Mexico':'nm','New York':'ny','North Carolina':'nc',Oregon:'or',Pennsylvania:'pa','South Dakota':'sd',Utah:'ut',Vermont:'vt',Virginia:'va',Washington:'wa','West Virginia':'wv',Wisconsin:'wi',Wyoming:'wy'};
 const plain=n=>n.toLowerCase().replace(/\bmt\b\.?/g,'mount').replace(/['’.]/g,'').replace(/\b(ski|resort|area|mountain|the|at|and)\b|[^a-z0-9]+/g,'');
 const said={},key=process.env.SNOCOUNTRY_KEY,val=v=>v===''||v==null||isNaN(v)?null:+v;
 if(key)for(const state of process.env.SNOCOUNTRY_STATES?.split(',')||new Set(resorts.map(r=>r.state))){
@@ -43,7 +43,7 @@ if(key)for(const state of process.env.SNOCOUNTRY_STATES?.split(',')||new Set(res
   const a=await fetch(`https://feeds.snocountry.net/conditions.php?${new URLSearchParams({apiKey:key,states:ST[state],resortType:'Alpine',output:'json'})}`),j=await a.json();
   for(const x of j.items||[]){
    const r=resorts.find(r=>r.state===state&&plain(r.name)===plain(x.resortName)),low=val(x.newSnowMin),high=val(x.newSnowMax)??low;
-   if(!r){console.log('Not in the 200, or named differently:',x.resortName);continue}
+   if(!r){console.log('Not in the list, or named differently:',x.resortName);continue}
    const last=Date.parse(x.lastSnowFallDate),made=Date.parse(x.reportDateTime.slice(0,10)+'T00:00');
    // a report with no new snow leaves the field empty: count that as zero when the last snowfall was days before
    said[r.id]={at:x.reportDateTime,site:/^https?:/.test(x.webSiteLink)?x.webSiteLink:null,status:x.operatingStatus||'',surface:x.primarySurfaceCondition||'',last:x.lastSnowFallAmount?[x.lastSnowFallDate,x.lastSnowFallAmount]:null,trails:val(x.openDownHillTrails),allTrails:val(x.maxOpenDownHillTrails),

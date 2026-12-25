@@ -1,6 +1,8 @@
-"""Builds resorts.json: the 200 biggest US ski resorts by size (vertical feet x skiable acres).
-Input r.json holds one record per ski area with every published coordinate matched to it."""
-import json,sys,statistics as st
+"""Builds resorts.json: every US ski area that is open to the public and running lifts.
+The 200 biggest by size (vertical feet x skiable acres) come from resort-sources.json, which holds one record
+per ski area with every published coordinate matched to it. The rest are in more-areas.json, ready to use.
+Run it with: python3 tools/build_resorts.py tools/resort-sources.json tools/map-positions.json resorts.json"""
+import json,sys,os,statistics as st
 R=json.load(open(sys.argv[1]));PROJ=json.load(open(sys.argv[2])) if len(sys.argv)>3 else {}
 # dataset name -> nearest town. A resort without a town here is left out of the list.
 T={}
@@ -220,7 +222,7 @@ NAME={'Silverton Mountain':'Silverton Mountain','Big Mountain Resort':'Whitefish
 LL={'Bear Mountain':(34.227,-116.861),'Mt. Bachelor':(43.985,-121.688),'Mt. Baker':(48.857,-121.665),'Sandia Peak':(35.208,-106.414)}
 FIX={'Silverton Mountain':dict(a=1819),'Powder Mountain':dict(a=5000),'Big Sky Resort':dict(a=5850),'Deer Valley Resort':dict(a=4500)}
 UNSURE={'Kissing Bridge','Hunt Hollow Ski Club'} # published acreage looks like property size, so it isn't shown
-REG={'Rockies':['Colorado','Utah','Wyoming','Montana','Idaho'],'Sierra & California':['California','Nevada'],'Pacific Northwest':['Washington','Oregon'],'Alaska':['Alaska'],'Southwest':['Arizona','New Mexico'],'Midwest':['Michigan','Wisconsin','Minnesota','Illinois','South Dakota','Iowa','Ohio','Indiana','Missouri'],'New England':['Vermont','New Hampshire','Maine','Massachusetts','Connecticut'],'New York & Mid-Atlantic':['New York','Pennsylvania','New Jersey','Maryland'],'South':['Virginia','West Virginia','North Carolina','Tennessee']}
+REG={'Rockies':['Colorado','Utah','Wyoming','Montana','Idaho'],'Sierra & California':['California','Nevada'],'Pacific Northwest':['Washington','Oregon'],'Alaska':['Alaska'],'Southwest':['Arizona','New Mexico'],'Midwest':['Michigan','Wisconsin','Minnesota','Illinois','South Dakota','Iowa','Ohio','Indiana','Missouri','North Dakota'],'New England':['Vermont','New Hampshire','Maine','Massachusetts','Connecticut','Rhode Island'],'New York & Mid-Atlantic':['New York','Pennsylvania','New Jersey','Maryland'],'South':['Virginia','West Virginia','North Carolina','Tennessee','Alabama']}
 region={s:r for r,l in REG.items() for s in l}
 def slug(n):
     import re;return re.sub(r'[^a-z0-9]+','-',n.lower().replace("'",'').replace('.','')).strip('-')
@@ -244,10 +246,14 @@ add('Saddleback','Rangeley','Maine',44.9465,-70.5276,4120,2000,600)
 add('Homewood','Homewood','California',39.0817,-120.1713,7881,1658,1260)
 add('Loup Loup','Twisp','Washington',48.3947,-119.9120,5280,1240,550)
 O.sort(key=lambda x:-x['k']);print(len(O),'candidates; dropped:',[o['name'] for o in O[200:]]);O=O[:200]
+# The rest, biggest first. Many publish no acreage: those are ordered by their vertical drop and a typical acreage for it.
+MORE=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'more-areas.json')))
+MORE.sort(key=lambda x:-x['vert']*(x['acres'] or x['vert']*.15));O+=[dict(x,k=0) for x in MORE]
 ids=set()
 for i,o in enumerate(O):
     s=slug(o['name'])
-    if s in ids or sum(slug(x['name'])==s for x in O)>1:s=slug(o['name']+' '+o['state'])
+    if s in ids or sum(slug(x['name'])==s for x in (O if i>=200 else O[:200]))>1:s=slug(o['name']+' '+o['state'])
     assert s not in ids;ids.add(s);del o['k'];o.update(id=s,rank=i+1,region=region[o['state']])
     if s in PROJ:o['x'],o['y']=PROJ[s]
+    else:print('no map position:',s)
 json.dump(O,open(sys.argv[-1],'w'),indent=0,ensure_ascii=False)

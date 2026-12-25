@@ -1,17 +1,18 @@
 name: Update the snow and the site
 on:
   push: {branches: [main]}
-  schedule: [{cron: '17 * * * *'}]
+  schedule: [{cron: '17 */2 * * *'}]
   workflow_dispatch:
 permissions: {contents: write, pages: write, id-token: write}
 concurrency: snow
 jobs:
   snow:
     runs-on: ubuntu-latest
-    environment: {name: github-pages, url: '${{ steps.live.outputs.page_url }}'}
+    environment: {name: github-pages, url: '${{ steps.first.outputs.page_url || steps.second.outputs.page_url }}'}
     steps:
       - uses: actions/checkout@v7
-      - run: node tools/update-snow.mjs
+      # if a weather service is down, the site goes live with the snow it already shows
+      - run: node tools/update-snow.mjs || curl -fsSL http://www.basicsnowreport.com/snow.json -o snow.json
         env: {SNOCOUNTRY_KEY: '${{ secrets.SNOCOUNTRY_KEY }}'}
       - name: Keep what the next update needs
         run: |
@@ -23,5 +24,12 @@ jobs:
         run: mkdir _site && cp -r index.html 404.html CNAME share.png *.json fonts _site/
       - uses: actions/upload-pages-artifact@v5
         with: {path: _site}
-      - id: live
+      # GitHub sometimes can't find the files it was just given, so try a second time
+      - id: first
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.first.outcome == 'failure'
+        run: sleep 30
+      - id: second
+        if: steps.first.outcome == 'failure'
         uses: actions/deploy-pages@v5
