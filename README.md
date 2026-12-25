@@ -16,5 +16,6 @@ Where the snow comes from:
 - `tools/reported.json` holds season totals typed in by hand. Each is dropped after two weeks.
 - Forecast: the National Weather Service, then Open-Meteo where that has none.
 - Temperature, wind and "snowing now": Open-Meteo (CC BY 4.0). Its free service is for non-commercial sites only: ads or subscriptions need a paid plan.
+- Temperature, wind, snowing now and the last hour are refreshed in the visitor's browser every 10 minutes, straight from Open-Meteo. The free limit is 10,000 calls a day for each address and one refresh is 200, so the workflow could not do this itself.
 
 Host Grotesk and Inter Tight are used under the SIL Open Font License (`fonts/OFL.txt`, `fonts/OFL-inter-tight.txt`).

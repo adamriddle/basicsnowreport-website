@@ -65,8 +65,8 @@ const day1=n=>Math.round(n*10)/10;
 // each number of the snow behind, and in `src` who it is from: resort, noaa or model
 function behind(r,sum){
  const m=maps.at[r.id],x=said[r.id],fresh=x&&now-Date.parse(x.at.replace(' ','T')+'Z')/1000<60*3600;
- const o=m?{h24:day1(m.h24),h72:day1(m.h72),d7:day1(Math.max(m.d7,m.h72,m.h24)),season:day1(m.season),src:'noaa',seasonSrc:'noaa'}:{h24:sum(-24,0),h72:sum(-72,0),d7:sum(-168,0),season:ak[r.id]?inch(ak[r.id].cm):null,src:'model',seasonSrc:'model'};
- if(fresh&&x.h24!=null){o.h24=x.h24;o.src='resort'}
+ const o=m?{h24:day1(m.h24),h48:day1(Math.max(m.h48,m.h24)),h72:day1(Math.max(m.h72,m.h48,m.h24)),d7:day1(Math.max(m.d7,m.h72,m.h24)),season:day1(m.season),src:'noaa',seasonSrc:'noaa'}:{h24:sum(-24,0),h48:sum(-48,0),h72:sum(-72,0),d7:sum(-168,0),season:ak[r.id]?inch(ak[r.id].cm):null,src:'model',seasonSrc:'model'};
+ if(fresh&&x.h24!=null){o.h24=x.h24;o.src='resort';if(x.h48!=null)o.h48=x.h48;for(const k of['h48','h72','d7'])o[k]=Math.max(o[k],o.h24)}
  if(x?.season){o.season=x.season;o.seasonSrc='resort';o.seasonDate=x.at.slice(0,10)}
  else if(hand[r.id]&&now-Date.parse(hand[r.id].date)/1000<14*86400){o.season=hand[r.id].season;o.seasonSrc='resort';o.seasonDate=hand[r.id].date}
  return o}
@@ -81,7 +81,7 @@ for(let i=0;i<resorts.length;i+=40){
   const w=govt[r.id];if(w)h.time.forEach((t,n)=>{if(t>now&&w.has(t))h.snowfall[n]=w.get(t)});
   const day=t=>new Date((t+off)*1000).toISOString().slice(0,10),today=day(now);
   out[r.id]={temp:round(c.temperature_2m),code:c.weather_code,snowing:c.snowfall>0,wind:round(c.wind_speed_10m),gust:round(c.wind_gusts_10m),
-   ...behind(r,sum),next24:sum(0,24),next72:sum(0,72),nws:!!w,...(said[r.id]&&{said:said[r.id]}),
+   h1:sum(-1,0),...behind(r,sum),next24:sum(0,24),next72:sum(0,72),nws:!!w,...(said[r.id]&&{said:said[r.id]}),
    days:d.time.map((t,n)=>({date:day(t),snow:inch(h.time.reduce((s,x,m)=>x>t&&x<=t+86400?s+(h.snowfall[m]||0):s,0)),hi:round(d.temperature_2m_max[n]),lo:round(d.temperature_2m_min[n]),code:d.weather_code[n]})).filter(x=>x.date>=today)}});
  await wait(1500);
 }

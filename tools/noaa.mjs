@@ -26,11 +26,11 @@ export async function noaa(resorts){
  const first=async(f,from,step,max)=>{for(let i=0;i<max;i++){const d=back(from,i*step),g=await f(d);if(g)return[g,d]}throw Error('No NOAA map found')};
  const [day,when]=await first(d=>read('24h_'+stamp(d),d),t,12,6),noon=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),12));
  const y=now.getUTCMonth()>8?now.getUTCFullYear():now.getUTCFullYear()-1,whole=d=>read(`${y}093012_to_${stamp(d)}`,d);
- const [three]=await first(d=>read('72h_'+stamp(d),d),when,12,4),[season,sw]=await first(whole,noon,24,5);
+ const [pair]=await first(d=>read('48h_'+stamp(d),d),when,12,4),[three]=await first(d=>read('72h_'+stamp(d),d),when,12,4),[season,sw]=await first(whole,noon,24,5);
  const [before]=sw-Date.UTC(y,9,8)>0?await first(whole,back(sw,168),24,2):[null];
  // the season map can be older than the 24 hour map, so add the six hour maps that came after it
  const later=(await Promise.all(Array.from({length:Math.max(0,Math.round((when-sw)/216e5))},(_,i)=>back(sw,-6*(i+1))).map(d=>read('6h_'+stamp(d),d)))).filter(Boolean);
  const total={...season,v:(x,y)=>later.reduce((n,g)=>n+Math.max(0,g.v(x,y)),season.v(x,y))};
- const at={};for(const r of resorts){const s=pick(total,r);if(s!=null)at[r.id]={h24:pick(day,r),h72:pick(three,r),season:s,d7:before?weekly(season,before,r):s}}
+ const at={};for(const r of resorts){const s=pick(total,r);if(s!=null)at[r.id]={h24:pick(day,r),h48:pick(pair,r),h72:pick(three,r),season:s,d7:before?weekly(season,before,r):s}}
  return{at,time:when.toISOString()}}
 const weekly=(a,b,r)=>pick({...a,v:(x,y)=>Math.max(0,a.v(x,y)-b.v(x,y))},r);

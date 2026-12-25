@@ -43,7 +43,7 @@ main>div{padding:0 var(--g)}
 .bar .r{display:flex;justify-content:space-between;gap:16px}
 
 .hero h1{font-weight:340;letter-spacing:-.062em;word-spacing:-.05em;line-height:.9;font-size:clamp(44px,8.7vw,200px);text-wrap:wrap;padding:clamp(28px,5.2vw,84px) 0 0;margin-left:-.05em}
-.hero .bar{margin-top:clamp(30px,4.5vw,72px);padding-bottom:18px}
+.hero .bar{margin-top:clamp(30px,4.5vw,72px);padding-bottom:18px}.span{display:flex;flex-wrap:wrap;align-items:center;gap:0 .45em}.span select{width:auto;min-height:44px;margin:-10px 0;padding:0 22px 0 0;border:0;color:var(--mute);field-sizing:content}.span select:hover{color:var(--ink)}
 .reel{display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--g)*-1);padding:0 var(--g);scroll-padding:0 var(--g)}.reel::-webkit-scrollbar{display:none}
 .reel>a{flex:none;width:min(86vw,max(62vw,520px),1120px);scroll-snap-align:start}
 .arrows{display:flex;gap:4px}.arrows button{width:44px;height:44px;margin:-10px 0;border:0;background:none;font-size:24px;line-height:1}.arrows button:hover{color:#3f3dee}
@@ -125,6 +125,7 @@ header .sub{width:clamp(190px,16vw,240px)}
 .more{margin-top:44px}
 .big{list-style:none;border-top:1px solid var(--line)}.big a{display:grid;grid-template-columns:clamp(64px,8.5vw,140px) minmax(0,1.7fr) minmax(0,1fr) auto;gap:6px var(--g);align-items:baseline;padding:12px 0 14px;border-bottom:1px solid var(--line)}.big .no,.big b,.big .amt{font-weight:500;font-size:clamp(24px,3.75vw,56px);line-height:1.04;letter-spacing:-.035em}.big b{overflow-wrap:anywhere}.big .no{color:var(--dim)}.big .amt{white-space:nowrap;text-align:right}.big a:hover b{color:var(--logo)}.big i{grid-column:1/-1;height:10px;border-radius:3px;background:#f8d749;min-width:3px;overflow:hidden}.big s{display:block;height:100%;margin-left:auto;min-width:3px;background:var(--fresh)}.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:500;padding-bottom:14px}.key span::before{content:"";display:inline-block;width:22px;height:10px;border-radius:3px;margin-right:8px;background:#f8d749}.key .fresh::before{background:var(--fresh)}.big .fresh{background:var(--fresh)}.big .ahead{background:#b49df8}
 .note{background:#f8d749;color:#000;border-radius:8px;padding:14px 16px;font-weight:500;margin-bottom:20px}
+@media(max-width:600px){.hero .bar:has(.r){grid-template-columns:minmax(0,1fr);gap:4px}}
 @media(max-width:820px){.mapbox{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.big a{grid-template-columns:2.1em minmax(0,1fr) auto;gap:2px 10px}.big .no{font-size:20px}.big .mute{grid-column:2/-1;grid-row:2;font-size:14px}.big i{grid-row:3;margin-top:6px}header .main{font-size:min(5.7vw,24px);gap:4px .5em}.week{grid-template-columns:minmax(0,1fr);gap:0}.week>div{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:0 12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.week .col{order:2;height:auto;margin:0;border:0;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:8px}.week .col i{height:18px!important;width:var(--w);border-radius:4px}.week .col b{font-size:20px;white-space:nowrap}.week .sky{display:none}.week .temps{order:3}.jobs a>:last-child{text-align:left}}
 </style></head><body>
@@ -132,7 +133,7 @@ header .sub{width:clamp(190px,16vw,240px)}
 <main>
 <div id="v-home">
  <div class="hero"><h1 tabindex="-1">See where the snow is coming down</h1>
- <div class="bar"><h2 id="reelname">Most new snow</h2><div class="r t"><span class="mute" id="stamp"></span><span class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></span></div></div>
+ <div class="bar"><div class="span"><h2 id="reelname">Most new snow</h2><select id="span" class="t" aria-label="Time span for the most new snow"></select></div><div class="r t"><span class="mute" id="stamp"></span><span class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></span></div></div>
  <div class="reel" id="street" tabindex="0" aria-label="Resorts with the most new snow"></div></div>
  <section id="map-top"><div class="bar"><h2>The map</h2><div class="r t"><span class="mute" id="nowcount"></span></div></div>
   <div class="words" id="modes"></div>
@@ -167,7 +168,9 @@ header .sub{width:clamp(190px,16vw,240px)}
   <div><dt>Alaska</dt><dd>NOAA's maps leave it out, so it uses a weather model until the resort's own number comes in.</dd></div>
   <div><dt>The forecast</dt><dd>The <a href="https://www.weather.gov/" style="text-decoration:underline">National Weather Service</a>, with <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo</a> for the days and places it doesn't cover. Open-Meteo also gives the temperature, the wind and whether it's snowing now.</dd></div>
   <div><dt>Before you drive</dt><dd>Check with the resort for open lifts and trails.</dd></div>
-  <div><dt>Last update</dt><dd id="stamp2"></dd></div></dl></div>
+  <div><dt>How often it updates</dt><dd>Temperature, wind, snowing now and the last hour refresh every 10 minutes while the page is open. Snow totals and the forecast are checked about every hour, and NOAA issues new totals twice a day.</dd></div>
+  <div><dt>The last hour</dt><dd>A weather model's estimate, because nobody measures every mountain every hour. "Today" is the last 24 hours, the way resorts report it.</dd></div>
+  <div><dt>Last full update</dt><dd id="stamp2"></dd></div></dl></div>
  <div class="bar" style="margin-top:30px"><h2>The 200 resorts</h2><dl>
   <div><dt>How they're picked</dt><dd>By size: vertical drop multiplied by skiable acres. Number 1 is the biggest, not the best.</dd></div>
   <div><dt>Resort facts</dt><dd>Gathered from public lists, so acres and elevations are approximate and some may have changed.</dd></div>
@@ -213,11 +216,13 @@ const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C5 1
 const REGIONS=['Rockies','Sierra & California','Pacific Northwest','Southwest','Midwest','New England','New York & Mid-Atlantic','South','Alaska'];
 const MODES={now:['Snowing now',s=>s.snowing?Math.max(.1,s.next24):0],h24:['Last 24 hours',s=>s.h24],next72:['Next 3 days',s=>s.next72],d7:['Last 7 days',s=>s.d7],season:['This season',s=>s.season]};
 
-let R=[],S={},MAP={land:'',lines:''},updated=null,saved=get('saved',[]),F={q:'',state:'',min:'',sort:'new',region:'',now:false,soon:false},NF={region:'',days:7},SF={region:'',state:'',by:'season'},shown=30,mode='h24',picked='';
+let R=[],S={},MAP={land:'',lines:''},updated=null,saved=get('saved',[]),F={q:'',state:'',min:'',sort:'new',region:'',now:false,soon:false},NF={region:'',days:7},SF={region:'',state:'',by:'season'},span='h24',live=null,shown=30,mode='h24',picked='';
 const snow=l=>S[l.id]||{},by=id=>R.find(l=>l.id===id),week=(l,n=7)=>(snow(l).days||[]).slice(0,n).reduce((a,d)=>a+d.snow,0);
 const dayName=(d,long)=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:long?'long':'short'});
 const heart=l=>`<button class="save" data-save="${e(l.id)}" aria-pressed="${saved.includes(l.id)}" aria-label="Save ${e(l.name)}">${HEART}</button>`;
-const cap=l=>{const s=snow(l);return`<span class="cap"><span class="t">${e(l.name)}</span><span class="t">${inches(s.h24)}</span><span class="mute">${e(place(l))}</span><span class="mute">${s.h24==null?'No reading':'last 24 hours'}</span><span class="mute">${s.next72==null?'':`${long(s.next72)} in the next 3 days`}</span><span class="mute">${deg(s.temp)}</span></span>`};
+// the menu beside "Most new snow": [choice, words under the amount]
+const SPANS={h1:['In the last hour','last hour'],h24:['Today','last 24 hours'],h48:['In the last 2 days','last 2 days'],h72:['In the last 3 days','last 3 days'],d7:['In the last week','last 7 days']};
+const cap=(l,k='h24')=>{const s=snow(l);return`<span class="cap"><span class="t">${e(l.name)}</span><span class="t">${inches(s[k])}</span><span class="mute">${e(place(l))}</span><span class="mute">${s[k]==null?'No reading':SPANS[k][1]}</span><span class="mute">${s.next72==null?'':`${long(s.next72)} in the next 3 days`}</span><span class="mute">${deg(s.temp)}</span></span>`};
 const flag=l=>snow(l).snowing?'<span class="now">Snowing now</span>':'';
 const card=l=>`<article class="card"><a href="#resort-${e(l.id)}">${poster(l)}${flag(l)}${cap(l)}</a>${heart(l)}</article>`;
 const best=(l,n=7)=>(snow(l).days||[]).slice(0,n).reduce((a,d)=>!a||d.snow>a.snow?d:a,null);
@@ -268,14 +273,18 @@ const syncF=()=>{for(const k of['q','state','min','sort'])$('#'+k).value=F[k];sh
 const nsaved=()=>{const n=saved.filter(by).length;$('#nsaved').textContent=n?` (${n})`:''};
 function stamp(){
  const h=updated?(Date.now()-updated)/36e5:0,day=updated?updated.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
- $('#stamp').textContent=!updated?'':h<1?'Updated this hour':h<6?`Updated ${count(Math.floor(h),'hour')} ago`:`From ${day}`;$('#stamp2').textContent=updated?`${day}, your time.`:'The snow data didn\'t load.';
+ $('#stamp').textContent=!updated?'':live&&Date.now()-live<15*6e4&&h<12?'Updated every 10 minutes':h<1?'Updated this hour':h<6?`Updated ${count(Math.floor(h),'hour')} ago`:`From ${day}`;$('#stamp2').textContent=updated?`${day}, your time.`:'The snow data didn\'t load.';
  const n=R.filter(l=>snow(l).snowing).length;$('#nowcount').textContent=updated?h<6?`Snowing at ${n} of ${R.length}`:`It was snowing at ${n} of ${R.length}`:''}
+function drawReel(){
+ const t=top(l=>snow(l)[span],8),u=t.length?t:top(l=>snow(l).next72,8);$('#reelname').textContent=t.length||!updated?'Most new snow':'No new snow';
+ $('#span').innerHTML=Object.keys(SPANS).map(k=>`<option value="${k}"${k===span?' selected':''}>${SPANS[k][0]}</option>`).join('');
+ $('#street').innerHTML=(u.length?u:R.slice(0,8)).map(l=>`<a href="#resort-${e(l.id)}" style="position:relative">${poster(l)}${flag(l)}${cap(l,span)}</a>`).join('')}
 function drawHome(){
- const t=top(l=>snow(l).h24,8),u=t.length?t:top(l=>snow(l).next72,8);$('#reelname').textContent=t.length||!u.length?'Most new snow':'Next to get snow';
- $('#street').innerHTML=(u.length?u:R.slice(0,8)).map(l=>`<a href="#resort-${e(l.id)}" style="position:relative">${poster(l)}${flag(l)}${cap(l)}</a>`).join('');
+ drawReel();
+ 
  $('#hometop').innerHTML=ranked.slice(0,10).map((l,i)=>bigRow(l,i+1)).join('')||'<li class="t mute">The season totals didn\'t load.</li>';
  $('#homenext').innerHTML=top(l=>week(l),5).map(l=>nextRow(l)).join('')||'<p class="t mute" style="padding:14px 0">No snow in the forecast.</p>';
- $('#state').innerHTML=opt([...new Set(R.map(l=>l.state))].sort(),F.state,'All states');stamp();drawMap();syncF();nsaved()}
+ $('#state').innerHTML=opt([...new Set(R.map(l=>l.state))].sort(),F.state,'All states');stamp();drawMap();if($('#list').children.length)drawList();else syncF();nsaved()}
 
 const P=$('#v-page');
 const rows=r=>`<dl>${r.filter(x=>x[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
@@ -316,8 +325,10 @@ function route(first){
  $('#v-home').hidden=!home;$('#v-how').hidden=!how;P.hidden=home||how;
  if(home||how){P.innerHTML='';if(h==='resorts'||h==='map')jump(`#${h}-top`,!first&&onHome?smooth():'');else if(!first){scrollTo(0,0);$(home?'#v-home h1':'#v-how h1').focus({preventScroll:true})}return}
  const l=h.startsWith('resort-')&&by(h.slice(7));
- if(h==='saved')drawSaved();else if(h==='next')drawNext();else if(h==='season')drawSeason();else if(l)drawResort(l);else simple('That page isn\'t here','It may have moved.','','<div class="empty"><a class="btn" href="#resorts">Browse resorts</a></div>');
+ paint(h,l);
  scrollTo(0,0);if(!first)P.querySelector('h1')?.focus({preventScroll:true})}
+function paint(h,l){
+ if(h==='saved')drawSaved();else if(h==='next')drawNext();else if(h==='season')drawSeason();else if(l)drawResort(l);else simple('That page isn\'t here','It may have moved.','','<div class="empty"><a class="btn" href="#resorts">Browse resorts</a></div>')}
 addEventListener('hashchange',()=>route());
 
 document.addEventListener('click',v=>{const b=v.target.closest('button,a');if(!b)return;const t=b.dataset,h=b.getAttribute('href');
@@ -330,18 +341,34 @@ document.addEventListener('click',v=>{const b=v.target.closest('button,a');if(!b
  if('clear'in t){F={q:'',state:'',min:'',sort:F.sort,region:'',now:false,soon:false};syncF()}
  if(b.id==='more'){const n=shown;shown+=30;drawList();$('#list').children[n]?.querySelector('a').focus({preventScroll:true})}});
 for(const k of['q','state','min','sort'])$('#'+k).addEventListener('input',v=>{F[k]=v.target.value;if(k==='state'&&F.state)F.region='';shown=30;drawList()});
+$('#span').addEventListener('change',v=>{span=v.target.value;drawReel();$('#street').scrollLeft=0;$('#span').focus()});
 const walk=n=>$('#street').scrollBy({left:n*Math.max(240,$('#street').clientWidth*.6),behavior:smooth()});$('#prev').onclick=()=>walk(-1);$('#next').onclick=()=>walk(1);
 $('#street').addEventListener('keydown',v=>{const n={ArrowLeft:-1,ArrowRight:1}[v.key];if(n){v.preventDefault();walk(n)}});
 
 const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()});
+// every 10 minutes the page asks Open-Meteo what it's doing right now, and picks up any new snow totals
+const TEN=6e5;let asked=0;
+async function ask(list){
+ const u='https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:list.map(l=>l.lat).join(),longitude:list.map(l=>l.lon).join(),elevation:list.map(l=>Math.round((l.summit-l.vert/2)*.3048)).join(),current:'temperature_2m,snowfall,weather_code,wind_speed_10m,wind_gusts_10m',minutely_15:'snowfall',past_minutely_15:'5',forecast_minutely_15:'1',timeformat:'unixtime',temperature_unit:'fahrenheit',wind_speed_unit:'mph'});
+ const a=await fetch(u);if(!a.ok)throw Error('Open-Meteo '+a.status);const g=await a.json();if(g.length!==list.length)throw Error('Open-Meteo sent too few');
+ return g.map((x,i)=>{const c=x.current,m=x.minutely_15;return[list[i].id,{temp:Math.round(c.temperature_2m),code:c.weather_code,snowing:c.snowfall>0,wind:Math.round(c.wind_speed_10m),gust:Math.round(c.wind_gusts_10m),
+  h1:Math.round(m.time.reduce((s,t,n)=>t>c.time-3600&&t<=c.time?s+(m.snowfall[n]||0):s,0)/2.54*10)/10}]})}
+async function refresh(again){
+ if(document.hidden||!R.length||!updated||Date.now()-asked<TEN-5e3)return;asked=Date.now();
+ if(again)try{take(await load('snow.json'))}catch{}
+ try{const got=[];for(let i=0;i<R.length;i+=100)got.push(...await ask(R.slice(i,i+100)));for(const[id,x]of got)if(S[id])Object.assign(S[id],x);live=Date.now()}catch{}
+ const x=$('#street').scrollLeft;drawHome();$('#street').scrollLeft=x;
+ const h=location.hash.slice(1);if(!P.hidden&&!['SELECT','BUTTON','A'].includes(document.activeElement?.tagName))paint(h,h.startsWith('resort-')&&by(h.slice(7)))}
+const take=w=>{S=w.resorts;updated=new Date(w.updated);ranked=R.filter(l=>snow(l).season!=null).sort((a,b)=>snow(b).season-snow(a).season||a.rank-b.rank)};
+setInterval(()=>{stamp();refresh(true)},6e4);document.addEventListener('visibilitychange',()=>refresh(true));
 async function start(s){
- $$('[data-name]').forEach(x=>x.textContent=NAME);if(s?.F){({F,NF,mode}=s);SF=s.SF||SF};
+ $$('[data-name]').forEach(x=>x.textContent=NAME);if(s?.F){({F,NF,mode}=s);SF=s.SF||SF;span=s.span||span};
  const [r,m,w]=await Promise.allSettled([load('resorts.json'),load('map.json'),load('snow.json')]);
- if(r.status==='fulfilled')R=r.value;if(m.status==='fulfilled')MAP=m.value;if(w.status==='fulfilled'){S=w.value.resorts;updated=new Date(w.value.updated)}
- ranked=R.filter(l=>snow(l).season!=null).sort((a,b)=>snow(b).season-snow(a).season||a.rank-b.rank);drawHome();
+ if(r.status==='fulfilled')R=r.value;if(m.status==='fulfilled')MAP=m.value;if(w.status==='fulfilled')take(w.value);
+ drawHome();
  if(!updated||!R.length)$('.hero .bar').insertAdjacentHTML('afterend','<p class="note">The snow didn\'t load. Reload the page to try again.</p>');
- route(true)}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({F,NF,SF,mode}));
+ route(true);refresh()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({F,NF,SF,mode,span}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }</script>
 </body></html>
