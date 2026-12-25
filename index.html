@@ -115,9 +115,9 @@ header .sub{width:clamp(190px,16vw,240px)}
 .now{position:absolute;left:0;top:0;background:#fff;color:#000;font-weight:500;font-size:14px;padding:3px 10px;border-radius:8px 0 8px 0}
 .mapbox{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:32px clamp(24px,4vw,64px);align-items:start;margin-top:24px}
 .map svg{display:block;width:100%;height:auto;overflow:visible;cursor:pointer;touch-action:pan-y}.map .land{fill:light-dark(#e6e6e6,#262626)}.map .lines{fill:none;stroke:var(--bg);stroke-width:1.2}
-.map circle{fill:var(--dim)}.map .on{fill:var(--logo);fill-opacity:.82;stroke:var(--bg);stroke-width:.7}.map .pick{fill:none;stroke:var(--ink);stroke-width:2.5}.map .lit{fill:#f8d749;stroke:var(--ink);stroke-width:2}.map .lit+.pick,.map .lit[r="0"]{display:none}.map .lit[r="0"]+.pick{display:inline}
+.map circle{fill:var(--dim)}.map .on{fill:var(--logo);fill-opacity:.82;stroke:var(--bg);stroke-width:.7}.map .pick{fill:none;stroke:var(--ink);stroke-width:2.5}.map .lit{fill:#ff7a1a;stroke:var(--ink);stroke-width:2}.map .lit+.pick,.map .lit[r="0"]{display:none}.map .lit[r="0"]+.pick{display:inline}
 .tell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;border-bottom:1px solid var(--line);padding:12px 0;min-height:52px;font-weight:500}.tell:hover span:last-child{color:var(--logo)}
-.ranks{list-style:none}.ranks a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-weight:500}.ranks a:hover{color:var(--logo)}.ranks i{grid-column:1/-1;display:block;height:10px;border-radius:3px;background:#f8d749;min-width:3px}
+.ranks{list-style:none}.ranks a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-weight:500}.ranks a:hover{color:var(--logo)}.ranks a:hover i,.ranks a:focus-visible i{background:#ff7a1a}.ranks i{grid-column:1/-1;display:block;height:10px;border-radius:3px;background:#f8d749;min-width:3px}
 .words.mid{font-size:clamp(20px,2.3vw,34px)}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--g)}.week>div{display:flex;flex-direction:column;gap:2px;font-weight:500}.week .col{height:clamp(120px,17vw,240px);display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:8px;border-bottom:1px solid var(--line)}.week .col b{font-weight:500;font-size:clamp(20px,2.6vw,40px);letter-spacing:-.035em;line-height:1.1}.week .col i{display:block;background:#f8d749;border-radius:4px 4px 0 0}.week .mute{font-weight:400;font-size:14px}
 .jobs a>:last-child{text-align:right;padding-top:0}.jobs a>:last-child .t{white-space:nowrap}
@@ -247,7 +247,7 @@ function drawMap(){
  choose(by(picked)&&t.includes(by(picked))?picked:t[0]?.id||R[0]?.id)}
 function choose(id){const l=by(id);if(!l)return;picked=id;const p=$('#pick');p?.setAttribute('cx',l.x);p?.setAttribute('cy',l.y);const s=snow(l),a=$('#tell');a.href='#resort-'+id;a.innerHTML=`<span>${e(l.name)} <span class="mute">${e(place(l))}</span></span><span>${mode==='next72'?`${long(s.next72)} in the next 3 days`:mode==='d7'?`${long(s.d7)} in the last 7 days`:mode==='season'?`${long(s.season)} this season`:mode==='now'?`${s.snowing?'Snowing now':'Not snowing'}, ${deg(s.temp)}`:`${long(s.h24)} in the last 24 hours`} →</span>`}
 const near=v=>{const b=$('#us').getBoundingClientRect(),x=(v.clientX-b.left)/b.width*975,y=(v.clientY-b.top)/b.height*610;let m=1e9,r;for(const l of R){const d=(l.x-x)**2+(l.y-y)**2;if(d<m)m=d,r=l}return m<2500?r:null};
-// pointing at a resort in the list turns its dot yellow, drawn in front so its neighbors can't hide it
+// pointing at a resort in the list turns its dot and its bar orange, the dot drawn in front so its neighbors can't hide it
 function light(a){const id=a?.getAttribute('href').slice(8),d=id&&$(`[data-dot="${CSS.escape(id)}"]`),o=$('#lit');if(!o)return;if(!d)return o.setAttribute('r',0);
  for(const k of['cx','cy'])o.setAttribute(k,d.getAttribute(k));o.setAttribute('r',Math.max(7,d.getAttribute('r')));if(id!==picked)choose(id)}
 for(const k of['mouseover','focusin'])$('#ranks').addEventListener(k,v=>light(v.target.closest('a')));
