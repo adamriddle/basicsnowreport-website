@@ -34,7 +34,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}b
 .row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:0 var(--g);display:flex;gap:0 var(--g);align-items:stretch}
-header nav{display:flex;align-items:flex-end;border-bottom:1px solid var(--line);gap:0 .5em}
+header nav{display:flex;align-items:flex-end;gap:0 .5em}
 header .main{flex:1;font-size:clamp(28px,3.75vw,56px);line-height:1;letter-spacing:-.035em;font-weight:500;padding:12px 0 9px}
 header .sub{width:clamp(190px,20vw,300px);gap:24px;font-weight:500;font-size:15px}header .sub a{min-height:44px;display:flex;align-items:flex-end;padding-bottom:10px}
 header a{color:var(--dim)}header .sub a{color:var(--mute)}header a:hover,header a[aria-current]{color:var(--ink)!important}#line{position:absolute;left:0;top:0;height:3px;width:100px;background:var(--ink);transform-origin:0 0;pointer-events:none}#line.slide{transition:transform .45s cubic-bezier(.4,0,.1,1)}@media(prefers-reduced-motion:reduce){#line.slide{transition:none}}
@@ -510,14 +510,14 @@ const jump=(id,b)=>$(id).scrollIntoView({behavior:b||'auto'});
 const PARTS=['map','season','resorts','next'];
 function here(){
  const h=key(),on=!$('#v-home').hidden,y=$('header').offsetHeight+innerHeight*.25;
- // above the map it rests on Map, and below the last section on that section
- const k=on?PARTS.filter(x=>$(`#${x}-top`).getBoundingClientRect().top<=y).at(-1)||PARTS[0]:/^state|^resort-/.test(h)?'resorts':h in RANK?'season':h;
- $$('header a').forEach(a=>{const v=a.getAttribute('href')===url(k)?on?'true':'page':null;if(a.getAttribute('aria-current')!==v)v?a.setAttribute('aria-current',v):a.removeAttribute('aria-current')});
+ // above the map nothing is marked, and below the last section that section stays marked
+ const k=on?PARTS.filter(x=>$(`#${x}-top`).getBoundingClientRect().top<=y).at(-1):/^state|^resort-/.test(h)?'resorts':h in RANK?'season':h;
+ $$('header a').forEach(a=>{const v=k&&a.getAttribute('href')===url(k)?on?'true':'page':null;if(a.getAttribute('aria-current')!==v)v?a.setAttribute('aria-current',v):a.removeAttribute('aria-current')});
  underline()}
-// one line under the marked link, always there, which slides sideways to the next one
+// one line under the marked link, which slides sideways to the next one. With nothing marked it draws back into the start of Map
 function underline(){
- const i=$('#line'),a=$('header nav a[aria-current]')||$('header [href="/#map"]');
- const h=$('header').getBoundingClientRect(),b=a.getBoundingClientRect(),y=b.bottom-h.top-parseFloat(getComputedStyle(a).paddingBottom)+2,to=`translate(${(b.left-h.left).toFixed(1)}px,${y.toFixed(1)}px) scaleX(${(b.width/100).toFixed(4)})`;
+ const i=$('#line'),on=$('header nav a[aria-current]'),a=on||$('header [href="/#map"]');
+ const h=$('header').getBoundingClientRect(),b=a.getBoundingClientRect(),y=b.bottom-h.top-parseFloat(getComputedStyle(a).paddingBottom)+2,to=`translate(${(b.left-h.left).toFixed(1)}px,${y.toFixed(1)}px) scaleX(${on?(b.width/100).toFixed(4):0})`;
  i.classList.toggle('slide',!!i.style.transform);if(i.style.transform!==to)i.style.transform=to}
 document.fonts?.ready.then(()=>here());
 let due=0;for(const k of['scroll','resize'])addEventListener(k,()=>{due||=requestAnimationFrame(()=>{due=0;here()})},{passive:true});
