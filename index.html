@@ -96,6 +96,13 @@ header nav{white-space:nowrap}header .sub .hw{display:none}
 header .main{font-size:clamp(28px,3.05vw,56px)}header .sub{width:clamp(264px,21vw,320px);justify-content:space-between;gap:16px}
 header a.name[href],header a.name[href]:hover{color:var(--logo)!important}
 .hero h1{max-width:11em}
+/* the search line under the headline, with its matches dropping down over the page */
+.find{position:relative;margin-top:clamp(26px,3.6vw,56px);z-index:3}.find input{font-size:clamp(20px,1.9vw,26px);letter-spacing:-.012em;min-height:56px;border-color:var(--ink);padding-right:40px;appearance:none}.find input::placeholder{color:var(--mute)}.find input::-webkit-search-cancel-button{display:none}
+.find svg{position:absolute;right:2px;top:16px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;pointer-events:none}
+#found{position:absolute;left:0;right:0;top:100%;background:var(--bg);border:1px solid var(--ink);border-top:0;border-radius:0 0 8px 8px;overflow:hidden;box-shadow:0 18px 40px #0000001f}
+#found a,#found p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:baseline;padding:10px 16px;min-height:48px;font-weight:500}#found p{color:var(--mute);font-weight:400}#found a+a{border-top:1px solid var(--line)}#found .t span{font-weight:400;font-size:16px;letter-spacing:0;color:var(--mute);margin-left:.6em}#found .mute{font-weight:400}#found [aria-selected=true]{background:var(--ink);color:var(--bg)}#found [aria-selected=true] span{color:inherit}
+#found small{display:block;font-size:14px;color:var(--mute);padding:10px 16px 0}
+.hero .find+.bar{border:0;margin-top:clamp(18px,2.2vw,34px)}@media(max-width:600px){#found .t span{display:block;margin:0;font-size:14px;line-height:1.35}}
 footer .name{white-space:normal;letter-spacing:-.055em;line-height:.86}
 .star{width:.82em;height:.82em;fill:currentColor;display:inline-block;vertical-align:-.04em}.stars{display:inline-flex;gap:2px;font-size:20px;color:var(--ink)}.stars .off{color:var(--line)}
 .jobs{border-top:1px solid var(--line)}.offer+.jobs{border:0}
@@ -137,6 +144,7 @@ header .sub{width:clamp(190px,16vw,240px)}
 <main>
 <div id="v-home">
  <div class="hero"><h1 tabindex="-1">See where the snow is coming down</h1>
+ <div class="find"><input id="find" type="search" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" aria-label="Find a mountain or state" placeholder="Find a mountain or state" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="7"/><path d="M16 16l5 5"/></svg><div id="found" role="listbox" aria-label="Matches" hidden></div></div>
  <div class="bar"><div class="span"><h2 id="reelname">Most new snow</h2><select id="span" class="t" aria-label="Time span for the most new snow"></select></div><div class="r t"><span class="mute" id="stamp"></span><span class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></span></div></div>
  <div class="reel" id="street" tabindex="0" aria-label="Resorts with the most new snow"></div></div>
  <section id="map-top"><div class="bar"><h2>The map</h2><div class="r t"><span class="mute" id="nowcount"></span></div></div>
@@ -283,13 +291,40 @@ $('#us').addEventListener('click',v=>{const l=near(v);if(!l)return;if(v.pointerT
 
 const ORD={new:(a,b)=>(snow(b).h24??-1)-(snow(a).h24??-1),next:(a,b)=>(snow(b).next72??-1)-(snow(a).next72??-1),week:(a,b)=>(snow(b).d7??-1)-(snow(a).d7??-1),season:(a,b)=>(snow(b).season??-1)-(snow(a).season??-1),big:()=>0,az:(a,b)=>a.name.localeCompare(b.name)};
 const LAKE=/tahoe/i;
+const tahoe=l=>l.state==='California'&&l.lat>38.6&&l.lat<39.5||LAKE.test(l.name)||l.town==='Incline Village'||l.name==='Mt. Rose'?'lake tahoe':'';
 const bare=t=>t.toLowerCase().replace(/['’.]/g,'').replace(/\bmount\b/g,'mt'); // "lees" finds Lee's, "mount baker" finds Mt. Baker
 function drawList(){
- const w=bare(F.q).split(/\s+/).filter(Boolean),r=R.filter(l=>{const t=[l.name,l.town,l.state,l.region,l.state==='California'&&l.lat>38.6&&l.lat<39.5||LAKE.test(l.name)||l.town==='Incline Village'||l.name==='Mt. Rose'?'lake tahoe':''].map(bare).join(' '),s=snow(l);return w.every(x=>t.includes(x))&&(!F.state||l.state===F.state)&&(!F.min||s.h24>=+F.min)&&(!F.region||l.region===F.region)&&(!F.now||s.snowing)&&(!F.soon||s.next72>=1)}).sort((a,b)=>ORD[F.sort](a,b)||a.rank-b.rank);
+ const w=bare(F.q).split(/\s+/).filter(Boolean),r=R.filter(l=>{const t=[l.name,l.town,l.state,l.region,tahoe(l)].map(bare).join(' '),s=snow(l);return w.every(x=>t.includes(x))&&(!F.state||l.state===F.state)&&(!F.min||s.h24>=+F.min)&&(!F.region||l.region===F.region)&&(!F.now||s.snowing)&&(!F.soon||s.next72>=1)}).sort((a,b)=>ORD[F.sort](a,b)||a.rank-b.rank);
  $('#count').textContent=count(r.length,'resort');$('#more').hidden=r.length<=shown;
  $('#list').innerHTML=r.slice(0,shown).map(card).join('')||'<div class="empty"><h3>No matches</h3><p>Try fewer filters, or see where snow is on the way.</p><div class="row"><button class="btn" data-clear>Clear filters</button><a class="btn line" href="/forecast/">Forecast</a></div></div>';
  $('#regions').innerHTML=['',...REGIONS].map(c=>`<button data-region="${e(c)}" aria-pressed="${F.region===c}">${e(c||'All')}</button>`).join('');
  $('#opts').innerHTML=[['now','Snowing now'],['soon','Snow in the next 3 days']].map(([k,t])=>`<button data-opt="${k}" aria-pressed="${F[k]}">${t}</button>`).join('')}
+// the search line at the top. A state comes first when its name or postal letters match, then mountains by name, town and state
+const POSTAL={AL:'Alabama',AK:'Alaska',AZ:'Arizona',CA:'California',CO:'Colorado',CT:'Connecticut',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MO:'Missouri',MT:'Montana',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SD:'South Dakota',TN:'Tennessee',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+const starts=(t,q)=>t.split(/[^a-z0-9]+/).some((w,i,a)=>a.slice(i).join(' ').startsWith(q)),joined=t=>bare(t).replace(/[^a-z0-9]+/g,' ').trim();
+function matches(text){
+ const q=joined(text);if(!q)return[];
+ const all=STATES(),st=all.filter(t=>starts(joined(t),q)||POSTAL[q.toUpperCase()]===t).sort((a,b)=>(POSTAL[q.toUpperCase()]===b)-(POSTAL[q.toUpperCase()]===a)||joined(b).startsWith(q)-joined(a).startsWith(q));
+ const words=q.split(' '),post=q!=='mt'&&POSTAL[q.toUpperCase()],rate=l=>{const n=joined(l.name),o=joined(l.town+' '+tahoe(l));return n===q?0:l.state===post||n.startsWith(q)||n.replace(/^mt /,'').startsWith(q)?1:starts(n,q)?2:starts(o,q)?3:words.every(w=>starts(n+' '+o+' '+joined(l.state),w))||st[0]===l.state?4:9};
+ const m=R.map(l=>[rate(l),l]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].rank-b[1].rank).map(x=>x[1]);
+ return[...st.slice(0,2).map(t=>({t})),...m.map(l=>({l}))].slice(0,7)}
+let lit=-1;
+function drawFound(){
+ const i=$('#find'),o=$('#found'),mine=!i.value.trim(),r=mine?R.filter(l=>saved.includes(l.id)).sort(ORD.new).slice(0,7).map(l=>({l})):matches(i.value);lit=mine?-1:0;
+ o.innerHTML=(mine&&r.length?'<small>Your saved mountains</small>':'')+r.map(({t,l},n)=>`<a role="option" tabindex="-1" id="found-${n}" href="${t?url('state-'+slug(t)):`/resorts/${e(l.id)}/`}"><span class="t">${e(t||l.name)}<span>${t?count(inState(t).length,'ski area'):e(place(l))}</span></span>${t?'':`<span class="mute">${inches(snow(l).h24)} today</span>`}</a>`).join('')||(mine?'':'<p>No mountain or state by that name.</p>');
+ o.hidden=mine&&!r.length;i.setAttribute('aria-expanded',!o.hidden);point()}
+const point=()=>{const a=$$('#found a');a.forEach((x,n)=>x.setAttribute('aria-selected',n===lit));if(a[lit])$('#find').setAttribute('aria-activedescendant','found-'+lit);else $('#find').removeAttribute('aria-activedescendant')};
+const shut=()=>{$('#found').hidden=true;$('#find').setAttribute('aria-expanded','false');$('#find').removeAttribute('aria-activedescendant')};
+for(const k of['input','focus','click'])$('#find').addEventListener(k,()=>{if(k==='input'||$('#found').hidden)drawFound()});
+$('#find').addEventListener('keydown',v=>{const a=$$('#found a'),open=!$('#found').hidden;
+ if(v.key==='Escape'&&open){v.preventDefault();shut()}
+ else if(v.key==='ArrowDown'||v.key==='ArrowUp'){v.preventDefault();if(!open)return drawFound();if(a.length)lit=(lit+(v.key==='ArrowDown'?1:lit<0?0:-1)+a.length)%a.length;point()}
+ else if(v.key==='Enter'&&open&&a[lit]){v.preventDefault();a[lit].click()}});
+$('#find').addEventListener('blur',()=>shut());
+// a press on a match must not take the focus first, or the list would close before the click
+$('#found').addEventListener('pointerdown',v=>v.preventDefault());$('#found').addEventListener('mousedown',v=>v.preventDefault());
+$('#found').addEventListener('pointermove',v=>{const n=$$('#found a').indexOf(v.target.closest('a'));if(n>=0&&n!==lit){lit=n;point()}});
+$('#found').addEventListener('click',v=>{if(v.target.closest('a')&&!v.metaKey&&!v.ctrlKey){$('#find').value='';shut()}});
 const syncF=()=>{for(const k of['q','state','min','sort'])$('#'+k).value=F[k];shown=30;drawList()};
 const nsaved=()=>{const n=saved.filter(by).length;$('#nsaved').textContent=n?` (${n})`:''};
 function stamp(){
