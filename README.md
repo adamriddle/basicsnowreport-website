@@ -4,7 +4,7 @@ Served by GitHub Pages. Every push to `main`, and a timer every two hours, runs 
 
 `index.html` is the whole page, with the site's name near the top of its script. The style is copied from Basic Home Services, which this project never changes.
 
-- `resorts.json`: 450 ski areas, every one we could confirm that is open to the public and running lifts, by vertical drop times skiable acres. `tools/build_resorts.py` makes it, from `tools/resort-sources.json` (the 200 biggest) and `tools/more-areas.json` (the rest). To add or drop a small ski area, edit `tools/more-areas.json`, and give a new one its place on the map in `tools/map-positions.json`.
+- `resorts.json`: 481 ski areas, every one we could find with working lifts, by vertical drop times skiable acres. `tools/build_resorts.py` makes it, from `tools/resort-sources.json` (the 200 biggest) and `tools/more-areas.json` (the rest). An `access` there marks one the public can't ski. To add or drop a small ski area, edit `tools/more-areas.json`, and give a new one its place on the map in `tools/map-positions.json`.
 - `map.json`: the US outline.
 - `snow.json`: the snow. `node tools/update-snow.mjs` makes it. It isn't kept in the repository.
 - `CNAME` holds the web address. Don't delete it.
@@ -16,7 +16,7 @@ Where the snow comes from:
 - `tools/reported.json` holds season totals typed in by hand. Each is dropped after two weeks.
 - Forecast: the National Weather Service, then Open-Meteo where that has none.
 - Temperature, wind and "snowing now": Open-Meteo (CC BY 4.0). Its free service is for non-commercial sites only: ads or subscriptions need a paid plan.
-- Temperature, wind, snowing now and the last hour are refreshed in the visitor's browser every 10 minutes, straight from Open-Meteo. The free limit is 10,000 calls a day for each address and one refresh is 450, so the workflow could not do this itself, and it runs every two hours for the same reason.
+- Temperature, wind, snowing now and the last hour are refreshed in the visitor's browser every 10 minutes, straight from Open-Meteo. The free limit is 10,000 calls a day for each address and one refresh is 481, so the workflow could not do this itself, and it runs every two hours for the same reason.
 
 Names, places and elevations of the smaller ski areas come from OpenSkiMap and OpenSkiStats, which are built from OpenStreetMap: © OpenStreetMap contributors, under the Open Database License (ODbL) 1.0. `tools/more-areas.json` is available under that same license.
 

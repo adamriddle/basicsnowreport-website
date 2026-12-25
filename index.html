@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Basic Snow Report</title>
-<meta name="claude:search" content="A snow report website for 450 US ski areas, every one open to the public. Visitors see where it is snowing on a map, browse resorts by region, state and new snow, see every resort ranked by season snowfall, read a seven-day snow forecast for each mountain and save their favorites. Swiss-style design: white page, hairline rules, very large grotesque type and flat, brightly coloured ski posters. Like OnTheSnow, or a ski conditions tracker.">
+<meta name="claude:search" content="A snow report website for 481 US ski areas. Visitors see where it is snowing on a map, browse resorts by region, state and new snow, see every resort ranked by season snowfall, read a seven-day snow forecast for each mountain and save their favorites. Swiss-style design: white page, hairline rules, very large grotesque type and flat, brightly coloured ski posters. Like OnTheSnow, or a ski conditions tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="See where the snow is coming down at 450 ski areas, from the biggest resorts in the US to the smallest hills.">
+<meta name="description" content="See where the snow is coming down at 481 ski areas, from the biggest resorts in the US to the smallest hills.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.basicsnowreport.com/">
 <meta property="og:title" content="Basic Snow Report">
-<meta property="og:description" content="See where the snow is coming down at 450 US ski areas.">
+<meta property="og:description" content="See where the snow is coming down at 481 US ski areas.">
 <meta property="og:url" content="https://www.basicsnowreport.com/">
 <meta property="og:image" content="https://www.basicsnowreport.com/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -172,7 +172,7 @@ header .sub{width:clamp(190px,16vw,240px)}
   <div><dt>The last hour</dt><dd>A weather model's estimate, because nobody measures every mountain every hour. "Today" is the last 24 hours, the way resorts report it.</dd></div>
   <div><dt>Last full update</dt><dd id="stamp2"></dd></div></dl></div>
  <div class="bar" style="margin-top:30px"><h2>The ski areas</h2><dl>
-  <div><dt>Which ones are here</dt><dd>Every US ski area we could confirm that is open to the public and running lifts, from Big Sky to town hills with one rope tow. Private clubs, indoor slopes and tubing hills aren't included.</dd></div>
+  <div><dt>Which ones are here</dt><dd>Every US ski area we could find with working lifts, from Big Sky to town hills with one rope tow. Private clubs, schools and military hills are marked private. Indoor slopes, tubing hills and summer-only skiing aren't included.</dd></div>
   <div><dt>Size</dt><dd>Vertical drop multiplied by skiable acres. Number 1 is the biggest, not the best. Many small hills don't publish their acres, so they have no number.</dd></div>
   <div><dt>Resort facts</dt><dd>Gathered from public lists and <a href="https://openskimap.org/" style="text-decoration:underline">OpenSkiMap</a>, so acres and elevations are approximate and some may have changed. Map data © <a href="https://www.openstreetmap.org/copyright" style="text-decoration:underline">OpenStreetMap</a> contributors.</dd></div>
   <div><dt>Left out this winter</dt><dd>Eagle Point in Utah and Maverick Mountain in Montana, which were damaged by wildfire, and others whose lifts aren't running, such as Hickory in New York and Hesperus in Colorado.</dd></div></dl></div>
@@ -213,7 +213,7 @@ const poster=l=>{const h=hash(l.id),p=h%PAL.length,v=(n,c)=>PAL[c].slice(1).map(
 const SKY={0:'Clear',1:'Mostly clear',2:'Some clouds',3:'Cloudy',45:'Fog',48:'Freezing fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Heavy snow showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
 const num=v=>v==null?'–':(+v).toLocaleString('en-US'),inches=v=>v==null?'–':v<=0?'0 in':v<1?`${(+v).toFixed(1)} in`:`${Math.round(v)} in`,long=v=>v>0&&v<1?`${(+v).toFixed(1)} inches`:`${Math.round(v||0)} inch${Math.round(v)===1?'':'es'}`,deg=v=>v==null?'–':`${Math.round(v)}°`;
 const ahead=n=>n===1?'24 hours':n+' days';
-const count=(n,w)=>`${num(n)} ${w}${n===1?'':'s'}`,place=l=>`${l.town}, ${l.state}`;
+const count=(n,w)=>`${num(n)} ${w}${n===1?'':'s'}`,place=l=>`${l.town}, ${l.state}${l.access?' (private)':''}`;
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C5 15.500 3 12 3 8.700A4.700 4.700 0 0 1 12 7a4.700 4.700 0 0 1 9 1.700c0 3.300-2 6.800-9 11.800z"/></svg>';
 const REGIONS=['Rockies','Sierra & California','Pacific Northwest','Southwest','Midwest','New England','New York & Mid-Atlantic','South','Alaska'];
 const MODES={now:['Snowing now',s=>s.snowing?Math.max(.1,s.next24):0],h24:['Last 24 hours',s=>s.h24],next72:['Next 3 days',s=>s.next72],d7:['Last 7 days',s=>s.d7],season:['This season',s=>s.season]};
@@ -307,7 +307,7 @@ function drawResort(l){
  <div class="bar"><h2>At a glance</h2></div><div class="facts"><div><b>${inches(s.h72)}</b><span class="mute">last 3 days</span></div><div><b>${inches(s.d7)}</b><span class="mute">last 7 days</span></div><div><b>${inches(s.next72)}</b><span class="mute">next 3 days</span></div><div><b>${inches(s.season)}</b><span class="mute">this season${ranked.includes(l)?`, number ${ranked.indexOf(l)+1}`:''}</span></div></div>
  ${said(s.said)}<div class="bar"><h2>The next seven days</h2><p class="t mute">${d.length?`${long(week(l))} in all`:'No forecast'}</p></div>
  <div class="week">${d.map(x=>`<div><div class="col" style="--w:${(x.snow/m*62).toFixed(1)}%"><b>${inches(x.snow)}</b><i style="height:${(x.snow/m*76).toFixed(1)}%"></i></div><span>${x.date===new Date().toLocaleDateString('en-CA')?'Today':dayName(x.date)}</span><span class="mute sky">${SKY[x.code]||'Mixed'}</span><span class="mute temps">${deg(x.hi)} / ${deg(x.lo)}</span></div>`).join('')}</div>
- <div class="bar"><h2>The mountain</h2>${rows([['Size',l.acres||l.rank<=200?`Number ${num(l.rank)} of ${num(R.length)}`:''],['Summit',num(l.summit)+' ft'],['Vertical drop',num(l.vert)+' ft'],['Skiable terrain',l.acres?'About '+num(l.acres)+' acres':''],['Second opinion',`<a style="text-decoration:underline" href="https://forecast.weather.gov/MapClick.php?lat=${+l.lat}&amp;lon=${+l.lon}">National Weather Service forecast</a>`]])}</div>
+ <div class="bar"><h2>The mountain</h2>${rows([['Who can ski',e(l.access)],['Size',l.acres||l.rank<=200?`Number ${num(l.rank)} of ${num(R.length)}`:''],['Summit',num(l.summit)+' ft'],['Vertical drop',num(l.vert)+' ft'],['Skiable terrain',l.acres?'About '+num(l.acres)+' acres':''],['Second opinion',`<a style="text-decoration:underline" href="https://forecast.weather.gov/MapClick.php?lat=${+l.lat}&amp;lon=${+l.lon}">National Weather Service forecast</a>`]])}</div>
  <div class="bar"><h2>Nearby</h2><p class="t mute">${count(Math.round(by3[0]?.[0]||0),'mile')} to the closest</p></div><div class="grid three" style="margin-top:0">${by3.map(x=>card(x[1])).join('')}</div>`}
 function drawNext(){
  const n=NF.days,all=R.filter(l=>!NF.region||l.region===NF.region).filter(l=>week(l,n)>0).sort((a,b)=>week(b,n)-week(a,n)||a.rank-b.rank),r=all.slice(0,40),w=r[0];

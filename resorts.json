@@ -3000,6 +3000,38 @@
 "y": 137.7
 },
 {
+"name": "Wasatch Peaks Ranch",
+"town": "Peterson",
+"state": "Utah",
+"lat": 41.0951,
+"lon": -111.8315,
+"summit": 9517,
+"vert": 3382,
+"acres": null,
+"access": "Members and their guests",
+"id": "wasatch-peaks-ranch",
+"rank": 201,
+"region": "Rockies",
+"x": 230.8,
+"y": 227.9
+},
+{
+"name": "Yellowstone Club",
+"town": "Big Sky",
+"state": "Montana",
+"lat": 45.2393,
+"lon": -111.4313,
+"summit": 9846,
+"vert": 2665,
+"acres": null,
+"access": "Members and their guests",
+"id": "yellowstone-club",
+"rank": 202,
+"region": "Rockies",
+"x": 252.7,
+"y": 135.7
+},
+{
 "name": "Turner Mountain",
 "town": "Libby",
 "state": "Montana",
@@ -3009,7 +3041,7 @@
 "vert": 2094,
 "acres": null,
 "id": "turner-mountain",
-"rank": 201,
+"rank": 203,
 "region": "Rockies",
 "x": 202.3,
 "y": 49.0
@@ -3024,7 +3056,7 @@
 "vert": 1589,
 "acres": null,
 "id": "big-moose-mountain",
-"rank": 202,
+"rank": 204,
 "region": "New England",
 "x": 910.9,
 "y": 92.4
@@ -3039,7 +3071,7 @@
 "vert": 1555,
 "acres": null,
 "id": "arctic-valley",
-"rank": 203,
+"rank": 205,
 "region": "Alaska",
 "x": 113.7,
 "y": 543.9
@@ -3054,7 +3086,7 @@
 "vert": 1504,
 "acres": null,
 "id": "cuchara",
-"rank": 204,
+"rank": 206,
 "region": "Rockies",
 "x": 335.2,
 "y": 328.3
@@ -3069,10 +3101,26 @@
 "vert": 1407,
 "acres": null,
 "id": "tenney-mountain",
-"rank": 205,
+"rank": 207,
 "region": "New England",
 "x": 889.2,
 "y": 139.6
+},
+{
+"name": "The Hermitage Club",
+"town": "Wilmington",
+"state": "Vermont",
+"lat": 42.9236,
+"lon": -72.9036,
+"summit": 3207,
+"vert": 1407,
+"acres": null,
+"access": "Members and their guests",
+"id": "the-hermitage-club",
+"rank": 208,
+"region": "New England",
+"x": 875.8,
+"y": 162.3
 },
 {
 "name": "Pine Creek",
@@ -3084,7 +3132,7 @@
 "vert": 1361,
 "acres": null,
 "id": "pine-creek",
-"rank": 206,
+"rank": 209,
 "region": "Rockies",
 "x": 251.2,
 "y": 208.0
@@ -3099,7 +3147,7 @@
 "vert": 1311,
 "acres": null,
 "id": "moose-mountain",
-"rank": 207,
+"rank": 210,
 "region": "Alaska",
 "x": 116.9,
 "y": 514.2
@@ -3114,10 +3162,26 @@
 "vert": 1227,
 "acres": null,
 "id": "black-mountain-of-maine",
-"rank": 208,
+"rank": 211,
 "region": "New England",
 "x": 902.3,
 "y": 116.4
+},
+{
+"name": "Utah Olympic Park",
+"town": "Park City",
+"state": "Utah",
+"lat": 40.7086,
+"lon": -111.5668,
+"summit": 8083,
+"vert": 1215,
+"acres": null,
+"access": "Mostly teams and training",
+"id": "utah-olympic-park",
+"rank": 212,
+"region": "Rockies",
+"x": 233.8,
+"y": 237.3
 },
 {
 "name": "Cherry Peak",
@@ -3129,7 +3193,7 @@
 "vert": 1210,
 "acres": null,
 "id": "cherry-peak",
-"rank": 209,
+"rank": 213,
 "region": "Rockies",
 "x": 235.2,
 "y": 209.5
@@ -3144,7 +3208,7 @@
 "vert": 1084,
 "acres": null,
 "id": "ski-land",
-"rank": 210,
+"rank": 214,
 "region": "Alaska",
 "x": 118.7,
 "y": 513.1
@@ -3159,7 +3223,7 @@
 "vert": 1031,
 "acres": null,
 "id": "antelope-butte",
-"rank": 211,
+"rank": 215,
 "region": "Rockies",
 "x": 312.9,
 "y": 158.9
@@ -3174,7 +3238,7 @@
 "vert": 956,
 "acres": null,
 "id": "middlebury-snowbowl",
-"rank": 212,
+"rank": 216,
 "region": "New England",
 "x": 869.5,
 "y": 140.2
@@ -3189,7 +3253,7 @@
 "vert": 941,
 "acres": null,
 "id": "bigrock-mountain",
-"rank": 213,
+"rank": 217,
 "region": "New England",
 "x": 932.8,
 "y": 61.6
@@ -3204,7 +3268,7 @@
 "vert": 871,
 "acres": null,
 "id": "bear-paw-ski-bowl",
-"rank": 214,
+"rank": 218,
 "region": "Rockies",
 "x": 289.9,
 "y": 74.6
@@ -3219,7 +3283,7 @@
 "vert": 500,
 "acres": 225,
 "id": "buffalo-ski-club",
-"rank": 215,
+"rank": 219,
 "region": "New York & Mid-Atlantic",
 "x": 783.3,
 "y": 188.0
@@ -3234,7 +3298,7 @@
 "vert": 842,
 "acres": null,
 "id": "mount-eyak",
-"rank": 216,
+"rank": 220,
 "region": "Alaska",
 "x": 128.7,
 "y": 548.1
@@ -3249,7 +3313,7 @@
 "vert": 700,
 "acres": 135,
 "id": "holimont",
-"rank": 217,
+"rank": 221,
 "region": "New York & Mid-Atlantic",
 "x": 785.2,
 "y": 197.1
@@ -3264,7 +3328,7 @@
 "vert": 770,
 "acres": 115,
 "id": "pats-peak",
-"rank": 218,
+"rank": 222,
 "region": "New England",
 "x": 892.2,
 "y": 152.6
@@ -3279,7 +3343,7 @@
 "vert": 766,
 "acres": null,
 "id": "mount-lemmon-ski-valley",
-"rank": 219,
+"rank": 223,
 "region": "Southwest",
 "x": 217.7,
 "y": 426.3
@@ -3294,7 +3358,7 @@
 "vert": 350,
 "acres": 250,
 "id": "afton-alps",
-"rank": 220,
+"rank": 224,
 "region": "Midwest",
 "x": 549.6,
 "y": 163.6
@@ -3309,7 +3373,7 @@
 "vert": 700,
 "acres": 125,
 "id": "shawnee-mountain",
-"rank": 221,
+"rank": 225,
 "region": "New York & Mid-Atlantic",
 "x": 850.3,
 "y": 212.6
@@ -3324,7 +3388,7 @@
 "vert": 760,
 "acres": null,
 "id": "laurel-mountain",
-"rank": 222,
+"rank": 226,
 "region": "New York & Mid-Atlantic",
 "x": 785.7,
 "y": 245.9
@@ -3339,7 +3403,7 @@
 "vert": 759,
 "acres": null,
 "id": "blizzard-mountain",
-"rank": 223,
+"rank": 227,
 "region": "Rockies",
 "x": 212.0,
 "y": 168.6
@@ -3354,7 +3418,7 @@
 "vert": 757,
 "acres": null,
 "id": "warner-canyon",
-"rank": 224,
+"rank": 228,
 "region": "Pacific Northwest",
 "x": 97.0,
 "y": 172.6
@@ -3369,7 +3433,7 @@
 "vert": 850,
 "acres": 100,
 "id": "camden-snow-bowl",
-"rank": 225,
+"rank": 229,
 "region": "New England",
 "x": 927.6,
 "y": 117.9
@@ -3384,7 +3448,7 @@
 "vert": 650,
 "acres": 130,
 "id": "swain",
-"rank": 226,
+"rank": 230,
 "region": "New York & Mid-Atlantic",
 "x": 797.9,
 "y": 190.0
@@ -3399,7 +3463,7 @@
 "vert": 650,
 "acres": 130,
 "id": "snow-ridge",
-"rank": 227,
+"rank": 231,
 "region": "New York & Mid-Atlantic",
 "x": 831.8,
 "y": 155.8
@@ -3414,7 +3478,7 @@
 "vert": 850,
 "acres": 95,
 "id": "canaan-valley",
-"rank": 228,
+"rank": 232,
 "region": "South",
 "x": 785.8,
 "y": 272.9
@@ -3429,7 +3493,7 @@
 "vert": 460,
 "acres": 175,
 "id": "cascade-mountain",
-"rank": 229,
+"rank": 233,
 "region": "Midwest",
 "x": 604.2,
 "y": 191.7
@@ -3444,7 +3508,7 @@
 "vert": 500,
 "acres": 160,
 "id": "pine-mountain",
-"rank": 230,
+"rank": 234,
 "region": "Midwest",
 "x": 623.1,
 "y": 136.9
@@ -3459,7 +3523,7 @@
 "vert": 830,
 "acres": 95,
 "id": "beech-mountain",
-"rank": 231,
+"rank": 235,
 "region": "South",
 "x": 753.2,
 "y": 343.6
@@ -3474,7 +3538,7 @@
 "vert": 1110,
 "acres": 70,
 "id": "massanutten",
-"rank": 232,
+"rank": 236,
 "region": "South",
 "x": 799.9,
 "y": 284.5
@@ -3489,7 +3553,7 @@
 "vert": 500,
 "acres": 150,
 "id": "ski-brule",
-"rank": 233,
+"rank": 237,
 "region": "Midwest",
 "x": 613.0,
 "y": 133.4
@@ -3504,7 +3568,7 @@
 "vert": 990,
 "acres": 75,
 "id": "snowy-range",
-"rank": 234,
+"rank": 238,
 "region": "Rockies",
 "x": 326.3,
 "y": 235.4
@@ -3519,7 +3583,7 @@
 "vert": 600,
 "acres": 120,
 "id": "tahoe-donner",
-"rank": 235,
+"rank": 239,
 "region": "Sierra & California",
 "x": 80.9,
 "y": 236.6
@@ -3534,7 +3598,7 @@
 "vert": 650,
 "acres": 107,
 "id": "mohawk-mountain",
-"rank": 236,
+"rank": 240,
 "region": "New England",
 "x": 875.2,
 "y": 188.1
@@ -3549,7 +3613,7 @@
 "vert": 671,
 "acres": null,
 "id": "sky-tavern",
-"rank": 237,
+"rank": 241,
 "region": "Sierra & California",
 "x": 87.3,
 "y": 238.6
@@ -3564,7 +3628,7 @@
 "vert": 666,
 "acres": null,
 "id": "cottonwood-butte",
-"rank": 238,
+"rank": 242,
 "region": "Rockies",
 "x": 178.0,
 "y": 102.2
@@ -3579,7 +3643,7 @@
 "vert": 475,
 "acres": 139,
 "id": "chestnut-mountain",
-"rank": 239,
+"rank": 243,
 "region": "Midwest",
 "x": 591.3,
 "y": 219.5
@@ -3594,7 +3658,7 @@
 "vert": 700,
 "acres": 93,
 "id": "song-mountain",
-"rank": 240,
+"rank": 244,
 "region": "New York & Mid-Atlantic",
 "x": 824.1,
 "y": 177.8
@@ -3609,7 +3673,7 @@
 "vert": 650,
 "acres": 100,
 "id": "saskadena-six",
-"rank": 241,
+"rank": 245,
 "region": "New England",
 "x": 877.4,
 "y": 144.5
@@ -3624,7 +3688,7 @@
 "vert": 653,
 "acres": null,
 "id": "bald-mountain",
-"rank": 242,
+"rank": 246,
 "region": "Rockies",
 "x": 189.3,
 "y": 93.2
@@ -3639,7 +3703,7 @@
 "vert": 653,
 "acres": null,
 "id": "ferguson-ridge",
-"rank": 243,
+"rank": 247,
 "region": "Pacific Northwest",
 "x": 163.9,
 "y": 117.5
@@ -3654,7 +3718,7 @@
 "vert": 620,
 "acres": 100,
 "id": "liberty-mountain",
-"rank": 244,
+"rank": 248,
 "region": "New York & Mid-Atlantic",
 "x": 817.9,
 "y": 249.3
@@ -3669,7 +3733,7 @@
 "vert": 600,
 "acres": 103,
 "id": "roundtop-mountain",
-"rank": 245,
+"rank": 249,
 "region": "New York & Mid-Atlantic",
 "x": 823.8,
 "y": 240.0
@@ -3684,7 +3748,7 @@
 "vert": 634,
 "acres": null,
 "id": "ski-cloudcroft",
-"rank": 246,
+"rank": 250,
 "region": "Southwest",
 "x": 314.6,
 "y": 427.3
@@ -3699,7 +3763,7 @@
 "vert": 600,
 "acres": 100,
 "id": "jack-frost",
-"rank": 247,
+"rank": 251,
 "region": "New York & Mid-Atlantic",
 "x": 840.4,
 "y": 213.1
@@ -3714,7 +3778,7 @@
 "vert": 700,
 "acres": 85,
 "id": "whaleback-mountain",
-"rank": 248,
+"rank": 252,
 "region": "New England",
 "x": 883.6,
 "y": 144.5
@@ -3729,7 +3793,7 @@
 "vert": 627,
 "acres": null,
 "id": "porcupine-mountains",
-"rank": 249,
+"rank": 253,
 "region": "Midwest",
 "x": 596.9,
 "y": 116.7
@@ -3744,10 +3808,26 @@
 "vert": 640,
 "acres": 92,
 "id": "hogadon-basin",
-"rank": 250,
+"rank": 254,
 "region": "Rockies",
 "x": 327.1,
 "y": 203.1
+},
+{
+"name": "Deer Mountain",
+"town": "Lead",
+"state": "South Dakota",
+"lat": 44.3064,
+"lon": -103.8265,
+"summit": 6647,
+"vert": 615,
+"acres": null,
+"access": "Members and their guests",
+"id": "deer-mountain",
+"rank": 255,
+"region": "Midwest",
+"x": 371.5,
+"y": 171.7
 },
 {
 "name": "Winterplace",
@@ -3759,7 +3839,7 @@
 "vert": 603,
 "acres": 90,
 "id": "winterplace",
-"rank": 251,
+"rank": 256,
 "region": "South",
 "x": 761.9,
 "y": 309.7
@@ -3774,7 +3854,7 @@
 "vert": 600,
 "acres": null,
 "id": "ober-mountain",
-"rank": 252,
+"rank": 257,
 "region": "South",
 "x": 724.5,
 "y": 358.9
@@ -3789,7 +3869,7 @@
 "vert": 599,
 "acres": null,
 "id": "echo-mountain",
-"rank": 253,
+"rank": 258,
 "region": "Rockies",
 "x": 333.6,
 "y": 274.2
@@ -3804,10 +3884,26 @@
 "vert": 598,
 "acres": null,
 "id": "bear-canyon",
-"rank": 254,
+"rank": 259,
 "region": "Rockies",
 "x": 262.0,
 "y": 128.9
+},
+{
+"name": "Quechee Club",
+"town": "Quechee",
+"state": "Vermont",
+"lat": 43.6614,
+"lon": -72.4463,
+"summit": 1236,
+"vert": 588,
+"acres": null,
+"access": "Members and their guests",
+"id": "quechee-club",
+"rank": 260,
+"region": "New England",
+"x": 879.0,
+"y": 144.1
 },
 {
 "name": "Mt. La Crosse",
@@ -3819,7 +3915,7 @@
 "vert": 516,
 "acres": 100,
 "id": "mt-la-crosse",
-"rank": 255,
+"rank": 261,
 "region": "Midwest",
 "x": 576.6,
 "y": 187.8
@@ -3834,7 +3930,7 @@
 "vert": 500,
 "acres": 100,
 "id": "thunder-ridge",
-"rank": 256,
+"rank": 262,
 "region": "New York & Mid-Atlantic",
 "x": 872.5,
 "y": 196.4
@@ -3849,7 +3945,7 @@
 "vert": 574,
 "acres": null,
 "id": "hurricane-ridge",
-"rank": 257,
+"rank": 263,
 "region": "Pacific Northwest",
 "x": 82.8,
 "y": 33.4
@@ -3864,7 +3960,7 @@
 "vert": 440,
 "acres": 112,
 "id": "mont-ripley",
-"rank": 258,
+"rank": 264,
 "region": "Midwest",
 "x": 613.3,
 "y": 108.4
@@ -3879,7 +3975,7 @@
 "vert": 569,
 "acres": null,
 "id": "badger-pass",
-"rank": 259,
+"rank": 265,
 "region": "Sierra & California",
 "x": 81.5,
 "y": 276.8
@@ -3894,7 +3990,7 @@
 "vert": 720,
 "acres": 65,
 "id": "hatley-pointe",
-"rank": 260,
+"rank": 266,
 "region": "South",
 "x": 742.8,
 "y": 350.6
@@ -3909,7 +4005,7 @@
 "vert": 556,
 "acres": null,
 "id": "coppervale",
-"rank": 261,
+"rank": 267,
 "region": "Sierra & California",
 "x": 76.0,
 "y": 211.8
@@ -3924,10 +4020,26 @@
 "vert": 550,
 "acres": null,
 "id": "eagle-rock",
-"rank": 262,
+"rank": 268,
 "region": "New York & Mid-Atlantic",
 "x": 833.7,
 "y": 218.8
+},
+{
+"name": "National Winter Activity Center",
+"town": "Vernon",
+"state": "New Jersey",
+"lat": 41.1849,
+"lon": -74.4812,
+"summit": 1426,
+"vert": 550,
+"acres": null,
+"access": "Youth programs",
+"id": "national-winter-activity-center",
+"rank": 269,
+"region": "New York & Mid-Atlantic",
+"x": 859.4,
+"y": 207.1
 },
 {
 "name": "Welch Village",
@@ -3939,7 +4051,7 @@
 "vert": 360,
 "acres": 125,
 "id": "welch-village",
-"rank": 263,
+"rank": 270,
 "region": "Midwest",
 "x": 550.8,
 "y": 170.3
@@ -3954,7 +4066,7 @@
 "vert": 633,
 "acres": 70,
 "id": "mccauley-mountain",
-"rank": 264,
+"rank": 271,
 "region": "New York & Mid-Atlantic",
 "x": 838.9,
 "y": 152.9
@@ -3969,7 +4081,7 @@
 "vert": 550,
 "acres": 80,
 "id": "powder-ridge-connecticut",
-"rank": 265,
+"rank": 272,
 "region": "New England",
 "x": 886.3,
 "y": 193.2
@@ -3984,7 +4096,7 @@
 "vert": 400,
 "acres": 110,
 "id": "peekn-peak",
-"rank": 266,
+"rank": 273,
 "region": "New York & Mid-Atlantic",
 "x": 768.7,
 "y": 204.8
@@ -3999,7 +4111,7 @@
 "vert": 510,
 "acres": 86,
 "id": "bear-creek",
-"rank": 267,
+"rank": 274,
 "region": "New York & Mid-Atlantic",
 "x": 843.9,
 "y": 227.2
@@ -4014,7 +4126,7 @@
 "vert": 625,
 "acres": 70,
 "id": "ski-sundown",
-"rank": 268,
+"rank": 275,
 "region": "New England",
 "x": 880.9,
 "y": 185.5
@@ -4029,7 +4141,7 @@
 "vert": 540,
 "acres": null,
 "id": "birch-hill",
-"rank": 269,
+"rank": 276,
 "region": "Alaska",
 "x": 118.1,
 "y": 514.7
@@ -4044,7 +4156,7 @@
 "vert": 300,
 "acres": 144,
 "id": "mad-river-mountain",
-"rank": 270,
+"rank": 277,
 "region": "Midwest",
 "x": 708.8,
 "y": 254.4
@@ -4059,7 +4171,7 @@
 "vert": 700,
 "acres": 60,
 "id": "elko-snobowl",
-"rank": 271,
+"rank": 278,
 "region": "Sierra & California",
 "x": 162.8,
 "y": 219.3
@@ -4074,7 +4186,7 @@
 "vert": 400,
 "acres": 100,
 "id": "perfect-north-slopes",
-"rank": 272,
+"rank": 279,
 "region": "Midwest",
 "x": 691.3,
 "y": 283.5
@@ -4089,7 +4201,7 @@
 "vert": 506,
 "acres": null,
 "id": "victor-constant",
-"rank": 273,
+"rank": 280,
 "region": "New York & Mid-Atlantic",
 "x": 866.5,
 "y": 200.5
@@ -4104,7 +4216,7 @@
 "vert": 375,
 "acres": 102,
 "id": "crystal-mountain-michigan",
-"rank": 274,
+"rank": 281,
 "region": "Midwest",
 "x": 659.1,
 "y": 163.5
@@ -4119,7 +4231,7 @@
 "vert": 503,
 "acres": null,
 "id": "granite-gorge",
-"rank": 275,
+"rank": 282,
 "region": "New England",
 "x": 886.6,
 "y": 158.5
@@ -4134,7 +4246,7 @@
 "vert": 502,
 "acres": null,
 "id": "sitzmark",
-"rank": 276,
+"rank": 283,
 "region": "Pacific Northwest",
 "x": 151.6,
 "y": 31.5
@@ -4149,7 +4261,7 @@
 "vert": 740,
 "acres": 50,
 "id": "cataloochee",
-"rank": 277,
+"rank": 284,
 "region": "South",
 "x": 733.5,
 "y": 361.0
@@ -4164,7 +4276,7 @@
 "vert": 490,
 "acres": null,
 "id": "hidden-valley-pennsylvania",
-"rank": 278,
+"rank": 285,
 "region": "New York & Mid-Atlantic",
 "x": 784.7,
 "y": 248.6
@@ -4179,7 +4291,7 @@
 "vert": 350,
 "acres": 100,
 "id": "bittersweet",
-"rank": 279,
+"rank": 286,
 "region": "Midwest",
 "x": 668.0,
 "y": 209.7
@@ -4194,7 +4306,7 @@
 "vert": 350,
 "acres": 100,
 "id": "mt-holly",
-"rank": 280,
+"rank": 287,
 "region": "Midwest",
 "x": 703.1,
 "y": 197.2
@@ -4209,7 +4321,7 @@
 "vert": 388,
 "acres": 90,
 "id": "alpine-valley-wisconsin",
-"rank": 281,
+"rank": 288,
 "region": "Midwest",
 "x": 623.3,
 "y": 207.8
@@ -4224,10 +4336,26 @@
 "vert": 478,
 "acres": null,
 "id": "echo-valley",
-"rank": 282,
+"rank": 289,
 "region": "Pacific Northwest",
 "x": 133.3,
 "y": 48.3
+},
+{
+"name": "Cazenovia Ski Club",
+"town": "Cazenovia",
+"state": "New York",
+"lat": 42.9773,
+"lon": -75.8558,
+"summit": 1429,
+"vert": 478,
+"acres": null,
+"access": "Members and their guests",
+"id": "cazenovia-ski-club",
+"rank": 290,
+"region": "New York & Mid-Atlantic",
+"x": 828.1,
+"y": 172.1
 },
 {
 "name": "Meany Lodge",
@@ -4239,7 +4367,7 @@
 "vert": 476,
 "acres": null,
 "id": "meany-lodge",
-"rank": 283,
+"rank": 291,
 "region": "Pacific Northwest",
 "x": 110.7,
 "y": 57.6
@@ -4254,7 +4382,7 @@
 "vert": 450,
 "acres": 70,
 "id": "shanty-creek",
-"rank": 284,
+"rank": 292,
 "region": "Midwest",
 "x": 671.8,
 "y": 152.5
@@ -4269,7 +4397,7 @@
 "vert": 700,
 "acres": 45,
 "id": "omni-homestead",
-"rank": 285,
+"rank": 293,
 "region": "South",
 "x": 783.1,
 "y": 296.9
@@ -4284,7 +4412,7 @@
 "vert": 450,
 "acres": 69,
 "id": "mount-peter",
-"rank": 286,
+"rank": 294,
 "region": "New York & Mid-Atlantic",
 "x": 862.2,
 "y": 205.0
@@ -4299,7 +4427,7 @@
 "vert": 230,
 "acres": 135,
 "id": "wilmot-mountain",
-"rank": 287,
+"rank": 295,
 "region": "Midwest",
 "x": 627.7,
 "y": 212.8
@@ -4314,7 +4442,7 @@
 "vert": 300,
 "acres": 100,
 "id": "wild-mountain",
-"rank": 288,
+"rank": 296,
 "region": "Midwest",
 "x": 550.4,
 "y": 149.1
@@ -4329,7 +4457,7 @@
 "vert": 230,
 "acres": 130,
 "id": "mt-brighton",
-"rank": 289,
+"rank": 297,
 "region": "Midwest",
 "x": 700.0,
 "y": 204.2
@@ -4344,7 +4472,7 @@
 "vert": 650,
 "acres": 46,
 "id": "oak-mountain",
-"rank": 290,
+"rank": 298,
 "region": "New York & Mid-Atlantic",
 "x": 849.3,
 "y": 154.7
@@ -4359,10 +4487,26 @@
 "vert": 443,
 "acres": null,
 "id": "ascutney-outdoors",
-"rank": 291,
+"rank": 299,
 "region": "New England",
 "x": 879.9,
 "y": 148.6
+},
+{
+"name": "Easton Ski Area",
+"town": "Deerfield",
+"state": "Massachusetts",
+"lat": 42.5383,
+"lon": -72.593,
+"summit": 772,
+"vert": 441,
+"acres": null,
+"access": "Eaglebrook School",
+"id": "easton-ski-area",
+"rank": 300,
+"region": "New England",
+"x": 883.0,
+"y": 169.6
 },
 {
 "name": "Lonesome Pine Trails",
@@ -4374,7 +4518,7 @@
 "vert": 435,
 "acres": null,
 "id": "lonesome-pine-trails",
-"rank": 292,
+"rank": 301,
 "region": "New England",
 "x": 916.6,
 "y": 49.6
@@ -4389,7 +4533,7 @@
 "vert": 475,
 "acres": 55,
 "id": "sundown-mountain",
-"rank": 293,
+"rank": 302,
 "region": "Midwest",
 "x": 584.0,
 "y": 215.4
@@ -4404,10 +4548,26 @@
 "vert": 475,
 "acres": 55,
 "id": "big-boulder",
-"rank": 294,
+"rank": 303,
 "region": "New York & Mid-Atlantic",
 "x": 841.5,
 "y": 214.3
+},
+{
+"name": "Proctor Ski Area",
+"town": "Andover",
+"state": "New Hampshire",
+"lat": 43.429,
+"lon": -71.8292,
+"summit": 1034,
+"vert": 413,
+"acres": null,
+"access": "Proctor Academy",
+"id": "proctor-ski-area",
+"rank": 304,
+"region": "New England",
+"x": 890.1,
+"y": 146.8
 },
 {
 "name": "Willard Mountain",
@@ -4419,7 +4579,7 @@
 "vert": 505,
 "acres": 50,
 "id": "willard-mountain",
-"rank": 295,
+"rank": 305,
 "region": "New York & Mid-Atlantic",
 "x": 865.4,
 "y": 162.5
@@ -4434,7 +4594,7 @@
 "vert": 250,
 "acres": 100,
 "id": "cannonsburg",
-"rank": 296,
+"rank": 306,
 "region": "Midwest",
 "x": 670.7,
 "y": 196.0
@@ -4449,7 +4609,7 @@
 "vert": 350,
 "acres": 70,
 "id": "hermon-mountain",
-"rank": 297,
+"rank": 307,
 "region": "New England",
 "x": 926.8,
 "y": 104.7
@@ -4464,7 +4624,7 @@
 "vert": 301,
 "acres": 80,
 "id": "snow-trails",
-"rank": 298,
+"rank": 308,
 "region": "Midwest",
 "x": 727.5,
 "y": 243.6
@@ -4479,7 +4639,7 @@
 "vert": 400,
 "acres": 60,
 "id": "otis-ridge",
-"rank": 299,
+"rank": 309,
 "region": "New England",
 "x": 876.6,
 "y": 179.2
@@ -4494,7 +4654,7 @@
 "vert": 300,
 "acres": 80,
 "id": "pine-knob",
-"rank": 300,
+"rank": 310,
 "region": "Midwest",
 "x": 706.6,
 "y": 198.6
@@ -4509,7 +4669,7 @@
 "vert": 240,
 "acres": 100,
 "id": "alpine-valley-michigan",
-"rank": 301,
+"rank": 311,
 "region": "Midwest",
 "x": 704.3,
 "y": 201.0
@@ -4524,7 +4684,7 @@
 "vert": 398,
 "acres": null,
 "id": "little-ski-hill",
-"rank": 302,
+"rank": 312,
 "region": "Rockies",
 "x": 177.1,
 "y": 128.6
@@ -4539,7 +4699,7 @@
 "vert": 398,
 "acres": null,
 "id": "baker-mountain",
-"rank": 303,
+"rank": 313,
 "region": "New England",
 "x": 910.3,
 "y": 102.2
@@ -4554,7 +4714,7 @@
 "vert": 396,
 "acres": null,
 "id": "lyndon-outing-club",
-"rank": 304,
+"rank": 314,
 "region": "New England",
 "x": 881.4,
 "y": 123.1
@@ -4569,7 +4729,7 @@
 "vert": 395,
 "acres": null,
 "id": "rotarun",
-"rank": 305,
+"rank": 315,
 "region": "Rockies",
 "x": 199.0,
 "y": 166.4
@@ -4584,7 +4744,7 @@
 "vert": 390,
 "acres": null,
 "id": "cedar-pass",
-"rank": 306,
+"rank": 316,
 "region": "Sierra & California",
 "x": 93.6,
 "y": 187.8
@@ -4599,7 +4759,7 @@
 "vert": 260,
 "acres": 86,
 "id": "trollhaugen",
-"rank": 307,
+"rank": 317,
 "region": "Midwest",
 "x": 551.9,
 "y": 152.3
@@ -4614,7 +4774,7 @@
 "vert": 384,
 "acres": null,
 "id": "alta-sierra",
-"rank": 308,
+"rank": 318,
 "region": "Sierra & California",
 "x": 90.0,
 "y": 324.9
@@ -4629,7 +4789,7 @@
 "vert": 440,
 "acres": 50,
 "id": "howelsen-hill",
-"rank": 309,
+"rank": 319,
 "region": "Rockies",
 "x": 313.0,
 "y": 253.7
@@ -4644,7 +4804,7 @@
 "vert": 425,
 "acres": 51,
 "id": "mount-southington",
-"rank": 310,
+"rank": 320,
 "region": "New England",
 "x": 882.8,
 "y": 192.2
@@ -4659,7 +4819,7 @@
 "vert": 375,
 "acres": null,
 "id": "holiday-mountain",
-"rank": 311,
+"rank": 321,
 "region": "New York & Mid-Atlantic",
 "x": 855.0,
 "y": 197.7
@@ -4674,7 +4834,7 @@
 "vert": 370,
 "acres": null,
 "id": "snowhaven",
-"rank": 312,
+"rank": 322,
 "region": "Rockies",
 "x": 182.6,
 "y": 108.0
@@ -4689,7 +4849,7 @@
 "vert": 240,
 "acres": 85,
 "id": "brandywine",
-"rank": 313,
+"rank": 323,
 "region": "Midwest",
 "x": 741.4,
 "y": 227.3
@@ -4704,7 +4864,7 @@
 "vert": 450,
 "acres": 45,
 "id": "spring-mountain",
-"rank": 314,
+"rank": 324,
 "region": "New York & Mid-Atlantic",
 "x": 847.8,
 "y": 231.1
@@ -4719,7 +4879,7 @@
 "vert": 520,
 "acres": 38,
 "id": "tussey-mountain",
-"rank": 315,
+"rank": 325,
 "region": "New York & Mid-Atlantic",
 "x": 807.1,
 "y": 227.9
@@ -4734,7 +4894,7 @@
 "vert": 300,
 "acres": 65,
 "id": "paoli-peaks",
-"rank": 316,
+"rank": 326,
 "region": "Midwest",
 "x": 664.5,
 "y": 300.0
@@ -4749,7 +4909,7 @@
 "vert": 550,
 "acres": 35,
 "id": "royal-mountain",
-"rank": 317,
+"rank": 327,
 "region": "New York & Mid-Atlantic",
 "x": 849.2,
 "y": 164.9
@@ -4764,7 +4924,7 @@
 "vert": 355,
 "acres": null,
 "id": "woodward-park-city",
-"rank": 318,
+"rank": 328,
 "region": "Rockies",
 "x": 233.6,
 "y": 236.3
@@ -4779,7 +4939,7 @@
 "vert": 354,
 "acres": null,
 "id": "badger-mountain",
-"rank": 319,
+"rank": 329,
 "region": "Pacific Northwest",
 "x": 130.4,
 "y": 55.1
@@ -4794,7 +4954,7 @@
 "vert": 309,
 "acres": 60,
 "id": "blue-hills",
-"rank": 320,
+"rank": 330,
 "region": "New England",
 "x": 908.6,
 "y": 170.5
@@ -4809,7 +4969,7 @@
 "vert": 225,
 "acres": 80,
 "id": "treetops",
-"rank": 321,
+"rank": 331,
 "region": "Midwest",
 "x": 680.3,
 "y": 149.3
@@ -4824,7 +4984,7 @@
 "vert": 300,
 "acres": 60,
 "id": "powder-ridge-minnesota",
-"rank": 322,
+"rank": 332,
 "region": "Midwest",
 "x": 525.0,
 "y": 153.1
@@ -4839,7 +4999,7 @@
 "vert": 343,
 "acres": null,
 "id": "huff-hills",
-"rank": 323,
+"rank": 333,
 "region": "Midwest",
 "x": 424.2,
 "y": 122.4
@@ -4854,7 +5014,7 @@
 "vert": 350,
 "acres": 50,
 "id": "cooper-spur",
-"rank": 324,
+"rank": 334,
 "region": "Pacific Northwest",
 "x": 95.2,
 "y": 97.2
@@ -4869,7 +5029,7 @@
 "vert": 425,
 "acres": 40,
 "id": "coffee-mill",
-"rank": 325,
+"rank": 335,
 "region": "Midwest",
 "x": 562.0,
 "y": 174.4
@@ -4884,7 +5044,7 @@
 "vert": 336,
 "acres": null,
 "id": "frost-fire-park",
-"rank": 326,
+"rank": 336,
 "region": "Midwest",
 "x": 466.8,
 "y": 72.5
@@ -4899,7 +5059,7 @@
 "vert": 336,
 "acres": null,
 "id": "northeast-slopes",
-"rank": 327,
+"rank": 337,
 "region": "New England",
 "x": 879.8,
 "y": 134.3
@@ -4914,7 +5074,7 @@
 "vert": 650,
 "acres": 26,
 "id": "ski-big-bear",
-"rank": 328,
+"rank": 338,
 "region": "New York & Mid-Atlantic",
 "x": 848.8,
 "y": 201.4
@@ -4929,7 +5089,7 @@
 "vert": 350,
 "acres": 48,
 "id": "king-pine",
-"rank": 329,
+"rank": 339,
 "region": "New England",
 "x": 899.2,
 "y": 133.9
@@ -4944,7 +5104,7 @@
 "vert": 333,
 "acres": null,
 "id": "cranor-hill",
-"rank": 330,
+"rank": 340,
 "region": "Rockies",
 "x": 307.1,
 "y": 296.7
@@ -4959,7 +5119,7 @@
 "vert": 333,
 "acres": null,
 "id": "snowland",
-"rank": 331,
+"rank": 341,
 "region": "Rockies",
 "x": 234.0,
 "y": 261.4
@@ -4974,7 +5134,7 @@
 "vert": 230,
 "acres": 72,
 "id": "alpine-valley-ohio",
-"rank": 332,
+"rank": 342,
 "region": "Midwest",
 "x": 745.4,
 "y": 221.1
@@ -4989,7 +5149,7 @@
 "vert": 265,
 "acres": 60,
 "id": "nordic-mountain",
-"rank": 333,
+"rank": 343,
 "region": "Midwest",
 "x": 608.6,
 "y": 177.2
@@ -5004,7 +5164,7 @@
 "vert": 350,
 "acres": 45,
 "id": "christie-mountain",
-"rank": 334,
+"rank": 344,
 "region": "Midwest",
 "x": 571.4,
 "y": 147.8
@@ -5019,10 +5179,26 @@
 "vert": 323,
 "acres": null,
 "id": "cochrans",
-"rank": 335,
+"rank": 345,
 "region": "New England",
 "x": 866.6,
 "y": 130.1
+},
+{
+"name": "Mt. Greylock Ski Club",
+"town": "Williamstown",
+"state": "Massachusetts",
+"lat": 42.6327,
+"lon": -73.2159,
+"summit": 1580,
+"vert": 323,
+"acres": null,
+"access": "Members and their guests",
+"id": "mt-greylock-ski-club",
+"rank": 346,
+"region": "New England",
+"x": 872.4,
+"y": 170.0
 },
 {
 "name": "Otsego Resort",
@@ -5034,7 +5210,7 @@
 "vert": 317,
 "acres": null,
 "id": "otsego-resort",
-"rank": 336,
+"rank": 347,
 "region": "Midwest",
 "x": 679.3,
 "y": 149.4
@@ -5049,7 +5225,7 @@
 "vert": 300,
 "acres": 50,
 "id": "mt-crescent",
-"rank": 337,
+"rank": 348,
 "region": "Midwest",
 "x": 500.3,
 "y": 243.4
@@ -5064,7 +5240,7 @@
 "vert": 375,
 "acres": 40,
 "id": "bruce-mound",
-"rank": 338,
+"rank": 349,
 "region": "Midwest",
 "x": 582.2,
 "y": 171.4
@@ -5079,7 +5255,7 @@
 "vert": 311,
 "acres": null,
 "id": "storrs-hill",
-"rank": 339,
+"rank": 350,
 "region": "New England",
 "x": 882.3,
 "y": 144.0
@@ -5094,7 +5270,7 @@
 "vert": 309,
 "acres": null,
 "id": "chapman-hill",
-"rank": 340,
+"rank": 351,
 "region": "Rockies",
 "x": 286.4,
 "y": 324.3
@@ -5109,10 +5285,41 @@
 "vert": 308,
 "acres": null,
 "id": "campton-mountain",
-"rank": 341,
+"rank": 352,
 "region": "New England",
 "x": 891.1,
 "y": 136.2
+},
+{
+"name": "Skaneateles Ski Club",
+"town": "Skaneateles",
+"state": "New York",
+"lat": 42.9148,
+"lon": -76.3352,
+"summit": 1108,
+"vert": 306,
+"acres": null,
+"access": "Members and their guests",
+"id": "skaneateles-ski-club",
+"rank": 353,
+"region": "New York & Mid-Atlantic",
+"x": 820.6,
+"y": 175.1
+},
+{
+"name": "Chipmunk Hill",
+"town": "Challis",
+"state": "Idaho",
+"lat": 44.4698,
+"lon": -114.3213,
+"summit": 6743,
+"vert": 305,
+"acres": null,
+"id": "chipmunk-hill",
+"rank": 354,
+"region": "Rockies",
+"x": 204.0,
+"y": 144.8
 },
 {
 "name": "Buck Hill",
@@ -5124,7 +5331,7 @@
 "vert": 309,
 "acres": 45,
 "id": "buck-hill",
-"rank": 342,
+"rank": 355,
 "region": "Midwest",
 "x": 541.7,
 "y": 166.8
@@ -5139,7 +5346,7 @@
 "vert": 303,
 "acres": null,
 "id": "titcomb-mountain",
-"rank": 343,
+"rank": 356,
 "region": "New England",
 "x": 908.9,
 "y": 113.0
@@ -5154,7 +5361,7 @@
 "vert": 340,
 "acres": 40,
 "id": "mount-pleasant",
-"rank": 344,
+"rank": 357,
 "region": "New York & Mid-Atlantic",
 "x": 764.0,
 "y": 210.6
@@ -5169,7 +5376,7 @@
 "vert": 225,
 "acres": 60,
 "id": "swiss-valley",
-"rank": 345,
+"rank": 358,
 "region": "Midwest",
 "x": 668.2,
 "y": 221.5
@@ -5184,7 +5391,7 @@
 "vert": 240,
 "acres": 55,
 "id": "mount-kato",
-"rank": 346,
+"rank": 359,
 "region": "Midwest",
 "x": 529.9,
 "y": 180.6
@@ -5199,7 +5406,7 @@
 "vert": 293,
 "acres": null,
 "id": "mt-zion",
-"rank": 347,
+"rank": 360,
 "region": "Midwest",
 "x": 589.4,
 "y": 124.9
@@ -5214,7 +5421,7 @@
 "vert": 250,
 "acres": 50,
 "id": "timber-ridge",
-"rank": 348,
+"rank": 361,
 "region": "Midwest",
 "x": 667.8,
 "y": 211.4
@@ -5229,7 +5436,7 @@
 "vert": 500,
 "acres": 25,
 "id": "woods-valley",
-"rank": 349,
+"rank": 362,
 "region": "New York & Mid-Atlantic",
 "x": 834.2,
 "y": 163.3
@@ -5244,7 +5451,7 @@
 "vert": 500,
 "acres": 25,
 "id": "bryce-resort",
-"rank": 350,
+"rank": 363,
 "region": "South",
 "x": 798.1,
 "y": 275.2
@@ -5259,7 +5466,7 @@
 "vert": 240,
 "acres": 52,
 "id": "nashoba-valley",
-"rank": 351,
+"rank": 364,
 "region": "New England",
 "x": 901.4,
 "y": 164.7
@@ -5274,7 +5481,7 @@
 "vert": 286,
 "acres": null,
 "id": "mystic-mountain",
-"rank": 352,
+"rank": 365,
 "region": "New York & Mid-Atlantic",
 "x": 780.7,
 "y": 255.0
@@ -5289,7 +5496,7 @@
 "vert": 285,
 "acres": null,
 "id": "skeetawk",
-"rank": 353,
+"rank": 366,
 "region": "Alaska",
 "x": 114.5,
 "y": 539.9
@@ -5304,7 +5511,7 @@
 "vert": 248,
 "acres": 48,
 "id": "ski-bradford",
-"rank": 354,
+"rank": 367,
 "region": "New England",
 "x": 906.4,
 "y": 158.6
@@ -5319,7 +5526,7 @@
 "vert": 280,
 "acres": null,
 "id": "mont-du-lac",
-"rank": 355,
+"rank": 368,
 "region": "Midwest",
 "x": 556.1,
 "y": 122.6
@@ -5334,7 +5541,7 @@
 "vert": 275,
 "acres": null,
 "id": "mount-pisgah",
-"rank": 356,
+"rank": 369,
 "region": "New York & Mid-Atlantic",
 "x": 848.8,
 "y": 135.5
@@ -5349,7 +5556,7 @@
 "vert": 450,
 "acres": 25,
 "id": "maple-ski-ridge",
-"rank": 357,
+"rank": 370,
 "region": "New York & Mid-Atlantic",
 "x": 858.2,
 "y": 169.1
@@ -5364,7 +5571,7 @@
 "vert": 240,
 "acres": 45,
 "id": "lost-valley",
-"rank": 358,
+"rank": 371,
 "region": "New England",
 "x": 910.3,
 "y": 124.7
@@ -5379,7 +5586,7 @@
 "vert": 268,
 "acres": null,
 "id": "mt-eustis",
-"rank": 359,
+"rank": 372,
 "region": "New England",
 "x": 886.0,
 "y": 127.4
@@ -5394,7 +5601,7 @@
 "vert": 267,
 "acres": null,
 "id": "leavenworth-ski-hill",
-"rank": 360,
+"rank": 373,
 "region": "Pacific Northwest",
 "x": 122.4,
 "y": 52.9
@@ -5409,7 +5616,7 @@
 "vert": 264,
 "acres": 40,
 "id": "boston-mills",
-"rank": 361,
+"rank": 374,
 "region": "Midwest",
 "x": 741.3,
 "y": 227.8
@@ -5424,7 +5631,7 @@
 "vert": 300,
 "acres": 35,
 "id": "dry-hill",
-"rank": 362,
+"rank": 375,
 "region": "New York & Mid-Atlantic",
 "x": 822.8,
 "y": 151.0
@@ -5439,7 +5646,7 @@
 "vert": 290,
 "acres": 35,
 "id": "andes-tower-hills",
-"rank": 363,
+"rank": 376,
 "region": "Midwest",
 "x": 503.9,
 "y": 141.8
@@ -5454,7 +5661,7 @@
 "vert": 250,
 "acres": 40,
 "id": "christmas-mountain",
-"rank": 364,
+"rank": 377,
 "region": "Midwest",
 "x": 598.4,
 "y": 189.6
@@ -5469,7 +5676,7 @@
 "vert": 200,
 "acres": 50,
 "id": "little-switzerland",
-"rank": 365,
+"rank": 378,
 "region": "Midwest",
 "x": 624.7,
 "y": 193.8
@@ -5484,7 +5691,7 @@
 "vert": 257,
 "acres": null,
 "id": "quarry-road",
-"rank": 366,
+"rank": 379,
 "region": "New England",
 "x": 917.4,
 "y": 112.2
@@ -5499,7 +5706,7 @@
 "vert": 365,
 "acres": 27,
 "id": "appalachian-ski-mtn",
-"rank": 367,
+"rank": 380,
 "region": "South",
 "x": 757.2,
 "y": 343.4
@@ -5514,10 +5721,26 @@
 "vert": 256,
 "acres": null,
 "id": "thrill-hills",
-"rank": 368,
+"rank": 381,
 "region": "Midwest",
 "x": 467.7,
 "y": 126.1
+},
+{
+"name": "Pocono Ranch Lands",
+"town": "Bushkill",
+"state": "Pennsylvania",
+"lat": 41.1632,
+"lon": -74.9613,
+"summit": 1098,
+"vert": 254,
+"acres": null,
+"access": "Residents and their guests",
+"id": "pocono-ranch-lands",
+"rank": 382,
+"region": "New York & Mid-Atlantic",
+"x": 851.6,
+"y": 209.3
 },
 {
 "name": "Seven Oaks",
@@ -5529,7 +5752,7 @@
 "vert": 275,
 "acres": 35,
 "id": "seven-oaks",
-"rank": 369,
+"rank": 383,
 "region": "Midwest",
 "x": 532.2,
 "y": 228.5
@@ -5544,10 +5767,26 @@
 "vert": 300,
 "acres": 32,
 "id": "tyrol-basin",
-"rank": 370,
+"rank": 384,
 "region": "Midwest",
 "x": 600.4,
 "y": 202.3
+},
+{
+"name": "Heiliger Huegel",
+"town": "Hubertus",
+"state": "Wisconsin",
+"lat": 43.2527,
+"lon": -88.3133,
+"summit": 1276,
+"vert": 251,
+"acres": null,
+"access": "Members and their guests",
+"id": "heiliger-huegel",
+"rank": 385,
+"region": "Midwest",
+"x": 624.3,
+"y": 195.8
 },
 {
 "name": "Ski Ward",
@@ -5559,7 +5798,7 @@
 "vert": 210,
 "acres": 45,
 "id": "ski-ward",
-"rank": 371,
+"rank": 386,
 "region": "New England",
 "x": 899.0,
 "y": 171.1
@@ -5574,7 +5813,7 @@
 "vert": 250,
 "acres": null,
 "id": "val-bialas",
-"rank": 372,
+"rank": 387,
 "region": "New York & Mid-Atlantic",
 "x": 837.3,
 "y": 167.6
@@ -5589,7 +5828,7 @@
 "vert": 310,
 "acres": 30,
 "id": "hidden-valley-missouri",
-"rank": 373,
+"rank": 388,
 "region": "Midwest",
 "x": 591.9,
 "y": 306.2
@@ -5604,7 +5843,7 @@
 "vert": 200,
 "acres": 45,
 "id": "mt-holiday",
-"rank": 374,
+"rank": 389,
 "region": "Midwest",
 "x": 666.3,
 "y": 157.7
@@ -5619,7 +5858,7 @@
 "vert": 300,
 "acres": 30,
 "id": "snow-creek",
-"rank": 375,
+"rank": 390,
 "region": "Midwest",
 "x": 515.9,
 "y": 287.4
@@ -5634,7 +5873,7 @@
 "vert": 244,
 "acres": null,
 "id": "kanc-recreation-area",
-"rank": 376,
+"rank": 391,
 "region": "New England",
 "x": 889.2,
 "y": 132.3
@@ -5649,7 +5888,7 @@
 "vert": 243,
 "acres": null,
 "id": "mt-ashwabay",
-"rank": 377,
+"rank": 392,
 "region": "Midwest",
 "x": 577.6,
 "y": 118.8
@@ -5664,7 +5903,7 @@
 "vert": 294,
 "acres": 30,
 "id": "hilltop",
-"rank": 378,
+"rank": 393,
 "region": "Alaska",
 "x": 113.0,
 "y": 544.8
@@ -5679,10 +5918,26 @@
 "vert": 240,
 "acres": null,
 "id": "mount-prospect",
-"rank": 379,
+"rank": 394,
 "region": "New England",
 "x": 888.2,
 "y": 123.1
+},
+{
+"name": "Hillberg",
+"town": "Anchorage",
+"state": "Alaska",
+"lat": 61.2736,
+"lon": -149.8177,
+"summit": 370,
+"vert": 237,
+"acres": null,
+"access": "Military",
+"id": "hillberg",
+"rank": 395,
+"region": "Alaska",
+"x": 112.6,
+"y": 543.8
 },
 {
 "name": "Snow Snake",
@@ -5694,7 +5949,7 @@
 "vert": 210,
 "acres": 40,
 "id": "snow-snake",
-"rank": 380,
+"rank": 396,
 "region": "Midwest",
 "x": 680.1,
 "y": 174.1
@@ -5709,7 +5964,7 @@
 "vert": 233,
 "acres": null,
 "id": "franklin-veterans-memorial",
-"rank": 381,
+"rank": 397,
 "region": "New England",
 "x": 892.2,
 "y": 145.9
@@ -5724,7 +5979,7 @@
 "vert": 231,
 "acres": null,
 "id": "spruce-mountain",
-"rank": 382,
+"rank": 398,
 "region": "New England",
 "x": 909.4,
 "y": 116.8
@@ -5739,7 +5994,7 @@
 "vert": 231,
 "acres": null,
 "id": "bellows-falls-ski-tow",
-"rank": 383,
+"rank": 399,
 "region": "New England",
 "x": 881.9,
 "y": 156.0
@@ -5754,7 +6009,7 @@
 "vert": 214,
 "acres": 37,
 "id": "sunburst",
-"rank": 384,
+"rank": 400,
 "region": "Midwest",
 "x": 625.3,
 "y": 190.2
@@ -5769,7 +6024,7 @@
 "vert": 227,
 "acres": null,
 "id": "kendall-mountain",
-"rank": 385,
+"rank": 401,
 "region": "Rockies",
 "x": 291.7,
 "y": 312.7
@@ -5784,7 +6039,7 @@
 "vert": 515,
 "acres": 15,
 "id": "ski-sawmill",
-"rank": 386,
+"rank": 402,
 "region": "New York & Mid-Atlantic",
 "x": 811.4,
 "y": 209.6
@@ -5799,10 +6054,26 @@
 "vert": 224,
 "acres": null,
 "id": "the-rock-snowpark",
-"rank": 387,
+"rank": 403,
 "region": "Midwest",
 "x": 629.7,
 "y": 202.9
+},
+{
+"name": "Fox Hill",
+"town": "West Bend",
+"state": "Wisconsin",
+"lat": 43.3745,
+"lon": -88.2516,
+"summit": 1254,
+"vert": 224,
+"acres": null,
+"access": "Members and their guests",
+"id": "fox-hill",
+"rank": 404,
+"region": "Midwest",
+"x": 625.0,
+"y": 193.0
 },
 {
 "name": "Lake City Ski Hill",
@@ -5814,7 +6085,7 @@
 "vert": 222,
 "acres": null,
 "id": "lake-city-ski-hill",
-"rank": 388,
+"rank": 405,
 "region": "Rockies",
 "x": 298.2,
 "y": 308.9
@@ -5829,7 +6100,7 @@
 "vert": 245,
 "acres": 30,
 "id": "yawgoo-valley",
-"rank": 389,
+"rank": 406,
 "region": "New England",
 "x": 906.0,
 "y": 187.7
@@ -5844,7 +6115,7 @@
 "vert": 262,
 "acres": 28,
 "id": "ski-snowstar",
-"rank": 390,
+"rank": 407,
 "region": "Midwest",
 "x": 586.7,
 "y": 240.2
@@ -5859,7 +6130,7 @@
 "vert": 217,
 "acres": null,
 "id": "hickory-hills",
-"rank": 391,
+"rank": 408,
 "region": "Midwest",
 "x": 663.9,
 "y": 157.4
@@ -5874,7 +6145,7 @@
 "vert": 215,
 "acres": null,
 "id": "steeplechase",
-"rank": 392,
+"rank": 409,
 "region": "Midwest",
 "x": 554.5,
 "y": 177.3
@@ -5889,7 +6160,7 @@
 "vert": 230,
 "acres": 30,
 "id": "buena-vista",
-"rank": 393,
+"rank": 410,
 "region": "Midwest",
 "x": 515.3,
 "y": 100.9
@@ -5904,7 +6175,7 @@
 "vert": 212,
 "acres": null,
 "id": "red-hill",
-"rank": 394,
+"rank": 411,
 "region": "New England",
 "x": 894.8,
 "y": 138.0
@@ -5919,7 +6190,7 @@
 "vert": 206,
 "acres": null,
 "id": "granlibakken",
-"rank": 395,
+"rank": 412,
 "region": "Sierra & California",
 "x": 81.6,
 "y": 241.4
@@ -5934,7 +6205,7 @@
 "vert": 211,
 "acres": 30,
 "id": "the-mountain-top",
-"rank": 396,
+"rank": 413,
 "region": "Midwest",
 "x": 624.2,
 "y": 210.5
@@ -5949,7 +6220,7 @@
 "vert": 205,
 "acres": null,
 "id": "camp-10",
-"rank": 397,
+"rank": 414,
 "region": "Midwest",
 "x": 601.2,
 "y": 145.1
@@ -5964,7 +6235,7 @@
 "vert": 274,
 "acres": 23,
 "id": "campgaw-mountain",
-"rank": 398,
+"rank": 415,
 "region": "New York & Mid-Atlantic",
 "x": 864.7,
 "y": 208.8
@@ -5979,10 +6250,26 @@
 "vert": 175,
 "acres": 35,
 "id": "hyland-hills",
-"rank": 399,
+"rank": 416,
 "region": "Midwest",
 "x": 540.3,
 "y": 164.1
+},
+{
+"name": "Camp Ethan Allen",
+"town": "Jericho",
+"state": "Vermont",
+"lat": 44.4754,
+"lon": -72.9447,
+"summit": 960,
+"vert": 202,
+"acres": null,
+"access": "Military",
+"id": "camp-ethan-allen",
+"rank": 417,
+"region": "New England",
+"x": 866.7,
+"y": 128.1
 },
 {
 "name": "Abenaki",
@@ -5994,10 +6281,26 @@
 "vert": 201,
 "acres": null,
 "id": "abenaki",
-"rank": 400,
+"rank": 418,
 "region": "New England",
 "x": 898.6,
 "y": 140.3
+},
+{
+"name": "Wissahickon Ski Club",
+"town": "Conshohocken",
+"state": "Pennsylvania",
+"lat": 40.0751,
+"lon": -75.2755,
+"summit": 333,
+"vert": 199,
+"acres": null,
+"access": "Members and their guests",
+"id": "wissahickon-ski-club",
+"rank": 419,
+"region": "New York & Mid-Atlantic",
+"x": 851.8,
+"y": 234.8
 },
 {
 "name": "Mount Ski Gull",
@@ -6009,7 +6312,7 @@
 "vert": 198,
 "acres": null,
 "id": "mount-ski-gull",
-"rank": 401,
+"rank": 420,
 "region": "Midwest",
 "x": 523.4,
 "y": 128.2
@@ -6024,7 +6327,7 @@
 "vert": 198,
 "acres": null,
 "id": "detroit-mountain",
-"rank": 402,
+"rank": 421,
 "region": "Midwest",
 "x": 501.4,
 "y": 120.0
@@ -6039,7 +6342,7 @@
 "vert": 192,
 "acres": null,
 "id": "kettlebowl",
-"rank": 403,
+"rank": 422,
 "region": "Midwest",
 "x": 611.2,
 "y": 150.7
@@ -6054,7 +6357,7 @@
 "vert": 190,
 "acres": null,
 "id": "villa-roma",
-"rank": 404,
+"rank": 423,
 "region": "New York & Mid-Atlantic",
 "x": 848.4,
 "y": 196.0
@@ -6069,7 +6372,7 @@
 "vert": 432,
 "acres": 12,
 "id": "mt-jefferson",
-"rank": 405,
+"rank": 424,
 "region": "New England",
 "x": 933.5,
 "y": 89.1
@@ -6084,7 +6387,7 @@
 "vert": 185,
 "acres": null,
 "id": "whitetail-ridge",
-"rank": 406,
+"rank": 425,
 "region": "Midwest",
 "x": 584.1,
 "y": 180.8
@@ -6099,10 +6402,42 @@
 "vert": 320,
 "acres": 16,
 "id": "the-homestead",
-"rank": 407,
+"rank": 426,
 "region": "Midwest",
 "x": 658.7,
 "y": 154.5
+},
+{
+"name": "Ausblick",
+"town": "Sussex",
+"state": "Wisconsin",
+"lat": 43.1333,
+"lon": -88.2656,
+"summit": 1149,
+"vert": 184,
+"acres": null,
+"access": "Members and their guests",
+"id": "ausblick",
+"rank": 427,
+"region": "Midwest",
+"x": 625.3,
+"y": 198.5
+},
+{
+"name": "Saw Creek Estates",
+"town": "Bushkill",
+"state": "Pennsylvania",
+"lat": 41.1267,
+"lon": -75.0509,
+"summit": 1048,
+"vert": 184,
+"acres": null,
+"access": "Residents and their guests",
+"id": "saw-creek-estates",
+"rank": 428,
+"region": "New York & Mid-Atlantic",
+"x": 850.3,
+"y": 210.5
 },
 {
 "name": "Brantling",
@@ -6114,7 +6449,7 @@
 "vert": 250,
 "acres": 20,
 "id": "brantling",
-"rank": 408,
+"rank": 429,
 "region": "New York & Mid-Atlantic",
 "x": 807.7,
 "y": 172.3
@@ -6129,7 +6464,7 @@
 "vert": 181,
 "acres": null,
 "id": "salmonberry-hill",
-"rank": 409,
+"rank": 430,
 "region": "Alaska",
 "x": 126.7,
 "y": 544.1
@@ -6144,10 +6479,26 @@
 "vert": 181,
 "acres": null,
 "id": "bottineau-winter-park",
-"rank": 410,
+"rank": 431,
 "region": "Midwest",
 "x": 430.6,
 "y": 70.3
+},
+{
+"name": "Skytop",
+"town": "Skytop",
+"state": "Pennsylvania",
+"lat": 41.2398,
+"lon": -75.2351,
+"summit": 1746,
+"vert": 180,
+"acres": null,
+"access": "Lodge guests",
+"id": "skytop",
+"rank": 432,
+"region": "New York & Mid-Atlantic",
+"x": 846.7,
+"y": 208.6
 },
 {
 "name": "Keyes Peak",
@@ -6159,7 +6510,7 @@
 "vert": 176,
 "acres": null,
 "id": "keyes-peak",
-"rank": 411,
+"rank": 433,
 "region": "Midwest",
 "x": 619.7,
 "y": 135.9
@@ -6174,7 +6525,7 @@
 "vert": 175,
 "acres": null,
 "id": "missaukee-mountain",
-"rank": 412,
+"rank": 434,
 "region": "Midwest",
 "x": 671.8,
 "y": 165.1
@@ -6189,7 +6540,7 @@
 "vert": 175,
 "acres": null,
 "id": "mount-itasca",
-"rank": 413,
+"rank": 435,
 "region": "Midwest",
 "x": 537.5,
 "y": 108.9
@@ -6204,7 +6555,7 @@
 "vert": 174,
 "acres": null,
 "id": "quoggy-jo",
-"rank": 414,
+"rank": 436,
 "region": "New England",
 "x": 929.9,
 "y": 57.8
@@ -6219,7 +6570,7 @@
 "vert": 174,
 "acres": null,
 "id": "newcomb-ski-slope",
-"rank": 415,
+"rank": 437,
 "region": "New York & Mid-Atlantic",
 "x": 850.0,
 "y": 144.2
@@ -6234,7 +6585,7 @@
 "vert": 168,
 "acres": null,
 "id": "oglebay",
-"rank": 416,
+"rank": 438,
 "region": "South",
 "x": 760.8,
 "y": 251.5
@@ -6249,7 +6600,7 @@
 "vert": 164,
 "acres": null,
 "id": "great-bear",
-"rank": 417,
+"rank": 439,
 "region": "Midwest",
 "x": 487.1,
 "y": 193.5
@@ -6264,7 +6615,7 @@
 "vert": 163,
 "acres": null,
 "id": "harrington-hill",
-"rank": 418,
+"rank": 440,
 "region": "New England",
 "x": 879.3,
 "y": 140.0
@@ -6279,7 +6630,7 @@
 "vert": 162,
 "acres": null,
 "id": "brattleboro-ski-hill",
-"rank": 419,
+"rank": 441,
 "region": "New England",
 "x": 881.4,
 "y": 162.7
@@ -6294,7 +6645,7 @@
 "vert": 161,
 "acres": null,
 "id": "boyce-park",
-"rank": 420,
+"rank": 442,
 "region": "New York & Mid-Atlantic",
 "x": 774.8,
 "y": 241.0
@@ -6309,7 +6660,7 @@
 "vert": 160,
 "acres": null,
 "id": "mcintyre",
-"rank": 421,
+"rank": 443,
 "region": "New England",
 "x": 898.8,
 "y": 154.5
@@ -6324,7 +6675,7 @@
 "vert": 159,
 "acres": null,
 "id": "arrowhead",
-"rank": 422,
+"rank": 444,
 "region": "New England",
 "x": 882.5,
 "y": 150.3
@@ -6339,10 +6690,26 @@
 "vert": 159,
 "acres": null,
 "id": "hardack",
-"rank": 423,
+"rank": 445,
 "region": "New England",
 "x": 862.9,
 "y": 121.1
+},
+{
+"name": "Lakeridge",
+"town": "Torrington",
+"state": "Connecticut",
+"lat": 41.8739,
+"lon": -73.1022,
+"summit": 1187,
+"vert": 152,
+"acres": null,
+"access": "Residents and their guests",
+"id": "lakeridge",
+"rank": 446,
+"region": "New England",
+"x": 878.4,
+"y": 186.3
 },
 {
 "name": "Chester Bowl",
@@ -6354,7 +6721,7 @@
 "vert": 151,
 "acres": null,
 "id": "chester-bowl",
-"rank": 424,
+"rank": 447,
 "region": "Midwest",
 "x": 558.9,
 "y": 118.8
@@ -6369,10 +6736,74 @@
 "vert": 147,
 "acres": null,
 "id": "mt-mcsauba",
-"rank": 425,
+"rank": 448,
 "region": "Midwest",
 "x": 669.1,
 "y": 143.8
+},
+{
+"name": "Blackhawk Ski Club",
+"town": "Middleton",
+"state": "Wisconsin",
+"lat": 43.0844,
+"lon": -89.5686,
+"summit": 1070,
+"vert": 144,
+"acres": null,
+"access": "Members and their guests",
+"id": "blackhawk-ski-club",
+"rank": 449,
+"region": "Midwest",
+"x": 603.9,
+"y": 201.2
+},
+{
+"name": "Locust Lake Village",
+"town": "Pocono Lake",
+"state": "Pennsylvania",
+"lat": 41.1421,
+"lon": -75.56,
+"summit": 1919,
+"vert": 138,
+"acres": null,
+"access": "Residents and their guests",
+"id": "locust-lake-village",
+"rank": 450,
+"region": "New York & Mid-Atlantic",
+"x": 841.8,
+"y": 212.0
+},
+{
+"name": "Forest Springs",
+"town": "Westboro",
+"state": "Wisconsin",
+"lat": 45.3578,
+"lon": -90.2255,
+"summit": 1849,
+"vert": 137,
+"acres": null,
+"access": "Camp and retreat guests",
+"id": "forest-springs",
+"rank": 451,
+"region": "Midwest",
+"x": 590.0,
+"y": 150.2
+},
+{
+"name": "Big Creek",
+"town": "Chardon",
+"state": "Ohio",
+"lat": 41.6476,
+"lon": -81.1844,
+"summit": 1037,
+"vert": 137,
+"acres": null,
+"access": "Members and their guests",
+"id": "big-creek",
+"rank": 452,
+"region": "Midwest",
+"x": 746.3,
+"y": 218.2
 },
 {
 "name": "Villa Olivia",
@@ -6384,7 +6815,7 @@
 "vert": 180,
 "acres": 15,
 "id": "villa-olivia",
-"rank": 426,
+"rank": 453,
 "region": "Midwest",
 "x": 628.1,
 "y": 223.9
@@ -6399,7 +6830,7 @@
 "vert": 133,
 "acres": null,
 "id": "beartown",
-"rank": 427,
+"rank": 454,
 "region": "New York & Mid-Atlantic",
 "x": 855.1,
 "y": 124.2
@@ -6414,10 +6845,26 @@
 "vert": 132,
 "acres": null,
 "id": "powderhouse-hill",
-"rank": 428,
+"rank": 455,
 "region": "New England",
 "x": 907.6,
 "y": 146.7
+},
+{
+"name": "Plymouth Notch",
+"town": "Plymouth",
+"state": "Vermont",
+"lat": 43.5272,
+"lon": -72.7543,
+"summit": 2381,
+"vert": 131,
+"acres": null,
+"access": "Members and their guests",
+"id": "plymouth-notch",
+"rank": 456,
+"region": "New England",
+"x": 874.9,
+"y": 148.3
 },
 {
 "name": "Paul Bunyan",
@@ -6429,10 +6876,26 @@
 "vert": 126,
 "acres": null,
 "id": "paul-bunyan",
-"rank": 429,
+"rank": 457,
 "region": "Midwest",
 "x": 617.1,
 "y": 149.1
+},
+{
+"name": "The Hideout",
+"town": "Lake Ariel",
+"state": "Pennsylvania",
+"lat": 41.4306,
+"lon": -75.3581,
+"summit": 1529,
+"vert": 125,
+"acres": null,
+"access": "Residents and their guests",
+"id": "the-hideout",
+"rank": 458,
+"region": "New York & Mid-Atlantic",
+"x": 843.7,
+"y": 204.8
 },
 {
 "name": "Kewaunee County Winter Park",
@@ -6444,7 +6907,7 @@
 "vert": 122,
 "acres": null,
 "id": "kewaunee-county-winter-park",
-"rank": 430,
+"rank": 459,
 "region": "Midwest",
 "x": 634.2,
 "y": 167.4
@@ -6459,7 +6922,7 @@
 "vert": 117,
 "acres": null,
 "id": "nutt-hill",
-"rank": 431,
+"rank": 460,
 "region": "Midwest",
 "x": 628.6,
 "y": 184.0
@@ -6474,7 +6937,7 @@
 "vert": 117,
 "acres": null,
 "id": "standing-rocks",
-"rank": 432,
+"rank": 461,
 "region": "Midwest",
 "x": 604.6,
 "y": 170.3
@@ -6489,7 +6952,7 @@
 "vert": 115,
 "acres": null,
 "id": "cloudmont",
-"rank": 433,
+"rank": 462,
 "region": "South",
 "x": 690.4,
 "y": 389.9
@@ -6504,7 +6967,7 @@
 "vert": 115,
 "acres": null,
 "id": "sleepy-hollow",
-"rank": 434,
+"rank": 463,
 "region": "Midwest",
 "x": 539.5,
 "y": 238.4
@@ -6519,7 +6982,7 @@
 "vert": 115,
 "acres": null,
 "id": "powers-bluff",
-"rank": 435,
+"rank": 464,
 "region": "Midwest",
 "x": 593.6,
 "y": 168.8
@@ -6534,10 +6997,26 @@
 "vert": 110,
 "acres": null,
 "id": "gladstone-sports-park",
-"rank": 436,
+"rank": 465,
 "region": "Midwest",
 "x": 639.6,
 "y": 134.9
+},
+{
+"name": "Sahalie Ski Club",
+"town": "Snoqualmie Pass",
+"state": "Washington",
+"lat": 47.4317,
+"lon": -121.4158,
+"summit": 3064,
+"vert": 108,
+"acres": null,
+"access": "Members and their guests",
+"id": "sahalie-ski-club",
+"rank": 466,
+"region": "Pacific Northwest",
+"x": 110.2,
+"y": 53.9
 },
 {
 "name": "Pinnacle Ski Club",
@@ -6549,7 +7028,7 @@
 "vert": 104,
 "acres": null,
 "id": "pinnacle-ski-club",
-"rank": 437,
+"rank": 467,
 "region": "New England",
 "x": 920.1,
 "y": 106.3
@@ -6564,7 +7043,7 @@
 "vert": 200,
 "acres": 8,
 "id": "sapphire-valley",
-"rank": 438,
+"rank": 468,
 "region": "South",
 "x": 735.4,
 "y": 370.8
@@ -6579,7 +7058,7 @@
 "vert": 97,
 "acres": null,
 "id": "crystella-ski-hill",
-"rank": 439,
+"rank": 469,
 "region": "Midwest",
 "x": 618.6,
 "y": 131.5
@@ -6594,7 +7073,7 @@
 "vert": 130,
 "acres": 10,
 "id": "mulligans-hollow",
-"rank": 440,
+"rank": 470,
 "region": "Midwest",
 "x": 658.7,
 "y": 197.1
@@ -6609,7 +7088,7 @@
 "vert": 90,
 "acres": null,
 "id": "northampton-park",
-"rank": 441,
+"rank": 471,
 "region": "New York & Mid-Atlantic",
 "x": 794.5,
 "y": 174.1
@@ -6624,7 +7103,7 @@
 "vert": 85,
 "acres": null,
 "id": "big-valley",
-"rank": 442,
+"rank": 472,
 "region": "Midwest",
 "x": 662.3,
 "y": 121.8
@@ -6639,7 +7118,7 @@
 "vert": 83,
 "acres": null,
 "id": "petoskey-winter-sports-park",
-"rank": 443,
+"rank": 473,
 "region": "Midwest",
 "x": 673.8,
 "y": 142.4
@@ -6654,7 +7133,7 @@
 "vert": 82,
 "acres": null,
 "id": "triangle-sports-area",
-"rank": 444,
+"rank": 474,
 "region": "Midwest",
 "x": 627.8,
 "y": 166.8
@@ -6669,7 +7148,7 @@
 "vert": 100,
 "acres": 9,
 "id": "four-lakes",
-"rank": 445,
+"rank": 475,
 "region": "Midwest",
 "x": 630.8,
 "y": 229.0
@@ -6684,7 +7163,7 @@
 "vert": 72,
 "acres": null,
 "id": "sault-seal",
-"rank": 446,
+"rank": 476,
 "region": "Midwest",
 "x": 680.2,
 "y": 116.5
@@ -6699,7 +7178,7 @@
 "vert": 72,
 "acres": null,
 "id": "dynamite-hill",
-"rank": 447,
+"rank": 477,
 "region": "New York & Mid-Atlantic",
 "x": 857.6,
 "y": 149.4
@@ -6714,7 +7193,7 @@
 "vert": 65,
 "acres": null,
 "id": "elm-creek",
-"rank": 448,
+"rank": 478,
 "region": "Midwest",
 "x": 539.0,
 "y": 157.4
@@ -6729,10 +7208,26 @@
 "vert": 63,
 "acres": null,
 "id": "lees-ski-hill",
-"rank": 449,
+"rank": 479,
 "region": "Rockies",
 "x": 292.0,
 "y": 308.0
+},
+{
+"name": "Plumtree",
+"town": "Lake Carroll",
+"state": "Illinois",
+"lat": 42.1648,
+"lon": -89.8877,
+"summit": 959,
+"vert": 54,
+"acres": null,
+"access": "Residents and their guests",
+"id": "plumtree",
+"rank": 480,
+"region": "Midwest",
+"x": 600.0,
+"y": 222.5
 },
 {
 "name": "Snow Park at Alpine Hills",
@@ -6744,7 +7239,7 @@
 "vert": 37,
 "acres": null,
 "id": "snow-park-at-alpine-hills",
-"rank": 450,
+"rank": 481,
 "region": "Midwest",
 "x": 614.1,
 "y": 219.3
