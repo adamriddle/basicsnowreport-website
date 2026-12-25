@@ -115,7 +115,7 @@ header .sub{width:clamp(190px,16vw,240px)}
 .now{position:absolute;left:0;top:0;background:#fff;color:#000;font-weight:500;font-size:14px;padding:3px 10px;border-radius:8px 0 8px 0}
 .mapbox{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:32px clamp(24px,4vw,64px);align-items:start;margin-top:24px}
 .map svg{display:block;width:100%;height:auto;overflow:visible;cursor:pointer;touch-action:pan-y}.map .land{fill:light-dark(#e6e6e6,#262626)}.map .lines{fill:none;stroke:var(--bg);stroke-width:1.2}
-.map circle{fill:var(--dim)}.map .on{fill:var(--logo);fill-opacity:.82;stroke:var(--bg);stroke-width:.7}.map .lit{fill:#ff7a1a;fill-opacity:.8;stroke:#fff;stroke-width:2}.map .lit[r="0"]{display:none}
+.map circle{fill:var(--dim)}.map .on{fill:var(--logo);fill-opacity:.82;stroke:var(--bg);stroke-width:.7}.map .lit{fill:#ff7a1a;fill-opacity:.8;stroke:#fff;stroke-width:2}.map .lit[r="0"]{display:none}.map{position:relative}#tip{position:absolute;z-index:2;pointer-events:none;width:max-content;white-space:nowrap;padding:8px 12px 9px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:500;line-height:1.25}#tip span{display:block;opacity:.75}
 .tell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;border-bottom:1px solid var(--line);padding:12px 0;min-height:52px;font-weight:500}.tell:hover span:last-child{color:var(--logo)}
 .ranks{list-style:none}.ranks a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-weight:500}.ranks a:hover{color:var(--logo)}.ranks a:hover i,.ranks a:focus-visible i{background:#ff7a1a}.ranks i{grid-column:1/-1;display:block;height:10px;border-radius:3px;background:#f8d749;min-width:3px}
 .words.mid{font-size:clamp(20px,2.3vw,34px)}
@@ -137,7 +137,7 @@ header .sub{width:clamp(190px,16vw,240px)}
  <div class="reel" id="street" tabindex="0" aria-label="Resorts with the most new snow"></div></div>
  <section id="map-top"><div class="bar"><h2>The map</h2><div class="r t"><span class="mute" id="nowcount"></span></div></div>
   <div class="words" id="modes"></div>
-  <div class="mapbox"><div class="map"><svg id="us" viewBox="0 0 975 610" role="img" aria-label="Map of the United States with a dot for each ski resort. The list beside it names the snowiest."></svg><a class="tell" id="tell" href="#map"></a></div><ol class="ranks" id="ranks"></ol></div>
+  <div class="mapbox"><div class="map"><svg id="us" viewBox="0 0 975 610" role="img" aria-label="Map of the United States with a dot for each ski resort. The list beside it names the snowiest."></svg><div id="tip" hidden></div><a class="tell" id="tell" href="#map"></a></div><ol class="ranks" id="ranks"></ol></div>
  </section>
  <section><div class="bar"><h2>Most snow this season</h2><div class="r t"><a class="go" href="#season">All 200 →</a></div></div>
   <p class="key"><span>This season</span><span class="fresh">Last 24 hours</span></p>
@@ -247,14 +247,18 @@ function drawMap(){
  $('#modes').innerHTML=Object.keys(MODES).map(k=>`<button data-mode="${k}" aria-pressed="${k===mode}">${MODES[k][0]}</button>`).join('');
  $('#us').innerHTML=`<path class="land" d="${e(MAP.land)}"/><path class="lines" d="${e(MAP.lines)}"/>`+list.map(l=>v(l)>0?`<circle class="on" data-dot="${e(l.id)}" cx="${+l.x}" cy="${+l.y}" r="${mode==='now'?8:(mode==='season'?2.5+Math.sqrt(v(l))*1.15:Math.min(30,4+Math.sqrt(v(l))*4.2)).toFixed(1)}"/>`:`<circle data-dot="${e(l.id)}" cx="${+l.x}" cy="${+l.y}" r="2.4"/>`).join('')+'<circle class="lit" id="lit" r="0"/>';
  const t=mode==='now'?R.filter(l=>snow(l).snowing).sort((a,b)=>snow(b).next24-snow(a).next24).slice(0,8):top(v,8),m=Math.max(...t.map(l=>mode==='now'?snow(l).next24:v(l)),.1);
- $('#ranks').innerHTML=t.map(l=>{const x=mode==='now'?snow(l).next24:v(l);return`<li><a href="#resort-${e(l.id)}"><span>${e(l.name)}</span><span>${inches(x)}</span><i style="width:${x/m*100}%"></i></a></li>`}).join('')||`<li class="t mute">${updated?mode==='now'?'It isn\'t snowing at any of the 200 right now.':'No snow in this window.':'The snow didn\'t load.'}</li>`;
+ $('#tip').hidden=true;$('#ranks').innerHTML=t.map(l=>{const x=mode==='now'?snow(l).next24:v(l);return`<li><a href="#resort-${e(l.id)}"><span>${e(l.name)}</span><span>${inches(x)}</span><i style="width:${x/m*100}%"></i></a></li>`}).join('')||`<li class="t mute">${updated?mode==='now'?'It isn\'t snowing at any of the 200 right now.':'No snow in this window.':'The snow didn\'t load.'}</li>`;
  if(mode==='now'&&t.length)$('#ranks').insertAdjacentHTML('beforeend','<li class="small mute" style="padding-top:10px">Inches expected in the next 24 hours</li>');
  choose(by(picked)&&t.includes(by(picked))?picked:t[0]?.id||R[0]?.id)}
-function choose(id){const l=by(id);if(!l)return;picked=id;const s=snow(l),a=$('#tell');a.href='#resort-'+id;a.innerHTML=`<span>${e(l.name)} <span class="mute">${e(place(l))}</span></span><span>${mode==='next72'?`${long(s.next72)} in the next 3 days`:mode==='d7'?`${long(s.d7)} in the last 7 days`:mode==='season'?`${long(s.season)} this season`:mode==='now'?`${s.snowing?'Snowing now':'Not snowing'}, ${deg(s.temp)}`:`${long(s.h24)} in the last 24 hours`} →</span>`}
+const amountNow=s=>`${mode==='next72'?`${long(s.next72)} in the next 3 days`:mode==='d7'?`${long(s.d7)} in the last 7 days`:mode==='season'?`${long(s.season)} this season`:mode==='now'?`${s.snowing?'Snowing now':'Not snowing'}, ${deg(s.temp)}`:`${long(s.h24)} in the last 24 hours`}`;
+function choose(id){const l=by(id);if(!l)return;picked=id;const s=snow(l),a=$('#tell');a.href='#resort-'+id;a.innerHTML=`<span>${e(l.name)} <span class="mute">${e(place(l))}</span></span><span>${amountNow(s)} →</span>`}
 const near=v=>{const b=$('#us').getBoundingClientRect(),x=(v.clientX-b.left)/b.width*975,y=(v.clientY-b.top)/b.height*610;let m=1e9,r;for(const l of R){const d=(l.x-x)**2+(l.y-y)**2;if(d<m)m=d,r=l}return m<2500?r:null};
 // pointing at a resort in the list or on the map turns its dot orange, drawn in front so its neighbors can't hide it
-function light(id){const d=id&&$(`[data-dot="${CSS.escape(id)}"]`),o=$('#lit');if(!o)return;if(!d)return o.setAttribute('r',0);
- for(const k of['cx','cy'])o.setAttribute(k,d.getAttribute(k));o.setAttribute('r',Math.max(7,d.getAttribute('r')));if(id!==picked)choose(id)}
+function light(id){const d=id&&$(`[data-dot="${CSS.escape(id)}"]`),o=$('#lit');if(!o)return;$('#tip').hidden=!d;if(!d)return o.setAttribute('r',0);
+ for(const k of['cx','cy'])o.setAttribute(k,d.getAttribute(k));o.setAttribute('r',Math.max(7,d.getAttribute('r')));if(id!==picked)choose(id);tip(by(id),+o.getAttribute('r'))}
+// the name and the snow, beside the dot: above it, or below when the dot is near the top, and kept inside the map
+function tip(l,r){const t=$('#tip'),b=$('#us').getBoundingClientRect(),k=b.width/975,x=l.x*k,y=l.y*k;t.innerHTML=`${e(l.name)}<span>${amountNow(snow(l))}</span>`;
+ const w=t.offsetWidth,h=t.offsetHeight,up=y-r*k-h-8;t.style.left=Math.max(0,Math.min(b.width-w,x-w/2))+'px';t.style.top=(up<-10?y+r*k+8:up)+'px'}
 for(const k of['mouseover','focusin'])$('#ranks').addEventListener(k,v=>light(v.target.closest('a')?.getAttribute('href').slice(8)));
 $('#ranks').addEventListener('mouseleave',()=>light());$('#ranks').addEventListener('focusout',()=>light());
 $('#us').addEventListener('pointermove',v=>{if(v.pointerType==='mouse'){light(near(v)?.id)}});
