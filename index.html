@@ -145,6 +145,8 @@ header .sub{width:clamp(190px,16vw,240px)}
 .reel .poster{--h:clamp(190px,24vw,400px);aspect-ratio:auto;height:var(--h);width:calc(var(--h)*1.5)}.reel .is-w .poster{width:min(calc(var(--h)*2.37),88vw)}.reel .is-h .poster{width:min(calc(var(--h)*1.78),88vw)}.reel .cap{width:0;min-width:100%}
 .split:has(.poster){grid-template-columns:1fr 1.25fr}
 @media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:28px 12px;grid-auto-flow:dense}.grid .card{grid-column:auto}.grid .is-w,.grid.three .card:first-child{grid-column:1/-1}.grid .card .poster{height:auto;aspect-ratio:1.28}.grid .is-w .poster{aspect-ratio:1.9}.grid.three .card:first-child .poster{aspect-ratio:1.5}.grid .card:not(.is-w) .cap{grid-template-columns:minmax(0,1fr)}.grid .card:not(.is-w) .cap>*{text-align:left}.grid .card:not(.is-w) .cap>:nth-child(n+4){display:none}.split:has(.poster){grid-template-columns:minmax(0,1fr)}}
+/* the footer has only the links that aren't in the menu, which is always on screen */
+footer p{grid-column:3/-1}@media(max-width:600px){footer>div>*{grid-column:1/-1}}
 /* the contact page */
 .hello h1{font-size:clamp(80px,17vw,290px);line-height:.84;letter-spacing:-.065em;font-weight:340}.hello+.bar{margin-top:0;padding-top:28px}.hello+.bar .t{margin-top:12px;max-width:25em;font-weight:400;line-height:1.3}.fields .btn{min-height:54px;padding:12px 26px;font-size:18px}.fields .btn:disabled{opacity:.5;cursor:default}.sent b{display:block;font-weight:400;font-size:clamp(36px,5vw,80px);line-height:.96;letter-spacing:-.045em}.sent b:focus{outline:none}.sent .btn{margin-top:20px}
 @media(max-width:600px){.hello+.bar{grid-template-columns:minmax(0,1fr);gap:24px}.fields{gap:20px}}
@@ -201,7 +203,7 @@ header .sub{width:clamp(190px,16vw,240px)}
 </div>
 <div id="v-page" hidden></div>
 </main>
-<footer><a class="name" href="/" data-name></a><div><nav aria-label="Snow"><a href="/#map">Map</a><a href="/season/">Season totals</a><a href="/#resorts">Resorts</a><a href="/forecast/">Forecast</a></nav><nav aria-label="More"><a href="/states/">Ski areas by state</a><a href="/saved/">Saved</a><a href="/how-it-works/">How it works</a><a href="/contact/">Contact and feedback</a><a href="/privacy/">Privacy</a></nav><p>Most snow amounts are estimates from NOAA and the National Weather Service, not the resorts' own counts. Other weather data by <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo.com</a>, CC BY 4.0. Check conditions and road closures before you travel.</p></div></footer>
+<footer><a class="name" href="/" data-name></a><div><nav aria-label="Also here"><a href="/states/">Ski areas by state</a><a href="/contact/">Contact and feedback</a><a href="/privacy/">Privacy</a></nav><p>Most snow amounts are estimates from NOAA and the National Weather Service, not the resorts' own counts. Other weather data by <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo.com</a>, CC BY 4.0. Check conditions and road closures before you travel.</p></div></footer>
 <script>{
 // a page other than the home page keeps the home page and "How it works" folded away in templates
 for(const t of document.querySelectorAll('template'))t.replaceWith(t.content);
