@@ -170,7 +170,7 @@ footer p{grid-column:3/-1}@media(max-width:600px){footer>div>*{grid-column:1/-1}
   <div class="words" id="regions"></div>
   <div class="tools"><label class="f q">Search<input id="q" type="search" placeholder="Vail, Vermont, Lake Tahoe"></label><label class="f">State<select id="state"></select></label><label class="f">New snow<select id="min"><option value="">Any amount</option><option value="1">1 inch and up</option><option value="3">3 inches and up</option><option value="6">6 inches and up</option><option value="12">A foot and up</option></select></label><label class="f">Sort by<select id="sort"><option value="new">Most new snow</option><option value="next">Most on the way</option><option value="week">Snowiest week</option><option value="season">Most this season</option><option value="big">Biggest resort</option><option value="az">Name</option></select></label></div>
   <div class="row opts" id="opts"></div>
-  <div class="grid" id="list"></div><button class="btn line more" id="more">Show more resorts</button>
+  <div class="grid" id="list"></div><div class="row more"><button class="btn line" id="more">Show more resorts</button><a class="go" href="/states/">Every mountain, by state →</a></div>
  </section>
  <section id="next-top"><div class="bar"><h2>Coming up</h2><div class="r t"><a class="go" href="/forecast/">Full forecast →</a></div></div>
   <p class="say">Planning a trip? Go where it's going to snow.</p>
@@ -338,7 +338,8 @@ const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C5 1
 const REGIONS=['Rockies','Sierra & California','Pacific Northwest','Southwest','Midwest','New England','New York & Mid-Atlantic','South','Alaska'];
 const MODES={now:['Snowing now',s=>s.snowing?Math.max(.1,s.next24):0],h24:['Last 24 hours',s=>s.h24],next72:['Next 3 days',s=>s.next72],d7:['Last 7 days',s=>s.d7],season:['This season',s=>s.season]};
 
-let R=[],S={},MAP={land:'',lines:''},updated=null,saved=get('saved',[]),F={q:'',state:'',min:'',sort:'new',region:'',now:false,soon:false},NF={region:'',days:7},SF={region:'',state:''},span='h24',shown=36,mode='h24',picked='';
+const FEW=7; // the list opens with three rows, 2 + 3 + 2, and each "Show more" adds five full rows
+let R=[],S={},MAP={land:'',lines:''},updated=null,saved=get('saved',[]),F={q:'',state:'',min:'',sort:'new',region:'',now:false,soon:false},NF={region:'',days:7},SF={region:'',state:''},span='h24',shown=FEW,mode='h24',picked='';
 const snow=l=>S[l.id]||{},by=id=>R.find(l=>l.id===id),sum=(l,n=7)=>(snow(l).days||[]).slice(0,n).reduce((a,d)=>a+d.snow,0),
  // the next day or two are counted from this hour; longer spans are whole days
  week=(l,n=7)=>(n===1?snow(l).next24:n===2?snow(l).next48:null)??sum(l,n);
@@ -425,7 +426,7 @@ $('#find').addEventListener('blur',()=>shut());
 $('#found').addEventListener('pointerdown',v=>v.preventDefault());$('#found').addEventListener('mousedown',v=>v.preventDefault());
 $('#found').addEventListener('pointermove',v=>{const n=$$('#found a').indexOf(v.target.closest('a'));if(n>=0&&n!==lit){lit=n;point()}});
 $('#found').addEventListener('click',v=>{if(v.target.closest('a')&&!v.metaKey&&!v.ctrlKey){$('#find').value='';shut()}});
-const syncF=()=>{for(const k of['q','state','min','sort'])$('#'+k).value=F[k];shown=36;drawList()};
+const syncF=()=>{for(const k of['q','state','min','sort'])$('#'+k).value=F[k];shown=FEW;drawList()};
 const nsaved=()=>{const n=saved.filter(by).length;$('#nsaved').textContent=n?` (${n})`:''};
 function stamp(){
  const h=updated?(Date.now()-updated)/36e5:0,day=updated?updated.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
@@ -579,10 +580,10 @@ document.addEventListener('click',v=>{const b=v.target.closest('button,a');if(!b
  if(t.save){const i=t.save,on=!saved.includes(i);saved=on?[...saved,i]:saved.filter(x=>x!==i);put('saved',saved);nsaved();$$(`[data-save="${CSS.escape(i)}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);if('text'in x.dataset)x.textContent=on?'Saved':'Save'});if(key()==='saved')drawSaved()}
  if(t.mode){mode=t.mode;drawMap();v.detail||$(`[data-mode=${mode}]`).focus()}
  if('region'in t){F.region=t.region;F.state='';syncF();v.detail||$(`[data-region="${CSS.escape(t.region)}"]`).focus()}
- if(t.opt){F[t.opt]=!F[t.opt];shown=36;drawList();v.detail||$(`[data-opt=${t.opt}]`).focus()}
+ if(t.opt){F[t.opt]=!F[t.opt];shown=FEW;drawList();v.detail||$(`[data-opt=${t.opt}]`).focus()}
  if('clear'in t){F={q:'',state:'',min:'',sort:F.sort,region:'',now:false,soon:false};syncF()}
- if(b.id==='more'){const n=shown;shown+=36;drawList();$('#list').children[n]?.querySelector('a').focus({preventScroll:true})}});
-for(const k of['q','state','min','sort'])$('#'+k).addEventListener('input',v=>{F[k]=v.target.value;if(k==='state'&&F.state)F.region='';shown=36;drawList()});
+ if(b.id==='more'){const n=shown;shown+=12;drawList();$('#list').children[n]?.querySelector('a').focus({preventScroll:true})}});
+for(const k of['q','state','min','sort'])$('#'+k).addEventListener('input',v=>{F[k]=v.target.value;if(k==='state'&&F.state)F.region='';shown=FEW;drawList()});
 $('#span').addEventListener('change',v=>{span=v.target.value;drawReel();$('#street').scrollLeft=0;$('#span').focus()});
 const walk=n=>$('#street').scrollBy({left:n*Math.max(240,$('#street').clientWidth*.6),behavior:smooth()});$('#prev').onclick=()=>walk(-1);$('#next').onclick=()=>walk(1);
 $('#street').addEventListener('keydown',v=>{const n={ArrowLeft:-1,ArrowRight:1}[v.key];if(n){v.preventDefault();walk(n)}});
