@@ -7,6 +7,7 @@ Served by GitHub Pages. Every push to `main`, and a timer every two hours, runs 
 - `resorts.json`: 481 ski areas, every one we could find with working lifts, by vertical drop times skiable acres. `tools/build_resorts.py` makes it, from `tools/resort-sources.json` (the 200 biggest) and `tools/more-areas.json` (the rest). An `access` there marks one the public can't ski. To add or drop a small ski area, edit `tools/more-areas.json`, and give a new one its place on the map in `tools/map-positions.json`. `tools/websites.json` holds each area's own website, which its name links to on its page; an area that isn't in it gets a plain name.
 - `map.json`: the US outline.
 - `snow.json`: the snow. `node tools/update-snow.mjs` makes it. It isn't kept in the repository.
+- `favicon.svg`: the icon in the browser tab, in a lighter blue on dark screens. `favicon.ico` is the same picture for browsers that can't use it, so change both.
 - `CNAME` holds the web address. Don't delete it.
 - `googlea51bb0e2e1fb970e.html` proves to Google Search Console that the site is Adam's. Don't delete it either.
 
