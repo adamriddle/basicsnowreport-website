@@ -522,7 +522,7 @@ const PRIVATE=[
 const drawPrivacy=()=>P.innerHTML=`<div class="top"><h1 tabindex="-1">Privacy</h1></div><div class="bar" style="margin-top:0"><h2>Your visit</h2>${rows(PRIVATE)}</div>`;
 
 // The contact form. Web3Forms passes each message on to the inbox that MAIL was made for. MAIL isn't a secret, and it doesn't show the address
-const MAIL='',ABOUT=['A question','Feedback about the site','Something that needs fixing','Advertising','Press','Something else'];
+const MAIL='222a55ef-d678-4386-b50b-31c7f30ff734',ABOUT=['A question','Feedback about the site','Something that needs fixing','Advertising','Press','Something else'];
 function drawContact(){
  P.innerHTML=`<div class="top hello"><h1 tabindex="-1">Say hello</h1></div><div class="bar"><div><h2>Send a message</h2><p class="t mute">Have a question about the snow report, or an idea that would make it better? We'd love to hear it.</p><p class="t mute">If a snow total looks off, a ski area is missing or something on the site isn't working, tell us which mountain or page it is and we'll look into it.</p><p class="t mute">You can also write to us about advertising, or a story you're working on.</p></div>
  <form class="fields" id="hello" novalidate><label class="f w">Your name<input name="name" autocomplete="name" required></label><label class="f w"><span id="hello-mail">Email</span><input name="email" type="email" autocomplete="email" required></label>
