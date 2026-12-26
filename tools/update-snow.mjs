@@ -2,10 +2,11 @@
 // The snow ahead comes from the National Weather Service, and from Open-Meteo where that has no figure.
 // The snow behind comes from the resorts' own reports, through SnoCountry, when SNOCOUNTRY_KEY holds a paid key.
 // Without the key, or for a resort that hasn't reported, it is read off NOAA's snowfall maps, which are built from
-// measurements. Those maps leave out Alaska, so Alaska uses Open-Meteo's estimate.
+// measurements. Its season totals are then corrected in stations.mjs. Those maps leave out Alaska, so Alaska uses Open-Meteo's estimate.
 // Open-Meteo also gives the temperature, the wind and whether it's snowing now.
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {noaa} from './noaa.mjs';
+import {stations,mixed} from './stations.mjs';
 const at=f=>new URL('../'+f,import.meta.url),resorts=JSON.parse(readFileSync(at('resorts.json')));
 const inch=v=>Math.round((v||0)/2.54*10)/10,round=v=>v==null?null:Math.round(v);
 const mid=r=>Math.round((r.summit-r.vert/2)*.3048); // forecasts are for halfway up the mountain
@@ -51,7 +52,7 @@ if(key)for(const state of process.env.SNOCOUNTRY_STATES?.split(',')||new Set(res
  }catch(x){console.log('SnoCountry failed for',state,x.message)}
 }
 const out={},now=Date.now()/1000;
-const maps=await noaa(resorts);
+const maps=await noaa(resorts),gain=await stations();
 
 // Alaska's season so far, kept in a file because Open-Meteo only looks back 92 days
 const akFile=at('tools/alaska-season.json'),ak=existsSync(akFile)?JSON.parse(readFileSync(akFile)):{};
@@ -66,6 +67,8 @@ const day1=n=>Math.round(n*10)/10;
 function behind(r,sum){
  const m=maps.at[r.id],x=said[r.id],fresh=x&&now-Date.parse(x.at.replace(' ','T')+'Z')/1000<60*3600;
  const o=m?{h24:day1(m.h24),h48:day1(Math.max(m.h48,m.h24)),h72:day1(Math.max(m.h72,m.h48,m.h24)),d7:day1(Math.max(m.d7,m.h72,m.h24)),season:day1(m.season),src:'noaa',seasonSrc:'noaa'}:{h24:sum(-24,0),h48:sum(-48,0),h72:sum(-72,0),d7:sum(-168,0),season:ak[r.id]?inch(ak[r.id].cm):null,src:'model',seasonSrc:'model'};
+ // the season total also leans on the area's average winter and a nearby snow station, where there is one
+ const mix=m&&mixed(r.id,m.season,gain);if(mix!=null){o.season=day1(Math.max(mix,o.d7));o.seasonSrc='mix'}
  if(fresh&&x.h24!=null){o.h24=x.h24;o.src='resort';if(x.h48!=null)o.h48=x.h48;for(const k of['h48','h72','d7'])o[k]=Math.max(o[k],o.h24)}
  if(x?.season){o.season=x.season;o.seasonSrc='resort';o.seasonDate=x.at.slice(0,10)}
  else if(hand[r.id]&&now-Date.parse(hand[r.id].date)/1000<14*86400){o.season=hand[r.id].season;o.seasonSrc='resort';o.seasonDate=hand[r.id].date}

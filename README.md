@@ -17,6 +17,7 @@ The form on `/contact/` goes to Adam's inbox through Web3Forms, free up to 250 m
 Where the snow comes from:
 
 - New snow and season totals: the resorts' own reports through SnoCountry, once a paid key is saved as the repository secret `SNOCOUNTRY_KEY`. Without it, NOAA's snowfall maps, and a weather model for Alaska.
+- Season totals are NOAA's, corrected outside the Midwest with each area's average winter and the government's mountain snow stations (SNOTEL, public domain, West only). `tools/stations.mjs` does it and `tools/season-mix.json` holds what it needs; `node tools/season-mix.mjs` rebuilds that file once a winter is over, or after ski areas are added. `tools/stations.json` keeps the last station figures in case the service is down.
 - `tools/reported.json` holds season totals typed in by hand. Each is dropped after two weeks.
 - Forecast: the National Weather Service, then Open-Meteo where that has none.
 - Temperature, wind and "snowing now": Open-Meteo (CC BY 4.0). Its free service is for non-commercial sites only: ads or subscriptions need a paid plan.
