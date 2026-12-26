@@ -12,6 +12,8 @@ Served by GitHub Pages. Every push to `main`, and a timer every two hours, runs 
 
 Visits are counted with Google Analytics, in the "Basic Snow Report" property of Adam's account. `tools/build-pages.mjs` puts the counter on every page, and it only runs on www.basicsnowreport.com. `/privacy/` says what is counted, so keep the two in step.
 
+The form on `/contact/` goes to Adam's inbox through Web3Forms, free up to 250 messages a month. `MAIL` in `index.html` is its access key: it is meant to be public, and the email address behind it is only in Web3Forms.
+
 Where the snow comes from:
 
 - New snow and season totals: the resorts' own reports through SnoCountry, once a paid key is saved as the repository secret `SNOCOUNTRY_KEY`. Without it, NOAA's snowfall maps, and a weather model for Alaska.
