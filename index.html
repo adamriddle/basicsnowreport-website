@@ -145,6 +145,9 @@ header .sub{width:clamp(190px,16vw,240px)}
 .reel .poster{--h:clamp(190px,24vw,400px);aspect-ratio:auto;height:var(--h);width:calc(var(--h)*1.5)}.reel .is-w .poster{width:min(calc(var(--h)*2.37),88vw)}.reel .is-h .poster{width:min(calc(var(--h)*1.78),88vw)}.reel .cap{width:0;min-width:100%}
 .split:has(.poster){grid-template-columns:1fr 1.25fr}
 @media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:28px 12px;grid-auto-flow:dense}.grid .card{grid-column:auto}.grid .is-w,.grid.three .card:first-child{grid-column:1/-1}.grid .card .poster{height:auto;aspect-ratio:1.28}.grid .is-w .poster{aspect-ratio:1.9}.grid.three .card:first-child .poster{aspect-ratio:1.5}.grid .card:not(.is-w) .cap{grid-template-columns:minmax(0,1fr)}.grid .card:not(.is-w) .cap>*{text-align:left}.grid .card:not(.is-w) .cap>:nth-child(n+4){display:none}.split:has(.poster){grid-template-columns:minmax(0,1fr)}}
+/* the contact page */
+.hello h1{font-size:clamp(80px,17vw,290px);line-height:.84;letter-spacing:-.065em;font-weight:340}.hello+.bar{margin-top:0}.hello+.bar .t{margin-top:12px;max-width:25em;font-weight:400;line-height:1.3}.fields .btn{min-height:54px;padding:12px 26px;font-size:18px}.fields .btn:disabled{opacity:.5;cursor:default}.sent b{display:block;font-weight:400;font-size:clamp(36px,5vw,80px);line-height:.96;letter-spacing:-.045em}.sent b:focus{outline:none}.sent .btn{margin-top:20px}
+@media(max-width:600px){.hello+.bar{grid-template-columns:minmax(0,1fr);gap:24px}.fields{gap:20px}}
 </style></head><body>
 <header><nav class="main" aria-label="Main"><a class="name" href="/" data-name></a><a href="/#map">Map</a><a href="/season/">Season</a><a href="/#resorts">Resorts</a><a href="/forecast/">Forecast</a></nav><nav class="sub" aria-label="More"><a href="/how-it-works/">How it works</a><a href="/saved/">Saved<span id="nsaved"></span></a></nav><i id="line" aria-hidden="true"></i></header>
 <main>
@@ -198,7 +201,7 @@ header .sub{width:clamp(190px,16vw,240px)}
 </div>
 <div id="v-page" hidden></div>
 </main>
-<footer><a class="name" href="/" data-name></a><div><nav aria-label="Snow"><a href="/#map">Map</a><a href="/season/">Season totals</a><a href="/#resorts">Resorts</a><a href="/forecast/">Forecast</a></nav><nav aria-label="More"><a href="/states/">Ski areas by state</a><a href="/saved/">Saved</a><a href="/how-it-works/">How it works</a><a href="/privacy/">Privacy</a></nav><p>Most snow amounts are estimates from NOAA and the National Weather Service, not the resorts' own counts. Other weather data by <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo.com</a>, CC BY 4.0. Check conditions and road closures before you travel.</p></div></footer>
+<footer><a class="name" href="/" data-name></a><div><nav aria-label="Snow"><a href="/#map">Map</a><a href="/season/">Season totals</a><a href="/#resorts">Resorts</a><a href="/forecast/">Forecast</a></nav><nav aria-label="More"><a href="/states/">Ski areas by state</a><a href="/saved/">Saved</a><a href="/how-it-works/">How it works</a><a href="/contact/">Contact and feedback</a><a href="/privacy/">Privacy</a></nav><p>Most snow amounts are estimates from NOAA and the National Weather Service, not the resorts' own counts. Other weather data by <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo.com</a>, CC BY 4.0. Check conditions and road closures before you travel.</p></div></footer>
 <script>{
 // a page other than the home page keeps the home page and "How it works" folded away in templates
 for(const t of document.querySelectorAll('template'))t.replaceWith(t.content);
@@ -208,7 +211,7 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('bsr-'+k))??d}catch
 const NAME='Basic Snow Report'; // the site's name, shown in the header and footer
 // every page has an address of its own. tools/build-pages.mjs writes a file for each one, so search engines can read it
 const SITE='https://www.basicsnowreport.com',slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const PAGES={home:'/',map:'/#map',resorts:'/#resorts',season:'/season/',h24:'/last-24-hours/',next24:'/next-24-hours/',next:'/forecast/',states:'/states/',how:'/how-it-works/',privacy:'/privacy/',saved:'/saved/'};
+const PAGES={home:'/',map:'/#map',resorts:'/#resorts',season:'/season/',h24:'/last-24-hours/',next24:'/next-24-hours/',next:'/forecast/',states:'/states/',how:'/how-it-works/',contact:'/contact/',privacy:'/privacy/',saved:'/saved/'};
 const url=k=>PAGES[k]||k.replace(/^(resort|state)-(.*)$/,'/$1s/$2/');
 const key=(p=location.pathname,h=location.hash)=>{if(p==='/'||p==='/index.html')return h.slice(1)||'home';const x=p.replace(/(index\.html|\/)$/,'')+'/',m=x.match(/^\/(resort|state)s\/([^/]+)\/$/);return m?m[1]+'-'+m[2]:Object.keys(PAGES).find(k=>PAGES[k]===x)||'none'};
 const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
@@ -476,6 +479,7 @@ function about(k){
   next:[`Ski Snow Forecast: Where It's Going to Snow This Week${end}`,`The US ski areas with the most snow in the forecast for the next 7 days, by region.`],
   states:[`Skiing Snow Report by State: ${n} US Ski Areas${end}`,`A skiing snow report for every state with ski lifts, and for each of its ski areas: new snow, season totals and forecasts.`],
   how:[`How the Snow Report Works${end}`,'Where the snow totals and forecasts come from, how often they update and how close they are.'],
+  contact:[`Contact and Feedback${end}`,'Send a question, an idea or something that needs fixing to Basic Snow Report, or ask about advertising.'],
   privacy:[`Privacy${end}`,'What Basic Snow Report counts about visits, and what it never sees.'],
   saved:[`Your Mountains${end}`,'The ski areas you saved.'],none:[`Page not found${end}`,'']}[k]||[`Ski Resort Snow Report for ${n} US Mountains${end}`,`A free skiing snow report for ${n} US ski resorts and hills. See where it's snowing now, new snow, season totals and the 7-day forecast for every mountain.`]}
 
@@ -507,12 +511,33 @@ const simple=(h,sub,items,none)=>P.innerHTML=`<div class="top"><h1 tabindex="-1"
 const drawSaved=()=>simple('Your mountains','Most new snow first. Kept in this browser.',R.filter(l=>saved.includes(l.id)).sort(ORD.new),'<div class="empty"><h3>Nothing saved yet</h3><p>Tap the heart on any resort to keep it here.</p><a class="btn" href="/#resorts">Browse resorts</a></div>');
 const PRIVATE=[
  ['What we count','How many people visit, which pages they look at, the city or region they are in, what kind of device they use, and the site or search that sent them here.'],
- ['What we never see','Your name, your email address, your exact location or who you are.'],
+ ['What we never see','Your exact location or who you are, unless you tell us in a message.'],
+ ['When you write to us','Your name, email address and message reach our inbox through <a style="text-decoration:underline" href="https://web3forms.com/privacy">Web3Forms</a>, which can keep a copy for up to three years. We only use them to read your message and reply.'],
  ['Who does the counting','<a style="text-decoration:underline" href="https://policies.google.com/technologies/partner-sites">Google Analytics</a>. It keeps a cookie in your browser so that it can tell a new visit from a return one. We have turned off its advertising features. In Europe and the UK it runs without the cookie.'],
  ['How to opt out','Block cookies for this site, or add <a style="text-decoration:underline" href="https://tools.google.com/dlpage/gaoptout">Google\'s opt-out</a> to your browser. Everything here still works.'],
  ['Live weather','Your browser gets the temperature and wind straight from <a style="text-decoration:underline" href="https://open-meteo.com/en/terms">Open-Meteo</a>, which sees your internet address, as any website does.'],
  ['Saved mountains','They stay in your browser and are never sent to us.']];
 const drawPrivacy=()=>P.innerHTML=`<div class="top"><h1 tabindex="-1">Privacy</h1></div><div class="bar" style="margin-top:0"><h2>Your visit</h2>${rows(PRIVATE)}</div>`;
+
+// The contact form. Web3Forms passes each message on to the inbox that MAIL was made for. MAIL isn't a secret, and it doesn't show the address
+const MAIL='',ABOUT=['A question','Feedback about the site','Something that needs fixing','Advertising','Press','Something else'];
+function drawContact(){
+ P.innerHTML=`<div class="top hello"><h1 tabindex="-1">Say hello</h1></div><div class="bar"><div><h2>Send a message</h2><p class="t mute">Have a question about the snow report, or an idea that would make it better? We'd love to hear it.</p><p class="t mute">If a snow total looks off, a ski area is missing or something on the site isn't working, tell us which mountain or page it is and we'll look into it.</p><p class="t mute">You can also write to us about advertising, or a story you're working on.</p></div>
+ <form class="fields" id="hello" novalidate><label class="f">Your name<input name="name" autocomplete="name" required></label><label class="f"><span id="hello-mail">Email</span><input name="email" type="email" autocomplete="email" required></label>
+ <label class="f w">What's it about?<select name="about">${ABOUT.map(x=>`<option>${x}</option>`).join('')}</select></label><label class="f w">Message<textarea name="message" required></textarea></label>
+ <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" autocomplete="off" hidden><p class="err w" role="alert"></p><div class="w"><button class="btn">Send message</button></div></form></div>`;
+ const f=$('#hello'),err=t=>$('#hello .err').textContent=t;
+ // someone with feedback or a fix may not want a reply
+ f.addEventListener('input',v=>{v.target.removeAttribute('aria-invalid');err('');const free=[ABOUT[1],ABOUT[2]].includes(f.about.value);f.email.required=!free;$('#hello-mail').textContent=free?"Email, if you'd like a reply":'Email'});
+ f.addEventListener('submit',async v=>{v.preventDefault();const b=$('#hello .btn');if(b.disabled)return;
+  const bad=[f.elements.name,f.email,f.message].find(x=>!x.checkValidity()||x.required&&!x.value.trim());
+  if(bad){bad.setAttribute('aria-invalid','true');err(bad===f.email?'Please add an email address like name@example.com.':bad===f.message?'Please write a few words first.':'Please add your name.');return bad.focus()}
+  b.disabled=true;b.textContent='Sending';err('');
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(2e4),body:JSON.stringify({access_key:MAIL,subject:`${NAME}: ${f.about.value}`,name:f.elements.name.value.trim(),...(f.email.value&&{email:f.email.value}),about:f.about.value,message:f.message.value.trim(),botcheck:f.botcheck.checked})});
+   if(!r.ok||!(await r.json()).success)throw Error('Web3Forms '+r.status);
+   const reply=f.email.value;f.outerHTML=`<div class="sent"><b tabindex="-1">Message sent</b><p>${reply?"Thanks for writing. If it needs an answer, we'll email you.":'Thanks for helping make the site better.'}</p><button class="btn" id="again">Write another</button></div>`;
+   $('#again').onclick=()=>{drawContact();$('#hello').elements.name.focus()};$('.sent b').focus()}
+  catch{b.disabled=false;b.textContent='Send message';err("That didn't send, and your message is still here. Please try again in a few minutes.")}})}
 
 const jump=(id,b)=>$(id).scrollIntoView({behavior:b||'auto'});
 // the menu marks the page you're on, or on the home page the section you've scrolled to
@@ -545,7 +570,7 @@ addEventListener('popstate',v=>{old();route(false,v.state?.y)});
 const old=()=>{const h=location.pathname==='/'&&location.hash.slice(1);if(h&&(h==='how'||h==='saved'||h==='next'||h==='season'||h.startsWith('resort-'))){history.replaceState(history.state,'',url(h));scrollTo(0,0)}};
 function paint(h){
  const l=h.startsWith('resort-')&&by(h.slice(7)),t=stateOf(h);
- if(h==='saved')drawSaved();else if(h==='privacy')drawPrivacy();else if(h==='next')drawNext();else if(h in RANK)drawSeason(h);else if(l)drawResort(l);else if(t)drawState(t);else if(h==='states')drawStates();else simple('That page isn\'t here','It may have moved.','','<div class="empty"><a class="btn" href="/#resorts">Browse resorts</a></div>')}
+ if(h==='saved')drawSaved();else if(h==='privacy')drawPrivacy();else if(h==='contact')drawContact();else if(h==='next')drawNext();else if(h in RANK)drawSeason(h);else if(l)drawResort(l);else if(t)drawState(t);else if(h==='states')drawStates();else simple('That page isn\'t here','It may have moved.','','<div class="empty"><a class="btn" href="/#resorts">Browse resorts</a></div>')}
 
 document.addEventListener('click',v=>{const b=v.target.closest('button,a');if(!b)return;const t=b.dataset,h=b.getAttribute('href');
  if(h?.[0]==='/'&&!v.metaKey&&!v.ctrlKey&&!v.shiftKey&&!v.altKey){v.preventDefault();if(h===location.pathname+location.hash&&h.includes('#'))jump(h.slice(1)+'-top',smooth());else go(h)}
@@ -599,7 +624,7 @@ async function refresh(){
  if(document.hidden)return;
  if(R.length&&updated&&Date.now()-asked>=TEN-5e3){asked=Date.now();
   try{const was=+updated;take(await load('/snow.json'));right();
-   if(+updated!==was){const x=$('#street').scrollLeft;drawHome();$('#street').scrollLeft=x;if(!P.hidden&&idle())paint(key())}}catch{}}
+   if(+updated!==was){const x=$('#street').scrollLeft;drawHome();$('#street').scrollLeft=x;if(!P.hidden&&idle()&&key()!=='contact')paint(key())}}catch{}}
  live()}
 const take=w=>{LOOK=null;S=w.resorts;updated=new Date(w.updated);ranked=R.filter(l=>snow(l).season!=null).sort((a,b)=>snow(b).season-snow(a).season||a.rank-b.rank)};
 setInterval(()=>{stamp();refresh()},6e4);document.addEventListener('visibilitychange',refresh);

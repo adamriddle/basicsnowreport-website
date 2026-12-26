@@ -85,7 +85,7 @@ function write(k, extra) {
   }
   put(site.url(k).slice(1) + 'index.html', html);
 }
-const listed = ['season', 'h24', 'next24', 'next', 'states', 'how', 'privacy'];
+const listed = ['season', 'h24', 'next24', 'next', 'states', 'how', 'contact', 'privacy'];
 for (const k of listed) write(k);
 write('saved', '\n<meta name="robots" content="noindex">');
 for (const t of site.STATES()) {
@@ -104,5 +104,5 @@ for (const l of resorts) {
 put('resorts/index.html', '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Resorts</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/#resorts"><a href="/#resorts">Resorts</a></html>');
 
 put('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.SITE}/sitemap.xml\n`);
-put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['home', ...listed].map(k => `<url><loc>${site.SITE}${site.url(k)}</loc>${k === 'how' || k === 'privacy' ? '' : `<lastmod>${snow.updated}</lastmod>`}</url>`).join('\n')}\n</urlset>\n`);
+put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['home', ...listed].map(k => `<url><loc>${site.SITE}${site.url(k)}</loc>${['how', 'contact', 'privacy'].includes(k) ? '' : `<lastmod>${snow.updated}</lastmod>`}</url>`).join('\n')}\n</urlset>\n`);
 console.log(`${listed.length + 1} pages for search engines, ${resorts.length} of them ski areas`);
