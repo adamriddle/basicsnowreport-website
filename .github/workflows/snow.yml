@@ -5,7 +5,7 @@ on:
   schedule: [{cron: '7,27,47 * * * *'}]
   workflow_dispatch:
     inputs:
-      post: {description: 'The daily Facebook and Instagram post: auto follows the usual rules, now posts at any hour, check asks Meta without posting', type: choice, options: [auto, check, now], default: auto}
+      post: {description: 'The daily Facebook and Instagram post: auto follows the usual rules, now posts at any hour, test posts the week ahead on top of what is up, check asks Meta without posting', type: choice, options: [auto, check, now, test], default: auto}
 permissions: {contents: write, pages: write, id-token: write}
 concurrency: snow
 jobs:
@@ -45,7 +45,7 @@ jobs:
       - name: Draw the daily post for Facebook and Instagram
         id: post
         continue-on-error: true
-        run: node tools/daily-post.mjs draw
+        run: node tools/daily-post.mjs draw ${{ inputs.post == 'test' && 'next' || '' }}
       - name: Write a page for every ski area, state and ranking
         run: node tools/build-pages.mjs
       - uses: actions/upload-pages-artifact@v5
