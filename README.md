@@ -4,7 +4,7 @@ Served by GitHub Pages. Every push to `main`, and a timer, runs `.github/workflo
 
 `index.html` is the source of the whole site, with the site's name near the top of its script. `node tools/build-pages.mjs` turns it into `_site`: the home page plus a page with its own address, title and snow for each ski area (`/resorts/vail/`), state (`/states/colorado/`) and ranking, and the sitemap for search engines. To look at the site, run that and serve `_site`; `index.html` on its own only shows the home page. The titles and descriptions search engines show are in `about()`. The pictures are drawn in `index.html` too: `NAMED` holds the ones that come from a ski area's name, `EVERYDAY` the ones the rest take turns through, and `PAL` the colors. The style is copied from Basic Home Services, which this project never changes.
 
-`/widget/` lets other websites copy a snow report for one mountain. Each is a small page at `/embed/<id>/`, written by `tools/build-pages.mjs`. The pictures that show when someone sends a link are in `share/`. They hold no snow numbers, so they only need drawing again (see `tools/share-pictures.mjs`) after a new ski area or a change to the drawings.
+`/widget/` lets other websites copy a snow report for one mountain. Each is a small page at `/embed/<id>/`, written by `tools/build-pages.mjs`. The pictures that show when someone sends a link are in `share/`. The ones kept there hold no snow numbers, so they only need drawing again (see `tools/share-pictures.mjs`) after a new ski area or a change to the drawings. The rankings, and states with at least six inches on the way, get one with today's numbers instead: `tools/live-pictures.mjs` draws those on every run.
 
 - `resorts.json`: 481 ski areas, every one we could find with working lifts, by vertical drop times skiable acres. `tools/build_resorts.py` makes it, from `tools/resort-sources.json` (the 200 biggest) and `tools/more-areas.json` (the rest). An `access` there marks one the public can't ski. To add or drop a small ski area, edit `tools/more-areas.json`, and give a new one its place on the map in `tools/map-positions.json`. `tools/websites.json` holds each area's own website, which its name links to on its page; an area that isn't in it gets a plain name.
 - `map.json`: the US outline.
@@ -12,6 +12,7 @@ Served by GitHub Pages. Every push to `main`, and a timer, runs `.github/workflo
 - `snow.json`: the snow. `node tools/update-snow.mjs` makes it. It isn't kept in the repository.
 - `favicon.svg`: the icon in the browser tab, in a lighter blue on dark screens. `favicon.ico` is the same picture for browsers that can't use it, so change both.
 - `CNAME` holds the web address. Don't delete it.
+- `indexnow.txt` is the key that lets the workflow tell Bing and other search engines, through IndexNow, that pages changed. It is meant to be public.
 - `googlea51bb0e2e1fb970e.html` proves to Google Search Console that the site is Adam's. Don't delete it either.
 
 Visits are counted with Google Analytics, in the "Basic Snow Report" property of Adam's account. `tools/build-pages.mjs` puts the counter on every page, and it only runs on www.basicsnowreport.com. `/privacy/` says what is counted, so keep the two in step.

@@ -19,7 +19,7 @@ const {site, drawn, source, style, script, snow, resorts} = loadSite();
 
 rmSync(OUT, {recursive: true, force: true});
 mkdirSync(OUT);
-for (const f of ['404.html', 'googlea51bb0e2e1fb970e.html', 'CNAME', 'share.png', 'favicon.svg', 'favicon.ico', 'resorts.json', 'map.json', 'snow.json', 'cities.json', 'fonts', 'share']) cpSync(f, `${OUT}/${f}`, {recursive: true});
+for (const f of ['404.html', 'googlea51bb0e2e1fb970e.html', 'CNAME', 'share.png', 'favicon.svg', 'favicon.ico', 'indexnow.txt', 'resorts.json', 'map.json', 'snow.json', 'cities.json', 'fonts', 'share']) cpSync(f, `${OUT}/${f}`, {recursive: true});
 const tag = t => createHash('sha1').update(t).digest('hex').slice(0, 8);
 put('site.css', style[1]);
 put('site.js', script[1]);
@@ -45,8 +45,10 @@ function head(html, k, extra = '') {
   html = swap(html, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${at}">${extra}`);
   html = swap(html, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${title}">`);
   html = swap(html, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${about}">`);
-  // the picture that shows when someone sends the link. tools/share-pictures.mjs draws them
-  if (existsSync(`share/${k}.png`)) html = swap(html, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${site.SITE}/share/${k}.png">`);
+  // the picture that shows when someone sends the link. tools/live-pictures.mjs draws the ones with snow numbers, and their address
+  // changes with the snow because phones and social sites keep a picture by its address. tools/share-pictures.mjs draws the rest
+  const picture = existsSync(`share/live-${k}.png`) ? `live-${k}.png?${Date.parse(snow.updated) / 1000 | 0}` : existsSync(`share/${k}.png`) && `${k}.png`;
+  if (picture) html = swap(html, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${site.SITE}/share/${picture}">`);
   return swap(html, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${at}">`);
 }
 const facts = x => `\n<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`;
