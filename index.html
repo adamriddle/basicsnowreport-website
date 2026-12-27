@@ -387,7 +387,7 @@ function drawMap(){
  const f=MODES[mode][1],v=l=>S[l.id]?f(S[l.id]):0,list=[...R].sort((a,b)=>v(b)-v(a));
  $('#modes').innerHTML=Object.keys(MODES).map(k=>`<button data-mode="${k}" aria-pressed="${k===mode}">${MODES[k][0]}</button>`).join('');
  $('#us').innerHTML=`<path class="land" d="${e(MAP.land)}"/><path class="lines" d="${e(MAP.lines)}"/>`+list.map(l=>v(l)>0?`<circle class="on" data-dot="${e(l.id)}" cx="${+l.x}" cy="${+l.y}" r="${mode==='now'?8:(mode==='season'?2.5+Math.sqrt(v(l))*1.15:Math.min(30,4+Math.sqrt(v(l))*4.2)).toFixed(1)}"/>`:`<circle data-dot="${e(l.id)}" cx="${+l.x}" cy="${+l.y}" r="2.4"/>`).join('')+'<circle class="lit" id="lit" r="0"/>';
- const t=mode==='now'?R.filter(l=>snow(l).snowing).sort((a,b)=>snow(b).next24-snow(a).next24).slice(0,8):top(v,8),m=Math.max(...t.map(l=>mode==='now'?snow(l).next24:v(l)),.1);
+ const t=mode==='now'?R.filter(l=>snow(l).snowing).sort((a,b)=>snow(b).next24-snow(a).next24).slice(0,10):top(v,10),m=Math.max(...t.map(l=>mode==='now'?snow(l).next24:v(l)),.1);
  $('#tip').hidden=true;$('#ranks').innerHTML=t.map(l=>{const x=mode==='now'?snow(l).next24:v(l);return`<li><a href="/resorts/${e(l.id)}/"><span>${e(l.name)}</span><span>${inches(x)}</span><i style="width:${x/m*100}%"></i></a></li>`}).join('')||`<li class="t mute">${updated?mode==='now'?'It isn\'t snowing at any of them right now.':'No snow in this window.':'The snow didn\'t load.'}</li>`;
  if(mode==='now'&&t.length)$('#ranks').insertAdjacentHTML('beforeend','<li class="small mute" style="padding-top:10px">Inches expected in the next 24 hours</li>');
  choose(by(picked)&&t.includes(by(picked))?picked:t[0]?.id||R[0]?.id)}
