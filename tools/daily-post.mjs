@@ -2,7 +2,8 @@
 //   node tools/daily-post.mjs draw    chooses the day's subject and makes share/post-….jpg and post.json; add h24, next24, next or season to choose it yourself
 //   node tools/daily-post.mjs auto    publishes it, if it is daytime and neither place has a post from today yet
 //   node tools/daily-post.mjs now     publishes it at any hour, still at most one a day in each place
-//   node tools/daily-post.mjs check   asks Meta to accept the key and the picture, and publishes nothing
+//   node tools/daily-post.mjs test    publishes it at any hour, on top of whatever is already up
+//   node tools/daily-post.mjs check   asks Meta whether the key may post and Instagram takes the picture, and publishes nothing
 // META_TOKEN is the key, a repository secret. Instagram fetches the picture from the live site, so draw comes before the site goes live
 // and the rest after it.
 import {execFile} from 'node:child_process';
@@ -88,6 +89,8 @@ async function publish() {
   if (!key) return console.log('No META_TOKEN, so nothing is posted');
   const post = JSON.parse(readFileSync('post.json', 'utf8')), hour = +new Date().toLocaleString('en-US', {timeZone: ZONE, hour: 'numeric', hourCycle: 'h23'});
   if (mode === 'auto' && (hour < 8 || hour >= 20)) return console.log('Posts go up between 8 AM and 8 PM Pacific');
+  // Instagram doesn't tell what is lined up in Meta's own scheduler, and these two days have posts there
+  if (mode === 'auto' && day(Date.now()) < '2026-12-29') return console.log('Automatic posts start on December 29');
   if (Date.now() - post.updated > 12 * 36e5) throw Error('The snow numbers are more than 12 hours old, so nothing is posted');
   // the new picture has to be live before Meta can fetch it
   for (let i = 0; !(await fetch(post.picture, {method: 'HEAD'})).ok; i++) { if (i > 17) throw Error('The picture never went live'); await sleep(10) }
@@ -97,12 +100,17 @@ async function publish() {
   const today = async (path, field) => (await ask(path, token)).data.some(p => day(typeof p[field] === 'number' ? p[field] * 1000 : p[field]) === day(Date.now()));
   const failed = [], place = async (name, work) => { try { console.log(`${name}: ${await work()}`) } catch (e) { failed.push(name); console.error(`${name}: ${e.message}`) } };
   await place('Facebook', async () => {
-    if (mode === 'check') return `accepted, id ${(await ask(`${PAGE}/photos`, token, {url: post.picture, published: false, temporary: true})).id}, not published`;
-    if (await today(`${PAGE}/published_posts?fields=created_time&limit=10`, 'created_time') || await today(`${PAGE}/scheduled_posts?fields=scheduled_publish_time&limit=25`, 'scheduled_publish_time')) return 'already has a post today';
+    // Meta takes unpublished pictures only from logins that may also run ads, which this one may not, so the check asks for its rights instead
+    if (mode === 'check') {
+      const tasks = (await ask('me/accounts?fields=id,tasks', key)).data.find(p => p.id === PAGE)?.tasks || [];
+      if (!tasks.includes('CREATE_CONTENT')) throw Error(`the login may not post, only ${tasks.join(', ') || 'nothing'}`);
+      return 'the login may post, nothing published';
+    }
+    if (mode !== 'test' && (await today(`${PAGE}/published_posts?fields=created_time&limit=10`, 'created_time') || await today(`${PAGE}/scheduled_posts?fields=scheduled_publish_time&limit=25`, 'scheduled_publish_time'))) return 'already has a post today';
     return `posted ${(await ask(`${PAGE}/photos`, token, {url: post.picture, caption: post.facebook})).post_id}`;
   });
   await place('Instagram', async () => {
-    if (mode !== 'check' && await today(`${insta.id}/media?fields=timestamp&limit=10`, 'timestamp')) return 'already has a post today';
+    if (!['check', 'test'].includes(mode) && await today(`${insta.id}/media?fields=timestamp&limit=10`, 'timestamp')) return 'already has a post today';
     const {id} = await ask(`${insta.id}/media`, token, {image_url: post.picture, caption: post.instagram});
     for (let i = 0, s; (s = (await ask(`${id}?fields=status_code`, token)).status_code) !== 'FINISHED'; i++) { if (s === 'ERROR' || i > 11) throw Error(`the picture is ${s}`); await sleep(5) }
     return mode === 'check' ? 'accepted, not published' : `posted ${(await ask(`${insta.id}/media_publish`, token, {creation_id: id})).id}`;
@@ -110,4 +118,4 @@ async function publish() {
   if (failed.length) throw Error(`Not posted: ${failed.join(', ')}`);
 }
 
-await (mode === 'draw' ? draw() : ['auto', 'now', 'check'].includes(mode) ? publish() : Promise.reject(Error('Say draw, auto, now or check')));
+await (mode === 'draw' ? draw() : ['auto', 'now', 'test', 'check'].includes(mode) ? publish() : Promise.reject(Error('Say draw, auto, now, test or check')));
