@@ -1,11 +1,11 @@
 // Writes the whole site to _site: the home page, and a page of its own for each ski area, state and ranking,
 // with the snow already in it so that search engines can read it. index.html is the only source for the look and the words.
 // Run it after tools/update-snow.mjs: node tools/build-pages.mjs
-import {readFileSync, writeFileSync, mkdirSync, cpSync, rmSync} from 'node:fs';
+import {writeFileSync, mkdirSync, cpSync, rmSync, existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import vm from 'node:vm';
+import {loadSite} from './load-site.mjs';
 
-const OUT = '_site', read = f => readFileSync(f, 'utf8'), json = f => JSON.parse(read(f));
+const OUT = '_site';
 const put = (path, text) => { mkdirSync(`${OUT}/${path}`.replace(/[^/]*$/, ''), {recursive: true}); writeFileSync(`${OUT}/${path}`, text) };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 // puts text in place of the one match, and stops the build if index.html no longer has it
@@ -15,24 +15,11 @@ const swap = (html, find, to) => {
   return html.replace(find, () => to);
 };
 
-const source = read('index.html'), snow = json('snow.json'), resorts = json('resorts.json');
-const style = source.match(/<style>\n?([\s\S]*?)<\/style>/), script = source.match(/<script>([\s\S]*?)<\/script>/);
-
-// The site's own script does the drawing. It gets a stand-in for the browser that only remembers what was drawn where.
-const drawn = {};
-const element = name => drawn[name] ??= new Proxy({innerHTML: '', textContent: '', hidden: false, style: {}, dataset: {}, children: [], classList: {toggle() {}}}, {
-  get: (o, k) => k in o ? o[k] : k === 'getBoundingClientRect' ? () => ({}) : () => {}, set: (o, k, v) => (o[k] = v, true)});
-let site;
-const page = {
-  querySelector: element, querySelectorAll: () => [], addEventListener() {}, activeElement: null, hidden: false};
-const window = {building: x => site = x};
-vm.runInNewContext(script[1], {window, document: page, location: {pathname: '/', hash: ''}, history: {}, localStorage: {getItem: () => null, setItem() {}}, matchMedia: () => ({matches: false}), CSS: {escape: x => x},
-  addEventListener() {}, setInterval() {}, requestAnimationFrame() {}, scrollTo() {}, URLSearchParams, console});
-site.fill(resorts, json('map.json'), snow);
+const {site, drawn, source, style, script, snow, resorts} = loadSite();
 
 rmSync(OUT, {recursive: true, force: true});
 mkdirSync(OUT);
-for (const f of ['404.html', 'googlea51bb0e2e1fb970e.html', 'CNAME', 'share.png', 'favicon.svg', 'favicon.ico', 'resorts.json', 'map.json', 'snow.json', 'cities.json', 'fonts']) cpSync(f, `${OUT}/${f}`, {recursive: true});
+for (const f of ['404.html', 'googlea51bb0e2e1fb970e.html', 'CNAME', 'share.png', 'favicon.svg', 'favicon.ico', 'resorts.json', 'map.json', 'snow.json', 'cities.json', 'fonts', 'share']) cpSync(f, `${OUT}/${f}`, {recursive: true});
 const tag = t => createHash('sha1').update(t).digest('hex').slice(0, 8);
 put('site.css', style[1]);
 put('site.js', script[1]);
@@ -58,6 +45,8 @@ function head(html, k, extra = '') {
   html = swap(html, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${at}">${extra}`);
   html = swap(html, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${title}">`);
   html = swap(html, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${about}">`);
+  // the picture that shows when someone sends the link. tools/share-pictures.mjs draws them
+  if (existsSync(`share/${k}.png`)) html = swap(html, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${site.SITE}/share/${k}.png">`);
   return swap(html, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${at}">`);
 }
 const facts = x => `\n<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`;
@@ -85,7 +74,7 @@ function write(k, extra) {
   }
   put(site.url(k).slice(1) + 'index.html', html);
 }
-const listed = ['near', 'season', 'h24', 'next24', 'next', 'states', 'how', 'contact', 'privacy'];
+const listed = ['near', 'widget', 'season', 'h24', 'next24', 'next', 'states', 'how', 'contact', 'privacy'];
 for (const k of listed) write(k);
 write('saved', '\n<meta name="robots" content="noindex">');
 for (const t of site.STATES()) {
@@ -100,9 +89,25 @@ for (const l of resorts) {
     crumbs([['Ski areas by state', 'states'], [l.state, 'state-' + site.slug(l.state)], [l.name, k]])]}));
   listed.push(k);
 }
+// The snow report other websites show in a frame, one small page for each ski area. It has no script and no counter, and its days are
+// named, never "today", because it can stay open for hours. Its look is a card from the site
+const card = `@font-face{font-family:Logo;font-weight:900;src:url(/fonts/logo.woff2) format("woff2")}@font-face{font-family:"Host Grotesk";font-weight:300 800;src:url(/fonts/host-grotesk-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}body{font:500 14px/1.3 "Host Grotesk",Arial,sans-serif;color:#000}a{display:flex;flex-direction:column;height:100vh;min-height:440px;background:#fff;color:inherit;text-decoration:none;border:1px solid #c9c9c9;border-radius:8px;overflow:hidden}
+a:focus-visible{outline:3px solid #3f3dee;outline-offset:-3px}.poster{display:block;height:142px;background:var(--b0);--b0:var(--x0);--c1:var(--x1);--c2:var(--x2);--c3:var(--x3)}.poster svg{display:block;width:100%;height:100%}
+.in{flex:1;display:flex;flex-direction:column;padding:12px 14px}.m{color:#686868;font-weight:400}h1{font-size:22px;line-height:1.08;letter-spacing:-.02em;font-weight:500}.n{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;align-items:end;margin:12px 0 auto}.n b{display:block;font-weight:500;font-size:24px;line-height:1;letter-spacing:-.03em;margin-bottom:4px;white-space:nowrap}.n div:first-child b{font-size:44px}.n span{font-size:13px}
+.w{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:12px;margin-top:10px}.w i{display:block;background:#ff4fa8;border-radius:3px 3px 0 0;min-height:2px}.w div{display:flex;flex-direction:column;justify-content:flex-end;height:94px}.w span{border-top:1px solid #c9c9c9;padding-top:3px}
+footer{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid #c9c9c9;padding:9px 14px;font-size:12px}footer b{font:900 15px/1 Logo,Arial;letter-spacing:-.04em;color:#3f3dee;white-space:nowrap}`;
+for (const l of resorts) {
+  const s = site.snow(l), days = (s.days || []).slice(0, 7), most = Math.max(...days.map(d => d.snow), 3);
+  const at = snow.measured && s.src === 'noaa' && s.off != null ? new Date(Date.parse(snow.measured) + s.off * 1000).toLocaleString('en-US', {timeZone: 'UTC', weekday: 'short', hour: 'numeric'}) : '';
+  put(`embed/${l.id}/index.html`, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(l.name)} snow report</title><style>${card}</style></head><body><a href="${site.SITE}${site.url('resort-' + l.id)}?utm_source=widget" target="_blank" rel="noopener">${site.poster(l, 'w')}
+<div class="in"><h1>${esc(l.name)}</h1><p class="m">${esc(l.town)}, ${esc(l.state)}</p><div class="n"><div><b>${site.inches(s.h24)}</b><span class="m">last 24 hours</span></div><div><b>${site.inches(s.next72)}</b><span class="m">next 3 days</span></div><div><b>${site.inches(s.season)}</b><span class="m">this season</span></div></div>
+${days.length ? `<div class="w" role="img" aria-label="Snow forecast: ${days.map(d => `${site.dayName(d.date, true)} ${site.inches(d.snow)}`).join(', ')}">${days.map(d => `<div>${d.snow > 0 ? site.inches(d.snow).replace(' in', '') : ''}<i style="height:${(d.snow / most * 50).toFixed(0)}px"></i><span>${site.dayName(d.date)}</span></div>`).join('')}</div>` : ''}</div>
+<footer><b>${site.NAME}</b><span class="m">${at ? `Snow through ${at}` : s.src === 'model' ? 'Weather model estimate' : 'Full report'}</span></footer></a></body></html>`);
+}
 // /resorts/ on its own goes to the list on the home page
 put('resorts/index.html', '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Resorts</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/#resorts"><a href="/#resorts">Resorts</a></html>');
 
 put('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.SITE}/sitemap.xml\n`);
-put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['home', ...listed].map(k => `<url><loc>${site.SITE}${site.url(k)}</loc>${['how', 'contact', 'privacy'].includes(k) ? '' : `<lastmod>${snow.updated}</lastmod>`}</url>`).join('\n')}\n</urlset>\n`);
+put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['home', ...listed].map(k => `<url><loc>${site.SITE}${site.url(k)}</loc>${['how', 'contact', 'privacy', 'widget'].includes(k) ? '' : `<lastmod>${snow.updated}</lastmod>`}</url>`).join('\n')}\n</urlset>\n`);
 console.log(`${listed.length + 1} pages for search engines, ${resorts.length} of them ski areas`);

@@ -210,7 +210,7 @@ footer p{grid-column:3/-1}@media(max-width:600px){footer>div>*{grid-column:1/-1}
 </div>
 <div id="v-page" hidden></div>
 </main>
-<footer><a class="name" href="/" data-name></a><div><nav aria-label="Also here"><a href="/near-me/">Best snow near me</a><a href="/states/">Ski areas by state</a><a href="/contact/">Contact and feedback</a><a href="/privacy/">Privacy</a></nav><p>Most snow amounts are estimates from NOAA, the National Weather Service and government snow stations, not the resorts' own counts. Other weather data by <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo.com</a>, CC BY 4.0. Check conditions and road closures before you travel.</p></div></footer>
+<footer><a class="name" href="/" data-name></a><div><nav aria-label="Also here"><a href="/near-me/">Best snow near me</a><a href="/states/">Ski areas by state</a><a href="/widget/">Snow report for your website</a><a href="/contact/">Contact and feedback</a><a href="/privacy/">Privacy</a></nav><p>Most snow amounts are estimates from NOAA, the National Weather Service and government snow stations, not the resorts' own counts. Other weather data by <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo.com</a>, CC BY 4.0. Check conditions and road closures before you travel.</p></div></footer>
 <script>{
 // a page other than the home page keeps the home page and "How it works" folded away in templates
 for(const t of document.querySelectorAll('template'))t.replaceWith(t.content);
@@ -220,7 +220,7 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('bsr-'+k))??d}catch
 const NAME='Basic Snow Report'; // the site's name, shown in the header and footer
 // every page has an address of its own. tools/build-pages.mjs writes a file for each one, so search engines can read it
 const SITE='https://www.basicsnowreport.com',slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const PAGES={home:'/',map:'/#map',resorts:'/#resorts',season:'/season/',h24:'/last-24-hours/',next24:'/next-24-hours/',next:'/forecast/',states:'/states/',how:'/how-it-works/',contact:'/contact/',privacy:'/privacy/',saved:'/saved/',near:'/near-me/'};
+const PAGES={home:'/',map:'/#map',resorts:'/#resorts',season:'/season/',h24:'/last-24-hours/',next24:'/next-24-hours/',next:'/forecast/',states:'/states/',how:'/how-it-works/',contact:'/contact/',privacy:'/privacy/',saved:'/saved/',near:'/near-me/',widget:'/widget/'};
 const url=k=>PAGES[k]||k.replace(/^(resort|state)-(.*)$/,'/$1s/$2/');
 const key=(p=location.pathname,h=location.hash)=>{if(p==='/'||p==='/index.html')return h.slice(1)||'home';const x=p.replace(/(index\.html|\/)$/,'')+'/',m=x.match(/^\/(resort|state)s\/([^/]+)\/$/);return m?m[1]+'-'+m[2]:Object.keys(PAGES).find(k=>PAGES[k]===x)||'none'};
 const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
@@ -511,18 +511,37 @@ function about(k){
   states:[`Skiing Snow Report by State: ${n} US Ski Areas${end}`,`A skiing snow report for every state with ski lifts, and for each of its ski areas: new snow, season totals and forecasts.`],
   how:[`How the Snow Report Works${end}`,'Where the snow totals and forecasts come from, how often they update and how close they are.'],
   contact:[`Contact and Feedback${end}`,'Send a question, an idea or something that needs fixing to Basic Snow Report, or ask about advertising.'],
+  widget:[`Free Snow Report Widget for Your Website${end}`,`Put a free snow report for any of ${n} US ski areas on your own website: new snow, the season total and the 7-day forecast, kept up to date for you.`],
   privacy:[`Privacy${end}`,'What Basic Snow Report counts about visits, and what it never sees.'],
   saved:[`Your Mountains${end}`,'The ski areas you saved.'],none:[`Page not found${end}`,'']}[k]||[`Ski Resort Snow Report for ${n} US Mountains${end}`,`A free skiing snow report for ${n} US ski resorts and hills. See where it's snowing now, new snow, season totals and the 7-day forecast for every mountain.`]}
 
 function drawResort(l){
  const s=snow(l),d=s.days||[],m=Math.max(...d.map(x=>x.snow),3),by3=R.filter(x=>x!==l).map(x=>[away(l,x),x]).sort((a,b)=>a[0]-b[0]).slice(0,3);
  P.innerHTML=`<div class="top"><h1 tabindex="-1">${l.site?`<a href="${e(l.site)}" target="_blank" rel="noopener">${e(l.name)}</a>`:e(l.name)}</h1></div>
- <div class="split"><div style="position:relative">${poster(l)}${flag(l)}</div><div class="info"><p class="t">${e(l.town)}, <a class="link" href="${url('state-'+slug(l.state))}">${e(l.state)}</a>${l.access?' (private)':''}<br><span class="mute">${s.temp==null?'No weather reading':`${SKY[s.code]||'Mixed'}, ${deg(s.temp)}<br>Wind ${num(s.wind)} mph, gusts to ${num(s.gust)}`}</span></p><div><p class="mute">New snow, last 24 hours</p><p class="price">${inches(s.h24)}</p><p class="mute" style="margin-top:8px">${source(l)}</p><div class="row" style="margin-top:22px"><button class="btn" data-save="${e(l.id)}" data-text aria-pressed="${saved.includes(l.id)}">${saved.includes(l.id)?'Saved':'Save'}</button><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(l.name+' ski '+l.town+' '+l.state)}">Directions</a><a class="go" href="${url('state-'+slug(l.state))}">All ${e(l.state)} ski areas →</a></div></div></div></div>
+ <div class="split"><div style="position:relative">${poster(l)}${flag(l)}</div><div class="info"><p class="t">${e(l.town)}, <a class="link" href="${url('state-'+slug(l.state))}">${e(l.state)}</a>${l.access?' (private)':''}<br><span class="mute">${s.temp==null?'No weather reading':`${SKY[s.code]||'Mixed'}, ${deg(s.temp)}<br>Wind ${num(s.wind)} mph, gusts to ${num(s.gust)}`}</span></p><div><p class="mute">New snow, last 24 hours</p><p class="price">${inches(s.h24)}</p><p class="mute" style="margin-top:8px">${source(l)}</p><div class="row" style="margin-top:22px"><button class="btn" data-save="${e(l.id)}" data-text aria-pressed="${saved.includes(l.id)}">${saved.includes(l.id)?'Saved':'Save'}</button><button class="btn line" data-share="${e(l.id)}">Share</button><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(l.name+' ski '+l.town+' '+l.state)}">Directions</a><a class="go" href="${url('state-'+slug(l.state))}">All ${e(l.state)} ski areas →</a></div></div></div></div>
  <div class="bar"><h2>At a glance</h2><p class="t">${e(story(l))}</p></div><div class="facts"><div><b>${inches(s.h72)}</b><span class="mute">last 3 days</span></div><div><b>${inches(s.d7)}</b><span class="mute">last 7 days</span></div><div><b>${inches(s.next72)}</b><span class="mute">next 3 days</span></div><div><b>${inches(s.season)}</b><span class="mute">this season${ranked.includes(l)?`, number ${ranked.indexOf(l)+1}`:''}</span></div></div>
  ${said(s.said)}<div class="bar"><h2>The next seven days</h2><p class="t mute">${d.length?`${long(week(l))} still to come`:'No forecast'}</p></div>
  <div class="week">${d.map(x=>`<div><div class="col" style="--w:${(x.snow/m*62).toFixed(1)}%"><b>${inches(x.snow)}</b><i style="height:${(x.snow/m*76).toFixed(1)}%"></i></div><span>${x.date===todayAt(l)?'Today':dayName(x.date)}</span><span class="mute sky">${rainy(x)?`<em>${rainy(x)}</em>`:skyOf(x)}${x.gust!=null?windy(x)?`, <em>gusts ${x.gust} mph</em>`:`, gusts ${x.gust} mph`:''}</span><span class="mute temps">${deg(x.hi)} / ${deg(x.lo)}</span></div>`).join('')}</div>
- <div class="bar"><h2>The mountain</h2>${rows([['Who can ski',e(l.access)],['Size',l.acres||l.rank<=200?`Number ${num(l.rank)} of ${num(R.length)}`:''],['Summit',num(l.summit)+' ft'],['Vertical drop',num(l.vert)+' ft'],['Skiable terrain',l.acres?'About '+num(l.acres)+' acres':''],['Second opinion',`<a style="text-decoration:underline" href="https://forecast.weather.gov/MapClick.php?lat=${+l.lat}&amp;lon=${+l.lon}">National Weather Service forecast</a>`]])}</div>
+ <div class="bar"><h2>The mountain</h2>${rows([['Who can ski',e(l.access)],['Size',l.acres||l.rank<=200?`Number ${num(l.rank)} of ${num(R.length)}`:''],['Summit',num(l.summit)+' ft'],['Vertical drop',num(l.vert)+' ft'],['Skiable terrain',l.acres?'About '+num(l.acres)+' acres':''],['On your website',`<a style="text-decoration:underline" href="/widget/#${e(l.id)}">Add this snow report to your site, free</a>`],['Second opinion',`<a style="text-decoration:underline" href="https://forecast.weather.gov/MapClick.php?lat=${+l.lat}&amp;lon=${+l.lon}">National Weather Service forecast</a>`]])}</div>
  <div class="bar"><h2>Nearby</h2><p class="t mute">${count(Math.round(by3[0]?.[0]||0),'mile')} to the closest</p></div><div class="grid three" style="margin-top:0">${mix(by3.map(x=>x[1]))}</div>`}
+// The snow report other websites can show. tools/build-pages.mjs writes a small page for each mountain at /embed/
+const embed=l=>`<iframe src="${SITE}/embed/${l.id}/" title="${e(l.name)} snow report" width="340" height="460" style="border:0;max-width:100%" loading="lazy"></iframe>`;
+function drawWidget(){
+ const now=by(location.hash.slice(1))||by('mt-baker')||R[0];
+ P.innerHTML=`<div class="top"><h1 tabindex="-1">Put the snow on your site</h1></div>
+ <div class="bar" style="margin-top:0"><div><h2>Free for any website</h2><p class="t mute" style="margin-top:12px;max-width:25em">For ski areas, lodges, ski clubs, shops and anyone else with skiers to look after. Pick a mountain, copy the code and paste it into your page. It keeps itself up to date, and there's nothing to sign up for.</p></div>
+ <div class="stackf"><label class="f">Mountain<select id="w-pick">${STATES().map(t=>`<optgroup label="${e(t)}">${inState(t).sort(ORD.az).map(l=>`<option value="${e(l.id)}"${l===now?' selected':''}>${e(l.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+ <div id="w-show" style="min-height:460px"></div><label class="f">Code for your page<textarea id="w-code" readonly rows="5" spellcheck="false" style="font:400 14px/1.45 ui-monospace,Menlo,Consolas,monospace"></textarea></label><button class="btn" id="w-copy">Copy the code</button></div></div>
+ <div class="bar"><h2>Good to know</h2>${rows([['Where to paste it','In Squarespace, WordPress, Wix or anything else that has an "embed" or "custom HTML" block.'],['What it shows','New snow in the last 24 hours, the next 3 days, the season so far and the 7-day forecast.'],['How often it changes','Every few hours, by itself.'],['Where the numbers come from','Mostly NOAA and the National Weather Service, so they are estimates and can differ from a resort\'s own count. <a class="link" href="/how-it-works/">How it works</a>'],['Privacy','No cookies and no visitor tracking. It has one link back to the mountain\'s full report.'],['Want something different?','Another size, or several mountains together? <a class="link" href="/contact/">Tell us</a>.']])}</div>`;
+ const show=l=>{$('#w-show').innerHTML=embed(l).replace(SITE,'').replace(' loading="lazy"','');$('#w-code').value=embed(l)};if(window.building)return;show(now);
+ $('#w-pick').addEventListener('change',v=>{const l=by(v.target.value);show(l);history.replaceState(history.state,'',url('widget')+'#'+l.id)});
+ $('#w-copy').addEventListener('click',v=>copy($('#w-code').value,v.target))}
+// copies some text and says so on the button for a moment. Without permission to copy, it shows the text to copy by hand
+async function copy(text,b){const was=b.dataset.was||=b.textContent;try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch{const c=$('#w-code');if(c?.value===text){c.focus();c.select();b.textContent='Press copy on your keyboard'}else b.textContent='Copy the address above'}clearTimeout(+b.dataset.t);b.dataset.t=setTimeout(()=>b.textContent=was,2500)}
+// phones open their own share menu; elsewhere the link is copied
+async function share(l,b){const s=snow(l),link=SITE+url('resort-'+l.id),text=`${l.name}: ${s.h24>0?`${long(s.h24)} of new snow in the last 24 hours`:'no new snow in the last 24 hours'}${s.next72>0?`, ${long(s.next72)} in the next 3 days`:''}`;
+ if(!navigator.share||!matchMedia('(pointer:coarse)').matches)return copy(text+'\n'+link,b);
+ try{await navigator.share({title:l.name+' snow report',text,url:link})}catch(x){if(x.name!=='AbortError')copy(text+'\n'+link,b)}}
 // Best snow near me: a town, how far to drive and a day, all kept in this browser
 let CITIES=[],NEAR=get('near',null),NR={hours:3,date:''};
 const localDay=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')},townName=c=>c[0]+', '+c[1];
@@ -639,11 +658,12 @@ addEventListener('popstate',v=>{old();route(false,v.state?.y)});
 const old=()=>{const h=location.pathname==='/'&&location.hash.slice(1);if(h&&(h==='how'||h==='saved'||h==='next'||h==='season'||h.startsWith('resort-'))){history.replaceState(history.state,'',url(h));scrollTo(0,0)}};
 function paint(h){
  const l=h.startsWith('resort-')&&by(h.slice(7)),t=stateOf(h);
- if(h==='saved')drawSaved();else if(h==='near')drawNear();else if(h==='privacy')drawPrivacy();else if(h==='contact')drawContact();else if(h==='next')drawNext();else if(h in RANK)drawSeason(h);else if(l)drawResort(l);else if(t)drawState(t);else if(h==='states')drawStates();else simple('That page isn\'t here','It may have moved.','','<div class="empty"><a class="btn" href="/#resorts">Browse resorts</a></div>')}
+ if(h==='saved')drawSaved();else if(h==='near')drawNear();else if(h==='privacy')drawPrivacy();else if(h==='contact')drawContact();else if(h==='widget')drawWidget();else if(h==='next')drawNext();else if(h in RANK)drawSeason(h);else if(l)drawResort(l);else if(t)drawState(t);else if(h==='states')drawStates();else simple('That page isn\'t here','It may have moved.','','<div class="empty"><a class="btn" href="/#resorts">Browse resorts</a></div>')}
 
 document.addEventListener('click',v=>{const b=v.target.closest('button,a');if(!b)return;const t=b.dataset,h=b.getAttribute('href');
  if(h?.[0]==='/'&&!v.metaKey&&!v.ctrlKey&&!v.shiftKey&&!v.altKey){v.preventDefault();if(h===location.pathname+location.hash&&h.includes('#'))jump(h.slice(1)+'-top',smooth());else go(h)}
  if(t.save){const i=t.save,on=!saved.includes(i);saved=on?[...saved,i]:saved.filter(x=>x!==i);put('saved',saved);nsaved();$$(`[data-save="${CSS.escape(i)}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);if('text'in x.dataset)x.textContent=on?'Saved':'Save'});if(key()==='saved')drawSaved()}
+ if(t.share)share(by(t.share),b);
  if(t.mode){mode=t.mode;drawMap();v.detail||$(`[data-mode=${mode}]`).focus()}
  if('region'in t){F.region=t.region;F.state='';syncF();v.detail||$(`[data-region="${CSS.escape(t.region)}"]`).focus()}
  if(t.opt){F[t.opt]=!F[t.opt];shown=FEW;drawList();v.detail||$(`[data-opt=${t.opt}]`).focus()}
@@ -710,6 +730,6 @@ async function start(){
  if(!updated||!R.length)$('.hero .bar').insertAdjacentHTML('afterend','<p class="note">The snow didn\'t load. Reload the page to try again.</p>');
  old();route(true);live()}
 // tools/build-pages.mjs runs this same script to write the pages; in a browser it just starts
-if(window.building)window.building({fill:(r,m,w)=>{R=r;MAP=m;take(w)},drawHome,paint,about,url,slug,STATES,by,NAME,SITE});else start();
+if(window.building)window.building({fill:(r,m,w)=>{R=r;MAP=m;take(w)},drawHome,paint,about,url,slug,STATES,by,NAME,SITE,snow,poster,picture,look,PAL,EVERYDAY,hash,inches,dayName,many});else start();
 }</script>
 </body></html>
