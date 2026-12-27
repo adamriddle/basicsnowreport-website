@@ -6,6 +6,7 @@ Served by GitHub Pages. Every push to `main`, and a timer, runs `.github/workflo
 
 - `resorts.json`: 481 ski areas, every one we could find with working lifts, by vertical drop times skiable acres. `tools/build_resorts.py` makes it, from `tools/resort-sources.json` (the 200 biggest) and `tools/more-areas.json` (the rest). An `access` there marks one the public can't ski. To add or drop a small ski area, edit `tools/more-areas.json`, and give a new one its place on the map in `tools/map-positions.json`. `tools/websites.json` holds each area's own website, which its name links to on its page; an area that isn't in it gets a plain name.
 - `map.json`: the US outline.
+- `cities.json`: the towns "Best snow near me" can start from. `tools/build-cities.mjs` makes it from GeoNames, CC BY 4.0.
 - `snow.json`: the snow. `node tools/update-snow.mjs` makes it. It isn't kept in the repository.
 - `favicon.svg`: the icon in the browser tab, in a lighter blue on dark screens. `favicon.ico` is the same picture for browsers that can't use it, so change both.
 - `CNAME` holds the web address. Don't delete it.
@@ -21,8 +22,8 @@ Where the snow comes from:
 - Season totals are NOAA's, corrected outside the Midwest with each area's average winter and the government's mountain snow stations (SNOTEL, public domain, West only). `tools/stations.mjs` does it and `tools/season-mix.json` holds what it needs; `node tools/season-mix.mjs` rebuilds that file once a winter is over, or after ski areas are added. `tools/stations.json` keeps the last station figures in case the service is down.
 - `tools/reported.json` holds season totals typed in by hand. Each is dropped after two weeks.
 - Forecast: the National Weather Service, then Open-Meteo where that has none.
-- Temperature, wind and "snowing now": Open-Meteo (CC BY 4.0). Its free service is for non-commercial sites only: ads or subscriptions need a paid plan.
-- Temperature, wind and snowing now are refreshed in the visitor's browser every 10 minutes, straight from Open-Meteo. The free limit is 10,000 calls a day for each address and each ski area counts as one, so the page asks only about the ones on screen, and about every one where snow is likely (`soon` in `snow.json`) while the map or its count is on screen. The workflow waits about two hours before reading all 481 again for the same reason.
+- Temperature, wind, rain and "snowing now": Open-Meteo (CC BY 4.0). Its free service is for non-commercial sites only: ads or subscriptions need a paid plan.
+- Temperature, wind and snowing now are refreshed in the visitor's browser every 10 minutes, straight from Open-Meteo. The free limit is 10,000 calls a day for each address and each ski area counts as one (about 1.3 in the workflow, which asks for more than 10 kinds of number), so the page asks only about the ones on screen, and about every one where snow is likely (`soon` in `snow.json`) while the map or its count is on screen. The workflow waits about two hours before reading all 481 again for the same reason.
 
 Names, places and elevations of the smaller ski areas, and most of the websites, come from OpenSkiMap and OpenSkiStats, which are built from OpenStreetMap: © OpenStreetMap contributors, under the Open Database License (ODbL) 1.0. `tools/more-areas.json` and `tools/websites.json` are available under that same license.
 
