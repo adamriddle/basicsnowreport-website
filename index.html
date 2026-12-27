@@ -133,6 +133,7 @@ header .sub{width:clamp(190px,16vw,240px)}
 .more{margin-top:44px}
 .big{list-style:none;border-top:1px solid var(--line)}.big a{display:grid;grid-template-columns:clamp(52px,7vw,118px) minmax(0,1.7fr) minmax(0,1fr) auto;gap:6px var(--g);align-items:baseline;padding:12px 0 14px;border-bottom:1px solid var(--line)}.big .no,.big b,.big .amt{font-weight:500;font-size:clamp(24px,3.75vw,56px);line-height:1.04;letter-spacing:-.035em}.big b{overflow-wrap:anywhere}.big .no{color:var(--dim)}.big .amt{white-space:nowrap;text-align:right}.big a:hover b{color:var(--logo)}.big i{grid-column:1/-1;height:10px;border-radius:3px;background:var(--blue);min-width:3px;overflow:hidden}.big s{display:block;height:100%;margin-left:auto;min-width:3px;background:var(--fresh)}.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:500;padding-bottom:14px}.key span::before{content:"";display:inline-block;width:22px;height:10px;border-radius:3px;margin-right:8px;background:var(--blue)}.key .fresh::before{background:var(--fresh)}.big .fresh{background:var(--fresh)}.big .ahead{background:var(--ahead)}
 .big em{font-style:normal}
+.key .ahead::before{background:var(--ahead)}.fresh-list li{position:relative;border-bottom:1px solid var(--line)}.fresh-list a{border:0;margin-right:60px}.fresh-list s{margin:0}@media(min-width:601px){.fresh-list a{grid-template-columns:clamp(52px,7vw,118px) minmax(0,1.7fr) minmax(0,1fr) clamp(100px,13vw,200px)}}.fresh-list .save{top:50%;transform:translateY(-50%);right:-12px}.fresh-list .save svg{fill:none;stroke:var(--ink)}.fresh-list .save[aria-pressed=true] svg{fill:var(--ink)}
 .states{columns:4 210px;column-gap:var(--g)}.states section{break-inside:avoid;padding:0 0 30px;margin:0}.states a{display:block;padding:3px 0;font-weight:500;color:var(--mute)}.states a:hover,.states h2 a{color:var(--ink)}.states h2 a:hover{color:var(--logo)}
 .more-states{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:500}.more-states a{padding:6px 0;color:var(--mute)}.more-states a:hover{color:var(--ink)}.link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .note{background:#f8d749;color:#000;border-radius:8px;padding:14px 16px;font-weight:500;margin-bottom:20px}
@@ -188,12 +189,12 @@ footer p{grid-column:3/-1}@media(max-width:600px){footer>div>*{grid-column:1/-1}
 <div id="v-how" hidden>
  <div class="top"><h1 tabindex="-1">How it works</h1></div>
  <div class="bar" style="margin-top:0"><h2>The snow</h2><dl>
-  <div><dt>New snow and season totals</dt><dd>The resort's own report where we have one. Otherwise <a href="https://www.nohrsc.noaa.gov/snowfall/" style="text-decoration:underline">NOAA's snowfall maps</a>, which are built from measurements and updated twice a day. Each resort's page says which one you're looking at.</dd></div>
+  <div><dt>New snow and season totals</dt><dd>The resort's own report where we have one. Otherwise <a href="https://www.nohrsc.noaa.gov/snowfall/" style="text-decoration:underline">NOAA's snowfall maps</a>, which are built from measurements and updated twice a day. Each resort's page says which one you're looking at, and the hour it was measured through.</dd></div>
   <div><dt>How close it is</dt><dd>NOAA's season totals were typically within a third of what 15 resorts reported in late December 2026. We take the snowiest square around each resort, so neighbors can share a number.</dd></div>
   <div><dt>Alaska</dt><dd>NOAA's maps leave it out, so it uses a weather model until the resort's own number comes in.</dd></div>
-  <div><dt>The forecast</dt><dd>The <a href="https://www.weather.gov/" style="text-decoration:underline">National Weather Service</a>, with <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo</a> for the days and places it doesn't cover. Open-Meteo also gives the temperature, the wind and whether it's snowing now.</dd></div>
+  <div><dt>The forecast</dt><dd>The <a href="https://www.weather.gov/" style="text-decoration:underline">National Weather Service</a>, with <a href="https://open-meteo.com/" style="text-decoration:underline">Open-Meteo</a> for the days and places it doesn't cover. Totals count only the snow still to come at the last update. Open-Meteo also gives the temperature, the wind and whether it's snowing now.</dd></div>
   <div><dt>Before you drive</dt><dd>Check with the resort for open lifts and trails.</dd></div>
-  <div><dt>How often it updates</dt><dd>The temperature, the wind and whether it's snowing refresh every 10 minutes for the mountains on your screen. Snow totals and the forecast are checked about every two hours, and NOAA issues new totals twice a day.</dd></div>
+  <div><dt>How often it updates</dt><dd>The temperature, the wind and whether it's snowing refresh every 10 minutes for the mountains on your screen. Snow totals and the forecast are checked every few hours, and NOAA issues new totals twice a day.</dd></div>
   <div><dt>The last hour</dt><dd>A weather model's estimate, because nobody measures every mountain every hour. "Today" is the last 24 hours, the way resorts report it.</dd></div>
   <div><dt>Last full update</dt><dd id="stamp2"></dd></div></dl></div>
  <div class="bar" style="margin-top:30px"><h2>The ski areas</h2><dl>
@@ -340,10 +341,16 @@ const REGIONS=['Rockies','Sierra & California','Pacific Northwest','Southwest','
 const MODES={now:['Snowing now',s=>s.snowing?Math.max(.1,s.next24):0],h24:['Last 24 hours',s=>s.h24],next72:['Next 3 days',s=>s.next72],d7:['Last 7 days',s=>s.d7],season:['This season',s=>s.season]};
 
 const FEW=7; // the list opens with three rows, 2 + 3 + 2, and each "Show more" adds five full rows
-let R=[],S={},MAP={land:'',lines:''},updated=null,saved=get('saved',[]),F={q:'',state:'',min:'',sort:'new',region:'',now:false,soon:false},NF={region:'',days:7},SF={region:'',state:''},span='h24',shown=FEW,mode='h24',picked='';
+let R=[],S={},MAP={land:'',lines:''},updated=null,measured=null,saved=get('saved',[]),F={q:'',state:'',min:'',sort:'new',region:'',now:false,soon:false},NF={region:'',days:7},SF={region:'',state:''},span='h24',shown=FEW,mode='h24',picked='';
 const snow=l=>S[l.id]||{},by=id=>R.find(l=>l.id===id),sum=(l,n=7)=>(snow(l).days||[]).slice(0,n).reduce((a,d)=>a+d.snow,0),
  // the next day or two are counted from this hour; longer spans are whole days
  week=(l,n=7)=>(n===1?snow(l).next24:n===2?snow(l).next48:null)??sum(l,n);
+// the date and the hour where the mountain is
+const todayAt=l=>snow(l).off==null?new Date().toLocaleDateString('en-CA'):new Date(Date.now()+snow(l).off*1000).toISOString().slice(0,10);
+const hourIs=(t,zone,today)=>{const day=t.toLocaleDateString('en-CA',zone);return t.toLocaleTimeString('en-US',{hour:'numeric',...zone})+' '+(day===today?'today':t.toLocaleDateString('en-US',{weekday:'long',...zone}))};
+// when the snow behind was last measured: by the mountain's clock, or by the reader's when no mountain is given
+const through=l=>!measured?'':!l?hourIs(measured,{},new Date().toLocaleDateString('en-CA')):snow(l).off==null?'':hourIs(new Date(+measured+snow(l).off*1000),{timeZone:'UTC'},todayAt(l));
+const mostOn=(l,b)=>b.date===todayAt(l)?'today':'on '+dayName(b.date,true);
 const dayName=(d,long)=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:long?'long':'short'});
 const heart=l=>`<button class="save" data-save="${e(l.id)}" aria-pressed="${saved.includes(l.id)}" aria-label="Save ${e(l.name)}">${HEART}</button>`;
 // the menu beside "Most new snow": [choice, words under the amount]
@@ -352,7 +359,7 @@ const cap=(l,k='h24')=>{const s=snow(l);return`<span class="cap"><span class="t"
 const flag=l=>snow(l).snowing?'<span class="now">Snowing now</span>':'';
 const card=(l,k)=>`<article class="card is-${k}"><a href="/resorts/${e(l.id)}/">${poster(l,k)}${flag(l)}${cap(l)}</a>${heart(l)}</article>`;
 const best=(l,n=7)=>(snow(l).days||[]).slice(0,n).reduce((a,d)=>!a||d.snow>a.snow?d:a,null);
-const WHO={resort:'Reported by the resort',noaa:'NOAA estimate, from measurements',model:'Weather model estimate'},onDay=d=>{const x=new Date(d+'T12:00');return isNaN(x)?'':x.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+const WHO={resort:'Reported by the resort',noaa:'NOAA estimate, from measurements',model:'Weather model estimate'},source=l=>{const s=snow(l),t=s.src==='noaa'&&through(l);return t?`NOAA estimate, measured through ${t}`:WHO[s.src]||''},onDay=d=>{const x=new Date(d+'T12:00');return isNaN(x)?'':x.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
 let ranked=[]; // every resort by season snowfall, most first
 // the part of a season total that fell in the last 24 hours; none when the total is older than that
 const fresh=s=>s.seasonDate&&updated-Date.parse(s.seasonDate)>48*36e5?0:Math.min(s.h24||0,s.season);
@@ -364,7 +371,7 @@ const RANK={
  next24:['Next 24 hours','Most snow in the next 24 hours','on the way',s=>s.next24,'ahead','What the forecast expects, mostly from the National Weather Service. It changes through the day.']};
 const rankBy=k=>k==='season'?ranked:R.filter(l=>RANK[k][3](snow(l))>=.05).sort((a,b)=>RANK[k][3](snow(b))-RANK[k][3](snow(a))||a.rank-b.rank);
 const bigRow=(l,n,k='season',most=snow(ranked[0]).season)=>{const s=snow(l),x=RANK[k][3](s),own=k==='season'&&s.seasonSrc==='resort';return`<li><a href="/resorts/${e(l.id)}/"><span class="no">${n}</span><b>${e(l.name)}</b><span class="mute">${e(place(l))}${own?`<br><em>Resort's own total, ${onDay(s.seasonDate)}</em>`:''}</span><span class="amt">${inches(x)}</span><i class="${RANK[k][4]}" style="width:${(x/(most||1)*100).toFixed(1)}%">${k==='season'&&fresh(s)>=.5?`<s role="img" aria-label="${long(fresh(s))} of it in the last 24 hours" style="width:${(fresh(s)/s.season*100).toFixed(1)}%"></s>`:''}</i></a></li>`};
-const nextRow=(l,n=7)=>{const b=best(l,n);return`<a href="/resorts/${e(l.id)}/">${poster(l)}<b>${e(l.name)}</b><span class="mute">${e(place(l))}${n===1?'':`<br>${b&&b.snow>0?`Most on ${dayName(b.date,true)}`:'No snow expected'}`}</span><span class="mute"><span class="t" style="color:var(--ink)">${inches(week(l,n))}</span><br>next ${ahead(n)}</span></a>`};
+const nextRow=(l,n=7)=>{const b=best(l,n);return`<a href="/resorts/${e(l.id)}/">${poster(l)}<b>${e(l.name)}</b><span class="mute">${e(place(l))}${n===1?'':`<br>${b&&b.snow>0?`Most ${mostOn(l,b)}`:'No snow expected'}`}</span><span class="mute"><span class="t" style="color:var(--ink)">${inches(week(l,n))}</span><br>next ${ahead(n)}</span></a>`};
 const opt=(list,v,none)=>`<option value="">${none}</option>`+list.map(x=>`<option${x===v?' selected':''}>${e(x)}</option>`).join('');
 const top=(f,n)=>R.filter(l=>S[l.id]&&f(l)>0).sort((a,b)=>f(b)-f(a)||a.rank-b.rank).slice(0,n);
 
@@ -431,7 +438,9 @@ const syncF=()=>{for(const k of['q','state','min','sort'])$('#'+k).value=F[k];sh
 const nsaved=()=>{const n=saved.filter(by).length;$('#nsaved').textContent=n?` (${n})`:''};
 function stamp(){
  const h=updated?(Date.now()-updated)/36e5:0,day=updated?updated.toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
- $('#stamp').textContent=!updated?'':h<12&&isLive()?'Live weather, every 10 minutes':h<1/30?'Updated just now':h<1?`Updated ${Math.floor(h*60)} minutes ago`:h<6?`Updated ${count(Math.floor(h),'hour')} ago`:`From ${day}`;$('#stamp2').textContent=updated?`${day}, your time.`:'The snow data didn\'t load.';
+ // the last hour is live; the longer spans end when the snow was last measured
+ const at=span!=='h1'&&through().replace(/ today$/,''),on=h<12&&isLive();
+ $('#stamp').textContent=!updated?'':at?`Snow through ${at}${on?', live weather':''}`:on?'Live weather, every 10 minutes':h<1/30?'Updated just now':h<1?`Updated ${Math.floor(h*60)} minutes ago`:h<6?`Updated ${count(Math.floor(h),'hour')} ago`:`From ${day}`;$('#stamp2').textContent=updated?`${day}, your time.`:'The snow data didn\'t load.';
  const n=R.filter(l=>snow(l).snowing).length;$('#nowcount').textContent=updated?h<6?`Snowing at ${n} of ${R.length}`:`It was snowing at ${n} of ${R.length}`:''}
 function drawReel(){
  const t=top(l=>snow(l)[span],8),u=t.length?t:top(l=>snow(l).next72,8);$('#reelname').textContent=t.length||!updated?'Most new snow':'No new snow';
@@ -457,18 +466,26 @@ const told=l=>{const s=snow(l),a=[];
  if(s.season!=null)a.push(`It has had ${long(s.season)} since October 1.`);return a},
 story=l=>{const s=snow(l),a=told(l),t=inState(l.state),n=ranked.indexOf(l)+1,b=best(l),w=week(l);
  if(n&&s.season>0)a[a.length-1]=`It has had ${long(s.season)} since October 1, number ${n} of ${num(ranked.length)} in the country${t.length>1?` and number ${t.indexOf(l)+1} of ${t.length} in ${l.state}`:''}.`;
- if(s.days?.length)a.push(w>0?`The forecast has ${long(w)} over the next seven days${b?.snow>0&&w-b.snow>.05?`, the most on ${dayName(b.date,true)}`:''}.`:'No snow is in the forecast for the next seven days.');return a.join(' ')};
-const stateStory=t=>{const r=inState(t),a=[],n=top(l=>l.state===t?snow(l).h24:0,1)[0],w=top(l=>l.state===t?week(l):0,1)[0],f=r[0];
+ if(s.days?.length)a.push(w>0?`The forecast has ${long(w)} over the next seven days${b?.snow>0&&w-b.snow>.05?`, the most ${mostOn(l,b)}`:''}.`:'No snow is in the forecast for the next seven days.');return a.join(' ')};
+// most new snow first; mountains that tie go by what is on the way
+const newest=t=>inState(t).sort((a,b)=>(snow(b).h24??-1)-(snow(a).h24??-1)||(snow(b).next72??-1)-(snow(a).next72??-1)||a.rank-b.rank);
+const stateStory=t=>{const r=inState(t),a=[],n=newest(t).find(l=>snow(l).h24>0),w=top(l=>l.state===t?week(l):0,1)[0],f=r[0];
  if(!updated)return'';
  a.push(n?`${n.name} has the most new snow in ${t}, ${long(snow(n).h24)} in the last 24 hours.`:`No new snow at any ${t} ski area in the last 24 hours.`);
  if(snow(f).season>0&&r.length>1)a.push(`${f.name} leads the season with ${long(snow(f).season)}.`);
  if(w)a.push(`${r.length>1?`The most on the way is ${long(week(w))} at ${w.name}`:`${long(week(w))} ${long(week(w))==='1 inch'?'is':'are'} on the way`} over the next seven days.`);return a.join(' ')};
+// a state's list: the snow behind and the snow ahead together, and a heart to save each mountain
+const NEWKEY='<p class="key"><span class="fresh">Last 24 hours</span><span class="ahead">Next 3 days</span></p>';
+const both=l=>(snow(l).h24||0)+(snow(l).next72||0);
+const newRow=(l,n,most)=>{const s=snow(l),x=both(l);return`<li><a href="/resorts/${e(l.id)}/"><span class="no">${n}</span><b>${e(l.name)}</b><span class="mute">${e(l.town)}${l.access?' (private)':''}<br>${s.next72==null?'No forecast':s.next72>0?`${long(s.next72)} in the next 3 days`:'None in the next 3 days'}</span><span class="amt">${inches(s.h24)}</span><i class="ahead" style="width:${(x/(most||1)*100).toFixed(1)}%">${s.h24>0?`<s style="width:${(s.h24/x*100).toFixed(1)}%"></s>`:''}</i></a>${heart(l)}</li>`};
 function drawState(t){
  const r=inState(t),w=r.filter(l=>snow(l).season>0),most=snow(w[0]||r[0]).season,soon=top(l=>l.state===t?week(l):0,5);
+ const byNew=newest(t),any=byNew.some(l=>snow(l).h24>0),wide=Math.max(...r.map(both)),z=r.find(l=>snow(l).src==='noaa'),at=z&&through(z);
  P.innerHTML=`<div class="top"><h1 tabindex="-1">${e(t)} snow report</h1></div>
- <div class="bar" style="margin-top:0"><h2>${areas(r.length)}</h2><p class="t">${e(stateStory(t))}</p></div>
- <div class="bar" style="margin-top:28px"><h2>Most snow this season</h2><div class="r t"><a class="go" href="/season/">All ${num(R.length)} →</a></div></div>${KEY}<ol class="big">${r.map((l,i)=>bigRow(l,i+1,'season',most)).join('')}</ol>
+ <div class="bar" style="margin-top:0"><h2>${any||!updated?'Most new snow':'No new snow'}</h2><p class="t mute">${at?`Measured through ${at}`:updated&&!z?'Weather model estimates':''}</p></div>${NEWKEY}<ol class="big fresh-list">${byNew.map((l,i)=>newRow(l,i+1,wide)).join('')}</ol>
+ <div class="bar"><h2>${areas(r.length)}</h2><p class="t">${e(stateStory(t))}</p></div>
  ${soon.length?`<div class="bar"><h2>Coming up</h2><div class="r t"><a class="go" href="/forecast/">Full forecast →</a></div></div><div class="jobs">${soon.map(l=>nextRow(l)).join('')}</div>`:''}
+ <div class="bar"><h2>Most snow this season</h2><div class="r t"><a class="go" href="/season/">All ${num(R.length)} →</a></div></div>${KEY}<ol class="big">${r.map((l,i)=>bigRow(l,i+1,'season',most)).join('')}</ol>
  <div class="bar"><h2>Other states</h2><p class="more-states">${STATES().filter(x=>x!==t).map(x=>`<a href="${url('state-'+slug(x))}">${e(x)}</a>`).join('')}</p></div>`}
 const drawStates=()=>P.innerHTML=`<div class="top"><h1 tabindex="-1">Skiing snow report by state</h1></div><div class="bar" style="margin-top:0"><h2>${areas(R.length)}</h2><p class="t">Pick a state for its snow report, or go straight to a mountain.</p></div><div class="states">${STATES().map(t=>`<section><h2><a href="${url('state-'+slug(t))}">${e(t)}</a></h2>${inState(t).sort(ORD.az).map(l=>`<a href="/resorts/${e(l.id)}/">${e(l.name)}</a>`).join('')}</section>`).join('')}</div>`;
 // [title, description] of each page, for the browser tab and for search engines
@@ -490,10 +507,10 @@ function about(k){
 function drawResort(l){
  const s=snow(l),d=s.days||[],m=Math.max(...d.map(x=>x.snow),3),by3=R.filter(x=>x!==l).map(x=>[away(l,x),x]).sort((a,b)=>a[0]-b[0]).slice(0,3);
  P.innerHTML=`<div class="top"><h1 tabindex="-1">${l.site?`<a href="${e(l.site)}" target="_blank" rel="noopener">${e(l.name)}</a>`:e(l.name)}</h1></div>
- <div class="split"><div style="position:relative">${poster(l)}${flag(l)}</div><div class="info"><p class="t">${e(l.town)}, <a class="link" href="${url('state-'+slug(l.state))}">${e(l.state)}</a>${l.access?' (private)':''}<br><span class="mute">${s.temp==null?'No weather reading':`${SKY[s.code]||'Mixed'}, ${deg(s.temp)}<br>Wind ${num(s.wind)} mph, gusts to ${num(s.gust)}`}</span></p><div><p class="mute">New snow, last 24 hours</p><p class="price">${inches(s.h24)}</p><p class="mute" style="margin-top:8px">${WHO[s.src]||''}</p><div class="row" style="margin-top:22px"><button class="btn" data-save="${e(l.id)}" data-text aria-pressed="${saved.includes(l.id)}">${saved.includes(l.id)?'Saved':'Save'}</button><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(l.name+' ski '+l.town+' '+l.state)}">Directions</a><a class="go" href="${url('state-'+slug(l.state))}">All ${e(l.state)} ski areas →</a></div></div></div></div>
+ <div class="split"><div style="position:relative">${poster(l)}${flag(l)}</div><div class="info"><p class="t">${e(l.town)}, <a class="link" href="${url('state-'+slug(l.state))}">${e(l.state)}</a>${l.access?' (private)':''}<br><span class="mute">${s.temp==null?'No weather reading':`${SKY[s.code]||'Mixed'}, ${deg(s.temp)}<br>Wind ${num(s.wind)} mph, gusts to ${num(s.gust)}`}</span></p><div><p class="mute">New snow, last 24 hours</p><p class="price">${inches(s.h24)}</p><p class="mute" style="margin-top:8px">${source(l)}</p><div class="row" style="margin-top:22px"><button class="btn" data-save="${e(l.id)}" data-text aria-pressed="${saved.includes(l.id)}">${saved.includes(l.id)?'Saved':'Save'}</button><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(l.name+' ski '+l.town+' '+l.state)}">Directions</a><a class="go" href="${url('state-'+slug(l.state))}">All ${e(l.state)} ski areas →</a></div></div></div></div>
  <div class="bar"><h2>At a glance</h2><p class="t">${e(story(l))}</p></div><div class="facts"><div><b>${inches(s.h72)}</b><span class="mute">last 3 days</span></div><div><b>${inches(s.d7)}</b><span class="mute">last 7 days</span></div><div><b>${inches(s.next72)}</b><span class="mute">next 3 days</span></div><div><b>${inches(s.season)}</b><span class="mute">this season${ranked.includes(l)?`, number ${ranked.indexOf(l)+1}`:''}</span></div></div>
- ${said(s.said)}<div class="bar"><h2>The next seven days</h2><p class="t mute">${d.length?`${long(week(l))} in all`:'No forecast'}</p></div>
- <div class="week">${d.map(x=>`<div><div class="col" style="--w:${(x.snow/m*62).toFixed(1)}%"><b>${inches(x.snow)}</b><i style="height:${(x.snow/m*76).toFixed(1)}%"></i></div><span>${x.date===new Date().toLocaleDateString('en-CA')?'Today':dayName(x.date)}</span><span class="mute sky">${SKY[x.code]||'Mixed'}</span><span class="mute temps">${deg(x.hi)} / ${deg(x.lo)}</span></div>`).join('')}</div>
+ ${said(s.said)}<div class="bar"><h2>The next seven days</h2><p class="t mute">${d.length?`${long(week(l))} still to come`:'No forecast'}</p></div>
+ <div class="week">${d.map(x=>`<div><div class="col" style="--w:${(x.snow/m*62).toFixed(1)}%"><b>${inches(x.snow)}</b><i style="height:${(x.snow/m*76).toFixed(1)}%"></i></div><span>${x.date===todayAt(l)?'Today':dayName(x.date)}</span><span class="mute sky">${SKY[x.code]||'Mixed'}</span><span class="mute temps">${deg(x.hi)} / ${deg(x.lo)}</span></div>`).join('')}</div>
  <div class="bar"><h2>The mountain</h2>${rows([['Who can ski',e(l.access)],['Size',l.acres||l.rank<=200?`Number ${num(l.rank)} of ${num(R.length)}`:''],['Summit',num(l.summit)+' ft'],['Vertical drop',num(l.vert)+' ft'],['Skiable terrain',l.acres?'About '+num(l.acres)+' acres':''],['Second opinion',`<a style="text-decoration:underline" href="https://forecast.weather.gov/MapClick.php?lat=${+l.lat}&amp;lon=${+l.lon}">National Weather Service forecast</a>`]])}</div>
  <div class="bar"><h2>Nearby</h2><p class="t mute">${count(Math.round(by3[0]?.[0]||0),'mile')} to the closest</p></div><div class="grid three" style="margin-top:0">${mix(by3.map(x=>x[1]))}</div>`}
 function drawNext(){
@@ -508,7 +525,7 @@ function drawSeason(k){
  P.innerHTML=`<div class="top"><h1 tabindex="-1">${title}</h1></div>${w?`<a class="offer" href="/resorts/${e(w.id)}/"><b>${e(w.name)}</b><span class="t">${long(most)} ${after} →</span></a>`:''}
  <nav class="words" aria-label="Rank by" style="margin-top:20px">${Object.keys(RANK).map(x=>`<a data-by="${x}" href="${url(x)}"${x===k?' aria-current="page"':''}>${RANK[x][0]}</a>`).join('')}</nav>
  <div class="tools" style="grid-template-columns:1fr 1fr;margin:20px 0 14px"><label class="f">Region<select id="sf-region">${opt(REGIONS,SF.region,'All regions')}</select></label><label class="f" style="grid-column:auto">State<select id="sf-state">${opt([...new Set(R.map(l=>l.state))].sort(),SF.state,'All states')}</select></label></div>
- <p class="mute" style="margin-bottom:28px">${note}</p>
+ <p class="mute" style="margin-bottom:28px">${note}${k==='h24'&&through()&&!window.building?` These run through ${through()}, your time.`:''}</p>
  ${k==='season'?KEY:''}${r.length?`<ol class="big">${r.map(([l,n])=>bigRow(l,n,k,most)).join('')}</ol>`:''}${!updated||!R.length?'<div class="empty" style="padding-top:20px"><h3>The snow didn\'t load</h3><p>Reload the page to try again.</p></div>':!r.length&&!rest?'<div class="empty" style="padding-top:20px"><h3>No resorts match</h3><p>Try another region or state.</p></div>':rest?`<p class="mute" style="margin-top:28px">${r.length?rest===1?'The other resort has':`The other ${num(rest)} resorts have`:`${count(rest,'resort')} here, and ${rest===1?'it has':'they have'}`} no ${k==='h24'?'new snow':'snow in the forecast'}.</p>`:''}`;
  const kind=k;for(const k of['region','state'])$('#sf-'+k).addEventListener('change',v=>{SF[k]=v.target.value;if(v.target.value)SF[k==='region'?'state':'region']='';drawSeason(kind);$('#sf-'+k).focus()})}
 const simple=(h,sub,items,none)=>P.innerHTML=`<div class="top"><h1 tabindex="-1">${h}</h1></div><div class="bar" style="margin-top:0"><p class="t mute">${sub}</p></div><div class="grid" style="margin-top:0">${items.length?mix(items):none}</div>`;
@@ -585,7 +602,7 @@ document.addEventListener('click',v=>{const b=v.target.closest('button,a');if(!b
  if('clear'in t){F={q:'',state:'',min:'',sort:F.sort,region:'',now:false,soon:false};syncF()}
  if(b.id==='more'){const n=shown;shown+=12;drawList();$('#list').children[n]?.querySelector('a').focus({preventScroll:true})}});
 for(const k of['q','state','min','sort'])$('#'+k).addEventListener('input',v=>{F[k]=v.target.value;if(k==='state'&&F.state)F.region='';shown=FEW;drawList()});
-$('#span').addEventListener('change',v=>{span=v.target.value;drawReel();$('#street').scrollLeft=0;$('#span').focus()});
+$('#span').addEventListener('change',v=>{span=v.target.value;drawReel();stamp();$('#street').scrollLeft=0;$('#span').focus()});
 const walk=n=>$('#street').scrollBy({left:n*Math.max(240,$('#street').clientWidth*.6),behavior:smooth()});$('#prev').onclick=()=>walk(-1);$('#next').onclick=()=>walk(1);
 $('#street').addEventListener('keydown',v=>{const n={ArrowLeft:-1,ArrowRight:1}[v.key];if(n){v.preventDefault();walk(n)}});
 
@@ -630,7 +647,10 @@ async function refresh(){
   try{const was=+updated;take(await load('/snow.json'));right();
    if(+updated!==was){const x=$('#street').scrollLeft;drawHome();$('#street').scrollLeft=x;if(!P.hidden&&idle()&&key()!=='contact')paint(key())}}catch{}}
  live()}
-const take=w=>{LOOK=null;S=w.resorts;updated=new Date(w.updated);ranked=R.filter(l=>snow(l).season!=null).sort((a,b)=>snow(b).season-snow(a).season||a.rank-b.rank)};
+const take=w=>{LOOK=null;S=w.resorts;measured=w.measured?new Date(w.measured):null;
+ // a day that has ended where the mountain is no longer counts as ahead
+ for(const s of Object.values(S))if(s.off!=null&&s.days){const d=new Date(Date.now()+s.off*1000).toISOString().slice(0,10);s.days=s.days.filter(x=>x.date>=d)}
+ updated=new Date(w.updated);ranked=R.filter(l=>snow(l).season!=null).sort((a,b)=>snow(b).season-snow(a).season||a.rank-b.rank)};
 setInterval(()=>{stamp();refresh()},6e4);document.addEventListener('visibilitychange',refresh);
 async function start(){
  $$('[data-name]').forEach(x=>x.textContent=NAME);
