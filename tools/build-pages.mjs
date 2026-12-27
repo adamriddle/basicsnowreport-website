@@ -32,7 +32,7 @@ site.fill(resorts, json('map.json'), snow);
 
 rmSync(OUT, {recursive: true, force: true});
 mkdirSync(OUT);
-for (const f of ['404.html', 'googlea51bb0e2e1fb970e.html', 'CNAME', 'share.png', 'favicon.svg', 'favicon.ico', 'resorts.json', 'map.json', 'snow.json', 'fonts']) cpSync(f, `${OUT}/${f}`, {recursive: true});
+for (const f of ['404.html', 'googlea51bb0e2e1fb970e.html', 'CNAME', 'share.png', 'favicon.svg', 'favicon.ico', 'resorts.json', 'map.json', 'snow.json', 'cities.json', 'fonts']) cpSync(f, `${OUT}/${f}`, {recursive: true});
 const tag = t => createHash('sha1').update(t).digest('hex').slice(0, 8);
 put('site.css', style[1]);
 put('site.js', script[1]);
@@ -85,7 +85,7 @@ function write(k, extra) {
   }
   put(site.url(k).slice(1) + 'index.html', html);
 }
-const listed = ['season', 'h24', 'next24', 'next', 'states', 'how', 'contact', 'privacy'];
+const listed = ['near', 'season', 'h24', 'next24', 'next', 'states', 'how', 'contact', 'privacy'];
 for (const k of listed) write(k);
 write('saved', '\n<meta name="robots" content="noindex">');
 for (const t of site.STATES()) {

@@ -14,7 +14,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function ask(list){
  const u=new URL('https://api.open-meteo.com/v1/forecast');
  u.search=new URLSearchParams({latitude:list.map(r=>r.lat).join(),longitude:list.map(r=>r.lon).join(),elevation:list.map(mid).join(),
-  current:'temperature_2m,snowfall,weather_code,wind_speed_10m,wind_gusts_10m',hourly:'snowfall',daily:'snowfall_sum,temperature_2m_max,temperature_2m_min,weather_code',
+  current:'temperature_2m,snowfall,weather_code,wind_speed_10m,wind_gusts_10m',hourly:'snowfall,rain,showers,temperature_2m,wind_gusts_10m',daily:'temperature_2m_max,temperature_2m_min,weather_code',
   past_days:'7',forecast_days:'7',timezone:'auto',timeformat:'unixtime',temperature_unit:'fahrenheit',wind_speed_unit:'mph'});
  return tries(u)}
 async function tries(u){for(let n=1;;n++){
@@ -84,12 +84,16 @@ for(let i=0;i<resorts.length;i+=40){
   // whether the model that says if it's snowing now expects any until well after the next run
   const soon=h.time.some((t,n)=>t>now-3600&&t<=now+4*3600&&h.snowfall[n]>0);
   const w=govt[r.id];if(w)h.time.forEach((t,n)=>{if(t>now&&w.has(t))h.snowfall[n]=w.get(t)});
+  // rain in inches still to come between two times. The model can call it rain far below freezing, so those hours don't count
+  const wet=(a,b)=>Math.round(h.time.reduce((s,x,m)=>x>Math.max(a,now)&&x<=b&&h.temperature_2m[m]>=32?s+(h.rain[m]||0)+(h.showers[m]||0):s,0)/25.4*100)/100;
+  // the strongest gust while the lifts run, 8 AM to 4 PM
+  const blow=t=>{const g=h.time.flatMap((x,m)=>x>Math.max(t+8*3600,now)&&x<=t+16*3600&&h.wind_gusts_10m[m]!=null?[h.wind_gusts_10m[m]]:[]);return g.length?Math.round(Math.max(...g)):null};
   const day=t=>new Date((t+off)*1000).toISOString().slice(0,10),today=day(now);
   out[r.id]={temp:round(c.temperature_2m),code:c.weather_code,snowing:c.snowfall>0,...(soon&&{soon}),wind:round(c.wind_speed_10m),gust:round(c.wind_gusts_10m),
    h1:sum(-1,0),...behind(r,sum),next24:sum(0,24),next48:sum(0,48),next72:sum(0,72),nws:!!w,...(said[r.id]&&{said:said[r.id]}),
    // today counts only the hours still ahead, so that the days add up to what is yet to fall
-   off,days:d.time.map((t,n)=>({date:day(t),snow:inch(h.time.reduce((s,x,m)=>x>Math.max(t,now)&&x<=t+86400?s+(h.snowfall[m]||0):s,0)),hi:round(d.temperature_2m_max[n]),lo:round(d.temperature_2m_min[n]),code:d.weather_code[n]})).filter(x=>x.date>=today)}});
- await wait(1500);
+   off,days:d.time.map((t,n)=>({date:day(t),snow:inch(h.time.reduce((s,x,m)=>x>Math.max(t,now)&&x<=t+86400?s+(h.snowfall[m]||0):s,0)),hi:round(d.temperature_2m_max[n]),lo:round(d.temperature_2m_min[n]),code:d.weather_code[n],gust:blow(t),...(wet(t,t+86400)>=.05&&{rain:wet(t,t+86400)})})).filter(x=>x.date>=today)}});
+ await wait(5000); // Open-Meteo allows 600 calls a minute, and all 481 count as about 625
 }
 writeFileSync(at('snow.json'),JSON.stringify({updated:new Date().toISOString(),measured:maps.time,resorts:out}));
 console.log('National Weather Service at',Object.values(govt).filter(Boolean).length,'resorts, resort reports from',Object.keys(said).length);
