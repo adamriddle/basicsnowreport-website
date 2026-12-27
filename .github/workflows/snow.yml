@@ -1,12 +1,29 @@
 name: Update the snow and the site
 on:
   push: {branches: [main]}
-  schedule: [{cron: '17 */2 * * *'}]
+  # GitHub starts only some scheduled runs, so this asks often; `due` lets one through about every two hours
+  schedule: [{cron: '7,27,47 * * * *'}]
   workflow_dispatch:
 permissions: {contents: write, pages: write, id-token: write}
 concurrency: snow
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    outputs: {go: '${{ steps.age.outputs.go }}'}
+    steps:
+      # a push or a run started by hand always goes ahead, and so does one that can't tell how old the live snow is
+      - id: age
+        run: |
+          go=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            made=$(curl -fsSL --max-time 30 https://www.basicsnowreport.com/snow.json | jq -r .updated) || made=
+            at=$(date -d "${made:-1970-01-01}" +%s) || at=0
+            if [ $(( $(date +%s) - at )) -lt 6000 ]; then go=false; fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
   snow:
+    needs: due
+    if: needs.due.outputs.go == 'true'
     runs-on: ubuntu-latest
     environment: {name: github-pages, url: '${{ steps.first.outputs.page_url || steps.second.outputs.page_url }}'}
     steps:
