@@ -1,12 +1,13 @@
 name: Update the snow and the site
 on:
   push: {branches: [main]}
-  # GitHub starts only some scheduled runs, so this asks often; `due` lets one through about every two hours
+  # Each update has next.yml start the one after it, about two hours later. GitHub starts few scheduled runs, so the schedule is only there
+  # to get things going again if that chain ever breaks, and `due` stops it while the snow is fresh
   schedule: [{cron: '7,27,47 * * * *'}]
   workflow_dispatch:
     inputs:
       post: {description: 'The daily Facebook and Instagram post: auto follows the usual rules, now posts at any hour, test posts the week ahead on top of what is up, check asks Meta without posting', type: choice, options: [auto, check, now, test], default: auto}
-permissions: {contents: write, pages: write, id-token: write}
+permissions: {contents: write, pages: write, id-token: write, actions: write}
 concurrency: snow
 jobs:
   due:
@@ -29,6 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     environment: {name: github-pages, url: '${{ steps.first.outputs.page_url || steps.second.outputs.page_url }}'}
     steps:
+      # first, so an update that fails still has a next one
+      - run: gh workflow run next.yml --repo "$GITHUB_REPOSITORY" --ref main
+        continue-on-error: true
+        env: {GH_TOKEN: '${{ github.token }}'}
       - uses: actions/checkout@v7
       # if a weather service is down, the site goes live with the snow it already shows
       - run: node tools/update-snow.mjs || curl -fsSL https://www.basicsnowreport.com/snow.json -o snow.json
