@@ -4,6 +4,8 @@ on:
   # GitHub starts only some scheduled runs, so this asks often; `due` lets one through about every two hours
   schedule: [{cron: '7,27,47 * * * *'}]
   workflow_dispatch:
+    inputs:
+      post: {description: 'The daily Facebook and Instagram post: auto follows the usual rules, now posts at any hour, check asks Meta without posting', type: choice, options: [auto, check, now], default: auto}
 permissions: {contents: write, pages: write, id-token: write}
 concurrency: snow
 jobs:
@@ -40,6 +42,10 @@ jobs:
       # without them the site goes live with its plain pictures
       - name: Draw the pictures that show when someone sends a link
         run: node tools/live-pictures.mjs || rm -f share/live-*.png
+      - name: Draw the daily post for Facebook and Instagram
+        id: post
+        continue-on-error: true
+        run: node tools/daily-post.mjs draw
       - name: Write a page for every ski area, state and ranking
         run: node tools/build-pages.mjs
       - uses: actions/upload-pages-artifact@v5
@@ -60,3 +66,8 @@ jobs:
           curl -fsSL https://www.basicsnowreport.com/sitemap.xml | grep -o '<loc>[^<]*' | cut -c6- | jq -Rn --rawfile key indexnow.txt \
             '{host: "www.basicsnowreport.com", key: $key, keyLocation: "https://www.basicsnowreport.com/indexnow.txt", urlList: [inputs]}' |
             curl -fsS -w '%{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' --data-binary @- https://api.indexnow.org/indexnow
+      # Off unless the repository variable DAILY_POSTS is on. It comes last, so a post that fails never holds up the site
+      - name: Post it, once a day
+        if: steps.post.outcome == 'success' && (vars.DAILY_POSTS == 'on' || (github.event_name == 'workflow_dispatch' && inputs.post != 'auto'))
+        run: node tools/daily-post.mjs ${{ inputs.post || 'auto' }}
+        env: {META_TOKEN: '${{ secrets.META_TOKEN }}'}
