@@ -37,6 +37,9 @@ jobs:
           git config user.email "snow-bot@users.noreply.github.com"
           git add tools/*.json
           git diff --cached --quiet || (git commit -m "Save the season so far" && git pull --rebase && git push)
+      # without them the site goes live with its plain pictures
+      - name: Draw the pictures that show when someone sends a link
+        run: node tools/live-pictures.mjs || rm -f share/live-*.png
       - name: Write a page for every ski area, state and ranking
         run: node tools/build-pages.mjs
       - uses: actions/upload-pages-artifact@v5
@@ -50,3 +53,10 @@ jobs:
       - id: second
         if: steps.first.outcome == 'failure'
         uses: actions/deploy-pages@v5
+      # after a change to the site, not every snow update: Bing, DuckDuckGo and others then read the pages again
+      - if: github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          curl -fsSL https://www.basicsnowreport.com/sitemap.xml | grep -o '<loc>[^<]*' | cut -c6- | jq -Rn --rawfile key indexnow.txt \
+            '{host: "www.basicsnowreport.com", key: $key, keyLocation: "https://www.basicsnowreport.com/indexnow.txt", urlList: [inputs]}' |
+            curl -fsS -w '%{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' --data-binary @- https://api.indexnow.org/indexnow

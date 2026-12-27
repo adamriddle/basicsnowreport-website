@@ -730,6 +730,6 @@ async function start(){
  if(!updated||!R.length)$('.hero .bar').insertAdjacentHTML('afterend','<p class="note">The snow didn\'t load. Reload the page to try again.</p>');
  old();route(true);live()}
 // tools/build-pages.mjs runs this same script to write the pages; in a browser it just starts
-if(window.building)window.building({fill:(r,m,w)=>{R=r;MAP=m;take(w)},drawHome,paint,about,url,slug,STATES,by,NAME,SITE,snow,poster,picture,look,PAL,EVERYDAY,hash,inches,dayName,many});else start();
+if(window.building)window.building({fill:(r,m,w)=>{R=r;MAP=m;take(w)},drawHome,paint,about,url,slug,STATES,by,NAME,SITE,snow,poster,picture,look,PAL,EVERYDAY,hash,inches,dayName,many,updated:()=>updated});else start();
 }</script>
 </body></html>
