@@ -1,0 +1,19 @@
+name: Start the next snow update
+# GitHub skips most scheduled runs, so every snow update starts this one, which starts the next update when the wait is over.
+# The wait is the timer of the environment "next-update" (repository settings, Environments), so no machine sits idle.
+on: {workflow_dispatch: }
+permissions: {actions: write}
+# a newer update starts the wait again
+concurrency: {group: next, cancel-in-progress: true}
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    environment: next-update
+    steps:
+      # without the timer this would go round nonstop and use up the free weather limit, so snow under 80 minutes old ends it
+      - run: |
+          made=$(curl -fsSL --max-time 30 https://www.basicsnowreport.com/snow.json | jq -r .updated) || made=
+          at=$(date -d "${made:-1970-01-01}" +%s) || at=0
+          if [ $(( $(date +%s) - at )) -lt 4800 ]; then echo "The snow is still fresh, so the next-update timer is missing or too short"; exit 1; fi
+          gh workflow run snow.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env: {GH_TOKEN: '${{ github.token }}'}
