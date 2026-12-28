@@ -72,7 +72,10 @@ document.body.textContent = 'JPEG' + c.toDataURL('image/jpeg', .9).split(',')[1]
   mkdirSync('share', {recursive: true});
   writeFileSync(picture, Buffer.from(jpeg[1], 'base64'));
   const at = where => `${site.SITE}${link}?utm_source=${where}&utm_medium=social`;
-  writeFileSync('post.json', JSON.stringify({id, updated, picture: `${site.SITE}/${picture}`, facebook: `${words} ${at('fb-page')}\n\nDaily snow numbers are on Instagram too: @basicsnowreport ❄`, instagram: `${words} basicsnowreport.com${link.slice(0, -1)}\n\nFollow for daily snow numbers ❄\n\n${tags}`}, null, 1));
+  // tags the ski areas on their bars. The places are parts of the picture's width and height, and match the canvas above
+  const names = JSON.parse(readFileSync('tools/instagram.json', 'utf8')), seen = new Set();
+  const tagged = ten.flatMap(([l], i) => !names[l.id] || seen.has(names[l.id]) ? [] : (seen.add(names[l.id]), {username: names[l.id], x: .3, y: +((455 + i * 81) / 1350).toFixed(3)}));
+  writeFileSync('post.json', JSON.stringify({id, updated, picture: `${site.SITE}/${picture}`, facebook: `${words} ${at('fb-page')}\n\nDaily snow numbers are on Instagram too: @basicsnowreport ❄`, instagram: `${words} basicsnowreport.com${link.slice(0, -1)}\n\nFollow for daily snow numbers ❄\n\n${tags}`, tagged}, null, 1));
   console.log(`${id}: ${picture}\n${words}`);
 }
 
@@ -111,8 +114,13 @@ async function publish() {
   });
   await place('Instagram', async () => {
     if (!['check', 'test'].includes(mode) && await today(`${insta.id}/media?fields=timestamp&limit=10`, 'timestamp')) return 'already has a post today';
-    const {id} = await ask(`${insta.id}/media`, token, {image_url: post.picture, caption: post.instagram});
-    for (let i = 0, s; (s = (await ask(`${id}?fields=status_code`, token)).status_code) !== 'FINISHED'; i++) { if (s === 'ERROR' || i > 11) throw Error(`the picture is ${s}`); await sleep(5) }
+    const ready = async tags => {
+      const {id} = await ask(`${insta.id}/media`, token, {image_url: post.picture, caption: post.instagram, ...(tags?.length && {user_tags: tags})});
+      for (let i = 0, s; (s = (await ask(`${id}?fields=status_code`, token)).status_code) !== 'FINISHED'; i++) { if (s === 'ERROR' || i > 11) throw Error(`the picture is ${s}`); await sleep(5) }
+      return id;
+    };
+    // a ski area can rename its account or refuse tags, and the post matters more than its tags
+    const id = await ready(post.tagged).catch(e => { if (!post.tagged?.length) throw e; console.log(`Instagram: without tags, because ${e.message}`); return ready() });
     return mode === 'check' ? 'accepted, not published' : `posted ${(await ask(`${insta.id}/media_publish`, token, {creation_id: id})).id}`;
   });
   if (failed.length) throw Error(`Not posted: ${failed.join(', ')}`);
