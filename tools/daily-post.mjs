@@ -72,7 +72,7 @@ document.body.textContent = 'JPEG' + c.toDataURL('image/jpeg', .9).split(',')[1]
   mkdirSync('share', {recursive: true});
   writeFileSync(picture, Buffer.from(jpeg[1], 'base64'));
   const at = where => `${site.SITE}${link}?utm_source=${where}&utm_medium=social`;
-  writeFileSync('post.json', JSON.stringify({id, updated, picture: `${site.SITE}/${picture}`, facebook: `${words} ${at('fb-page')}`, instagram: `${words} basicsnowreport.com${link.slice(0, -1)}\n\n${tags}`}, null, 1));
+  writeFileSync('post.json', JSON.stringify({id, updated, picture: `${site.SITE}/${picture}`, facebook: `${words} ${at('fb-page')}\n\nDaily snow numbers are on Instagram too: @basicsnowreport ❄`, instagram: `${words} basicsnowreport.com${link.slice(0, -1)}\n\nFollow for daily snow numbers ❄\n\n${tags}`}, null, 1));
   console.log(`${id}: ${picture}\n${words}`);
 }
 
