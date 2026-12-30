@@ -57,7 +57,9 @@ jobs:
         id: alerts
         continue-on-error: true
         run: node tools/alerts.mjs draw
-        env: {ANY_HOUR: '${{ inputs.alerts == 'now' && 'yes' || '' }}', BREVO_KEY: '${{ secrets.BREVO_KEY }}'}
+        env:
+          ANY_HOUR: ${{ inputs.alerts == 'now' && 'yes' || '' }}
+          BREVO_KEY: ${{ secrets.BREVO_KEY }}
       - name: Write a page for every ski area, state and ranking
         run: node tools/build-pages.mjs
       - uses: actions/upload-pages-artifact@v5
