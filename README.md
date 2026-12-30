@@ -10,7 +10,7 @@ Served by GitHub Pages. Every push to `main`, and a timer, runs `.github/workflo
 - `map.json`: the US outline.
 - `cities.json`: the towns "Best snow near me" can start from. `tools/build-cities.mjs` makes it from GeoNames, CC BY 4.0.
 - `snow.json`: the snow. `node tools/update-snow.mjs` makes it. It isn't kept in the repository.
-- `favicon.svg`: the icon in the browser tab, in a lighter blue on dark screens. `favicon.ico` is the same picture for browsers that can't use it, so change both.
+- `favicon.svg`: the icon in the browser tab, in a lighter blue on dark screens. `favicon.png` is the same picture at the size Google asks for in its search results, and `favicon.ico` is for browsers that can't use the first, so change all three.
 - `CNAME` holds the web address. Don't delete it.
 - `indexnow.txt` is the key that lets the workflow tell Bing and other search engines, through IndexNow, that pages changed. It is meant to be public.
 - `googlea51bb0e2e1fb970e.html` proves to Google Search Console that the site is Adam's. Don't delete it either.
