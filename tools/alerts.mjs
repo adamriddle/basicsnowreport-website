@@ -73,14 +73,14 @@ export const confirm = (names, to = '{{ doubleoptin }}') => shell('Confirm your 
 <tr><td class="pad" style="padding:30px 32px 40px;${FONT}"><p style="margin:0 0 22px;font-size:24px;line-height:30px;letter-spacing:-.4px">${names ? `Confirm your email and we'll write when ${ENOUGH} inches or more are on the way to ${esc(names)}.` : `Confirm your email and we'll write when ${ENOUGH} inches or more are on the way to your mountains.`}</p>${button('Yes, send me snow alerts', to)}</td></tr>`,
   "If you didn't ask for this, ignore it and you won't hear from us again.");
 
-const LIST = 3, API = 'https://api.brevo.com/v3', PLAN = `${process.env.RUNNER_TEMP || tmpdir()}/alerts-plan.json`;
+const LIST = 3, TAG = 'snow-alert', API = 'https://api.brevo.com/v3', PLAN = `${process.env.RUNNER_TEMP || tmpdir()}/alerts-plan.json`;
 const A_DAY = 250; // Brevo's free plan sends 300 emails a day, and the confirmations and Adam's own emails come out of that too
 const APART = 3, KEEP = 30; // days
 const daysFrom = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 async function brevo(path, method = 'GET', body) {
   const r = await fetch(API + path, {method, headers: {'api-key': process.env.BREVO_KEY, accept: 'application/json', ...(body && {'content-type': 'application/json'})}, body: body && JSON.stringify(body), signal: AbortSignal.timeout(30000)});
   // Brevo's own words can hold an address, so only its code is shown
-  if (!r.ok) throw Error(`Brevo said no to ${method} ${path.split(/[/?]/)[1]}: ${r.status} ${(await r.json().catch(() => ({}))).code || ''}`);
+  if (!r.ok) throw Error(`Brevo said no to ${method} ${path.split(/[/?]/).slice(1, 3).filter(x => /^[a-z]+$/i.test(x)).join('/')}: ${r.status} ${(await r.json().catch(() => ({}))).code || ''}`);
   return r.status === 204 ? null : r.json();
 }
 
@@ -103,6 +103,26 @@ export function choose(people, now = new Date()) {
   return plan.slice(0, Math.max(0, A_DAY - sent));
 }
 
+// Brevo blocks every email to someone who unsubscribes, also the one that confirms a new sign-up. So whoever left through an alert is taken off
+// the list and then unblocked: nothing goes out to them any more, but they can sign up again. Everyone else on Brevo's blocked list, like
+// someone who left another of the site's emails, stays blocked
+async function blocked() {
+  const gone = new Map();
+  for (let n = 0, all = 1; n < all; n += 100) { const r = await brevo(`/smtp/blockedContacts?limit=100&offset=${n}`); all = r.count || 0; for (const c of r.contacts || []) gone.set(c.email.toLowerCase(), c.reason?.code) }
+  return gone;
+}
+async function letBack(gone, people) {
+  let off = 0, back = 0;
+  for (const p of people) if (gone.has(p.email.toLowerCase())) { await brevo(`/contacts/lists/${LIST}/contacts/remove`, 'POST', {ids: [p.id]}); off++ }
+  for (const [email, why] of gone) {
+    if (why !== 'unsubscribedViaEmail') continue;
+    const {events = []} = await brevo(`/smtp/statistics/events?event=unsubscribed&days=30&limit=100&email=${encodeURIComponent(email)}`) || {};
+    if (!events.length || !events.every(e => String(e.tag || '').includes(TAG))) continue;
+    await brevo(`/smtp/blockedContacts/${encodeURIComponent(email)}`, 'DELETE'); back++;
+  }
+  if (off || back) console.log(`${off} taken off the list, ${back} can sign up again`);
+}
+
 async function draw() {
   // each run puts the whole site up again, so pictures in emails people haven't opened yet are fetched back from the live one
   let kept = {}; const now = new Date().toISOString().slice(0, 10);
@@ -117,7 +137,9 @@ async function draw() {
     if (Date.now() - Date.parse(snow.updated) > 6 * 36e5) return console.log('The snow is too old for alerts');
     const people = [];
     for (let n = 0, all = 1; n < all; n += 500) { const r = await brevo(`/contacts/lists/${LIST}/contacts?limit=500&offset=${n}`); all = r.count; people.push(...r.contacts) }
-    const plan = choose(people);
+    // taken off here too, since the list was read before
+    const gone = await blocked().catch(e => (console.log(e.message), new Map())), plan = choose(people.filter(p => !gone.has(p.email.toLowerCase())));
+    try { await letBack(gone, people) } catch (e) { console.log(e.message) }
     for (const id of new Set(plan.map(p => p.about))) { const l = resorts.find(x => x.id === id), name = pictureOf(l); if (!kept[name]) await graphic(l, `${process.cwd()}/share/${name}`); kept[name] = now }
     writeFileSync(PLAN, JSON.stringify({picture: Object.fromEntries([...new Set(plan.map(p => p.about))].map(id => [id, pictureOf(resorts.find(x => x.id === id))])), plan}));
     console.log(`${people.length} on the list, ${plan.length} to email`);
@@ -132,7 +154,7 @@ async function send() {
     try {
       await mark(p.after);
       const m = email(of(p.about), p.list.map(of), () => `${site.SITE}/share/${picture[p.about]}`);
-      try { await brevo('/smtp/email', 'POST', {sender: {name: site.NAME, email: 'adam@basicsnowreport.com'}, to: [{email: p.email}], subject: m.subject, htmlContent: m.html, textContent: m.text, tags: ['snow-alert']}); sent++ }
+      try { await brevo('/smtp/email', 'POST', {sender: {name: site.NAME, email: 'adam@basicsnowreport.com'}, to: [{email: p.email}], subject: m.subject, htmlContent: m.html, textContent: m.text, tags: [TAG]}); sent++ }
       catch (e) { if (/: 4/.test(e.message)) await mark(p.before); throw e }
     } catch (e) { failed++; console.log(e.message) }
   }
