@@ -21,6 +21,8 @@ Visits are counted with Google Analytics, in the "Basic Snow Report" property of
 
 The form on `/contact/` goes to Adam's inbox through Web3Forms, free up to 250 messages a month. `MAIL` in `index.html` is its access key: it is meant to be public, and the email address behind it is only in Web3Forms.
 
+Snow alerts by email: the box on each ski area's page signs people up through a form at Brevo, whose address is `ALERTS` in `index.html`. Brevo keeps the addresses, in its list "Snow alerts", and emails a link to confirm; its template "Confirm snow alerts" is a copy of `confirm()` in `tools/alerts.mjs`. Every update runs `tools/alerts.mjs`, which emails people when 6 inches or more are forecast within 3 days at one of their mountains, from 6 AM to 8 PM there and once a day at most. It needs the repository secret `BREVO_KEY`, which expires on December 30, 2027. This repository and its logs are public, so never print or save an address in either. An empty `ALERTS` takes the box off the site, and removing the secret stops the emails.
+
 Where the snow comes from:
 
 - New snow and season totals: the resorts' own reports through SnoCountry, once a paid key is saved as the repository secret `SNOCOUNTRY_KEY`. Without it, NOAA's snowfall maps, and a weather model for Alaska.

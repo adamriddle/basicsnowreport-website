@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       post: {description: 'The daily Facebook and Instagram post: auto follows the usual rules, now posts at any hour, test posts the week ahead on top of what is up, check asks Meta without posting', type: choice, options: [auto, check, now, test], default: auto}
+      alerts: {description: 'Snow alert emails: auto keeps to daytime at the mountain, now sends the ones that are due at any hour', type: choice, options: [auto, now], default: auto}
 permissions: {contents: write, pages: write, id-token: write, actions: write}
 concurrency: snow
 jobs:
@@ -51,6 +52,14 @@ jobs:
         id: post
         continue-on-error: true
         run: node tools/daily-post.mjs draw ${{ inputs.post == 'test' && 'next' || '' }}
+      # who gets a snow alert, and the pictures in it. The site goes live with or without them
+      - name: Draw the snow alerts
+        id: alerts
+        continue-on-error: true
+        run: node tools/alerts.mjs draw
+        env:
+          ANY_HOUR: ${{ inputs.alerts == 'now' && 'yes' || '' }}
+          BREVO_KEY: ${{ secrets.BREVO_KEY }}
       - name: Write a page for every ski area, state and ranking
         run: node tools/build-pages.mjs
       - uses: actions/upload-pages-artifact@v5
@@ -76,3 +85,7 @@ jobs:
         if: steps.post.outcome == 'success' && (vars.DAILY_POSTS == 'on' || (github.event_name == 'workflow_dispatch' && inputs.post != 'auto'))
         run: node tools/daily-post.mjs ${{ inputs.post || 'auto' }}
         env: {META_TOKEN: '${{ secrets.META_TOKEN }}'}
+      - name: Send the snow alerts
+        if: always() && steps.alerts.outcome == 'success' && (steps.first.outcome == 'success' || steps.second.outcome == 'success')
+        run: node tools/alerts.mjs send
+        env: {BREVO_KEY: '${{ secrets.BREVO_KEY }}'}
