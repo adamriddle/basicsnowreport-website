@@ -22,7 +22,7 @@ async function draw() {
   const {site, resorts} = loadSite(), updated = +new Date(site.updated());
   const when = (t, o) => new Date(t).toLocaleDateString('en-US', {timeZone: 'America/Denver', ...o}), date = when(updated, {month: 'short', day: 'numeric'});
   const week = l => (site.snow(l).days || []).slice(0, 7).reduce((n, d) => n + (d.snow || 0), 0);
-  const top = amount => resorts.filter(l => !l.access).map(l => [l, amount(l) || 0]).filter(x => x[1] >= 1).sort((a, b) => b[1] - a[1] || a[0].rank - b[0].rank).slice(0, 10);
+  const top = amount => resorts.filter(l => !l.access && !l.closed).map(l => [l, amount(l) || 0]).filter(x => x[1] >= 1).sort((a, b) => b[1] - a[1] || a[0].rank - b[0].rank).slice(0, 10);
   // [the picture's two lines, the note under the bars, ground, words, bars, words on bars, state on bars, the ten, least inches at the top, two ways to say it, link, hashtags]
   const subjects = {
     h24: [['Fresh snow,', 'last 24 hours.'], `Inches in 24 hours, ${date}. Mostly NOAA estimates.`, '#ff4fa8', '#111', '#fff', '#111', '#7a5068', top(l => site.snow(l).h24), 4,

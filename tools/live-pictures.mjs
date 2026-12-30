@@ -13,7 +13,7 @@ const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // a time zone in the middle, so the date is right for most of the country
 const date = new Date(site.updated()).toLocaleDateString('en-US', {timeZone: 'America/Denver', month: 'short', day: 'numeric'});
 const week = l => (site.snow(l).days || []).slice(0, 7).reduce((n, d) => n + (d.snow || 0), 0);
-const top = (list, amount) => list.map(l => [l, amount(l)]).filter(x => x[1] >= .5).sort((a, b) => b[1] - a[1] || a[0].rank - b[0].rank).slice(0, 5);
+const top = (list, amount) => list.filter(l => !l.closed).map(l => [l, amount(l)]).filter(x => x[1] >= .5).sort((a, b) => b[1] - a[1] || a[0].rank - b[0].rank).slice(0, 5);
 
 // name: [heading, line under the bars, ground, words, bars, the five snowiest]
 const jobs = {

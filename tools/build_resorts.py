@@ -1,5 +1,5 @@
-"""Builds resorts.json: every US ski area that is open to the public and running lifts.
-The 200 biggest by size (vertical feet x skiable acres) come from resort-sources.json, which holds one record
+"""Builds resorts.json: every US ski area that is running lifts, and the ones in CLOSED, whose lifts are shut for the winter.
+The 201 biggest by size (vertical feet x skiable acres) come from resort-sources.json, which holds one record
 per ski area with every published coordinate matched to it. The rest are in more-areas.json, ready to use.
 websites.json holds each ski area's own website, where one is known.
 Run it with: python3 tools/build_resorts.py tools/resort-sources.json tools/map-positions.json resorts.json"""
@@ -216,13 +216,17 @@ Tahoe Donner:Truckee
 Mohawk Mountain:Cornwall
 Chestnut Mountain Resort:Galena
 Song Mountain:Tully
-Suicide Six:Woodstock'''.split('\n'):
+Suicide Six:Woodstock
+Maverick Mountain:Polaris'''.split('\n'):
     k,v=l.rsplit(':',1);T[k]=v
 NAME={'Silverton Mountain':'Silverton Mountain','Big Mountain Resort':'Whitefish Mountain Resort','Big Sky Resort':'Big Sky','Heavenly Mountain Resort':'Heavenly','Mammoth Mountain Ski Area':'Mammoth Mountain','Winter Park Resort':'Winter Park','Copper Mountain Resort':'Copper Mountain','Alta Ski Area':'Alta','Deer Valley Resort':'Deer Valley','Grand Targhee Resort':'Grand Targhee','Discovery Ski Area':'Discovery','Crested Butte Mountain Resort':'Crested Butte','Killington Resort':'Killington','Northstar California':'Northstar','Alyeska Resort':'Alyeska','Arapahoe Basin Ski Area':'Arapahoe Basin','Brundage Mountain Resort':'Brundage Mountain','Mt. Spokane Ski and Snowboard Park':'Mt. Spokane','Lost Trail - Powder Mtn':'Lost Trail Powder Mountain','Solitude Mountain Resort':'Solitude','Tamarack Resort':'Tamarack',"Smugglers' Notch Resort":"Smugglers' Notch",'Wolf Creek Ski Area':'Wolf Creek','Sugar Bowl Resort':'Sugar Bowl','Pebble Creek Ski Area':'Pebble Creek','Ski China Peak':'China Peak','Mt. Rose - Ski Tahoe':'Mt. Rose','The Summit at Snoqualmie':'Summit at Snoqualmie','Stevens Pass Resort':'Stevens Pass','Brighton Resort':'Brighton','Soldier Mountain Ski Area':'Soldier Mountain','Okemo Mountain Resort':'Okemo','Sunrise Park Resort':'Sunrise Park','Blacktail Mountain Ski Area':'Blacktail Mountain','Sunlight Mountain Resort':'Sunlight Mountain','Angel Fire Resort':'Angel Fire','Stowe Mountain Resort':'Stowe','Pajarito Mountain Ski Area':'Pajarito Mountain','Brian Head Resort':'Brian Head','Anthony Lakes Mountain Resort':'Anthony Lakes','Whiteface Mountain Resort':'Whiteface','Eaglecrest Ski Area':'Eaglecrest','Eldora Mountain Resort':'Eldora','Hoodoo Ski Area':'Hoodoo','Kelly Canyon Ski Area':'Kelly Canyon','Mt. Abram Ski Resort':'Mt. Abram','Snow King Resort':'Snow King','Lookout Pass Ski Area':'Lookout Pass','Pomerelle Mountain Resort':'Pomerelle','Terry Peak Ski Area':'Terry Peak','Cooper':'Ski Cooper','White Pine Ski Area':'White Pine','Ski Granby Ranch':'Granby Ranch','Snowshoe Mountain Resort':'Snowshoe','Teton Pass Ski Resort':'Teton Pass','Hunt Hollow Ski Club':'Hunt Hollow','Shawnee Peak':'Pleasant Mountain','Ragged Mountain Resort':'Ragged Mountain','Boyne Highlands':'The Highlands','Cranmore Mountain Resort':'Cranmore','Sipapu Ski Resort':'Sipapu','Boyne Mountain Resort':'Boyne Mountain','Boreal Mountain Resort':'Boreal','Elk Mountain Ski Resort':'Elk Mountain','Labrador Mt.':'Labrador Mountain','Mountain Creek Resort':'Mountain Creek','Granite Peak Ski Area':'Granite Peak','Big Snow Resort - Indianhead Mountain':'Snowriver','Bousquet Ski Area':'Bousquet','Sugar Mountain Resort':'Sugar Mountain','Nordic Valley Resort':'Nordic Valley','Camelback Mountain Resort':'Camelback','Devils Head':"Devil's Head",'Wintergreen Resort':'Wintergreen','Whitetail Resort':'Whitetail','Wachusett Mountain Ski Area':'Wachusett Mountain','Nubs Nob Ski Area':"Nub's Nob",'Giants Ridge Resort':'Giants Ridge','Timberline Four Seasons':'Timberline Mountain','Shawnee Mountain Ski Area':'Shawnee Mountain','Canaan Valley Resort':'Canaan Valley','Beech Mountain Resort':'Beech Mountain','Snowy Range Ski & Recreation Area':'Snowy Range','Chestnut Mountain Resort':'Chestnut Mountain','Suicide Six':'Saskadena Six','Magic Mountain Ski Area':'Magic Mountain','Taos Ski Valley':'Taos'}
 # coordinates that the matched lists got wrong or that point at an office in town
 LL={'Bear Mountain':(34.227,-116.861),'Mt. Bachelor':(43.985,-121.688),'Mt. Baker':(48.857,-121.665),'Sandia Peak':(35.208,-106.414)}
 FIX={'Silverton Mountain':dict(a=1819),'Powder Mountain':dict(a=5000),'Big Sky Resort':dict(a=5850),'Deer Valley Resort':dict(a=4500)}
 UNSURE={'Kissing Bridge','Hunt Hollow Ski Club'} # published acreage looks like property size, so it isn't shown
+# name: (the label beside its name on the site, a sentence for its own page). Take one out once its lifts run again
+CLOSED={'Maverick Mountain':('Chairlift closed','The only chairlift was destroyed by a wildfire in August 2026, so it isn\'t running this winter. A new one is planned. Check with the ski area about skiing uphill.')}
+BIG=201
 REG={'Rockies':['Colorado','Utah','Wyoming','Montana','Idaho'],'Sierra & California':['California','Nevada'],'Pacific Northwest':['Washington','Oregon'],'Alaska':['Alaska'],'Southwest':['Arizona','New Mexico'],'Midwest':['Michigan','Wisconsin','Minnesota','Illinois','South Dakota','Iowa','Ohio','Indiana','Missouri','North Dakota'],'New England':['Vermont','New Hampshire','Maine','Massachusetts','Connecticut','Rhode Island'],'New York & Mid-Atlantic':['New York','Pennsylvania','New Jersey','Maryland'],'South':['Virginia','West Virginia','North Carolina','Tennessee','Alabama']}
 region={s:r for r,l in REG.items() for s in l}
 def slug(n):
@@ -246,7 +250,7 @@ add('Buttermilk','Aspen','Colorado',39.2005,-106.8637,9900,2030,454)
 add('Saddleback','Rangeley','Maine',44.9465,-70.5276,4120,2000,600)
 add('Homewood','Homewood','California',39.0817,-120.1713,7881,1658,1260)
 add('Loup Loup','Twisp','Washington',48.3947,-119.9120,5280,1240,550)
-O.sort(key=lambda x:-x['k']);print(len(O),'candidates; dropped:',[o['name'] for o in O[200:]]);O=O[:200]
+O.sort(key=lambda x:-x['k']);print(len(O),'candidates; dropped:',[o['name'] for o in O[BIG:]]);O=O[:BIG]
 # The rest, biggest first. Many publish no acreage: those are ordered by their vertical drop and a typical acreage for it.
 MORE=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'more-areas.json')))
 MORE.sort(key=lambda x:-x['vert']*(x['acres'] or x['vert']*.15));O+=[dict(x,k=0) for x in MORE]
@@ -254,10 +258,11 @@ SITES=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'we
 ids=set()
 for i,o in enumerate(O):
     s=slug(o['name'])
-    if s in ids or sum(slug(x['name'])==s for x in (O if i>=200 else O[:200]))>1:s=slug(o['name']+' '+o['state'])
+    if s in ids or sum(slug(x['name'])==s for x in (O if i>=BIG else O[:BIG]))>1:s=slug(o['name']+' '+o['state'])
     assert s not in ids;ids.add(s);del o['k'];o.update(id=s,rank=i+1,region=region[o['state']])
     if s in PROJ:o['x'],o['y']=PROJ[s]
     else:print('no map position:',s)
     if s in SITES:o['site']=SITES[s]
+    if o['name'] in CLOSED:o['closed'],o['why']=CLOSED[o['name']]
 print('website without a ski area:',set(SITES)-ids)
 json.dump(O,open(sys.argv[-1],'w'),indent=0,ensure_ascii=False)
