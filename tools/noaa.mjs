@@ -20,7 +20,7 @@ function lzw(s){
   const e=c<t.length?t[c]:Buffer.concat([prev,prev.subarray(0,1)]);out.push(e);if(prev)t.push(Buffer.concat([prev,e.subarray(0,1)]));prev=e;if(t.length>=(1<<bits)-1&&bits<12)bits++}
  return Buffer.concat(out)}
 // A small hill takes its own square only: it would borrow the snow of the high peaks beside its town.
-const small=r=>r.rank>200&&r.vert<1000;
+const small=r=>r.rank>201&&r.vert<1000;
 export const pick=(g,r)=>{const x=Math.floor((r.lon-g.west)/g.step),y=Math.floor((g.north-r.lat)/g.step);if(x<1||y<1||x>g.w-2||y>g.h-2)return null;let m=0;const n=small(r)?0:1;for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)m=Math.max(m,g.v(x+i,y+j));return m};
 export async function noaa(resorts){
  const now=new Date(),t=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours()>=12?12:0));
