@@ -78,7 +78,7 @@ function write(k, extra) {
 }
 const listed = ['near', 'widget', 'season', 'h24', 'next24', 'next', 'states', 'how', 'contact', 'privacy'];
 for (const k of listed) write(k);
-write('saved', '\n<meta name="robots" content="noindex">');
+for (const k of ['saved', 'alerts']) write(k, '\n<meta name="robots" content="noindex">');
 for (const t of site.STATES()) {
   const k = 'state-' + site.slug(t);
   write(k, facts({'@context': 'https://schema.org', ...crumbs([['Ski areas by state', 'states'], [t, k]])}));

@@ -225,7 +225,7 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('bsr-'+k))??d}catch
 const NAME='Basic Snow Report'; // the site's name, shown in the header and footer
 // every page has an address of its own. tools/build-pages.mjs writes a file for each one, so search engines can read it
 const SITE='https://www.basicsnowreport.com',slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const PAGES={home:'/',map:'/#map',resorts:'/#resorts',season:'/season/',h24:'/last-24-hours/',next24:'/next-24-hours/',next:'/forecast/',states:'/states/',how:'/how-it-works/',contact:'/contact/',privacy:'/privacy/',saved:'/saved/',near:'/near-me/',widget:'/widget/'};
+const PAGES={home:'/',map:'/#map',resorts:'/#resorts',season:'/season/',h24:'/last-24-hours/',next24:'/next-24-hours/',next:'/forecast/',states:'/states/',how:'/how-it-works/',contact:'/contact/',privacy:'/privacy/',saved:'/saved/',near:'/near-me/',widget:'/widget/',alerts:'/alerts/'};
 const url=k=>PAGES[k]||k.replace(/^(resort|state)-(.*)$/,'/$1s/$2/');
 const key=(p=location.pathname,h=location.hash)=>{if(p==='/'||p==='/index.html')return h.slice(1)||'home';const x=p.replace(/(index\.html|\/)$/,'')+'/',m=x.match(/^\/(resort|state)s\/([^/]+)\/$/);return m?m[1]+'-'+m[2]:Object.keys(PAGES).find(k=>PAGES[k]===x)||'none'};
 const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
@@ -519,7 +519,7 @@ function about(k){
   contact:[`Contact and Feedback${end}`,'Send a question, an idea or something that needs fixing to Basic Snow Report, or ask about advertising.'],
   widget:[`Free Snow Report Widget for Your Website${end}`,`Put a free snow report for any of ${n} US ski areas on your own website: new snow, the season total and the 7-day forecast, kept up to date for you.`],
   privacy:[`Privacy${end}`,'What Basic Snow Report counts about visits, and what it never sees.'],
-  saved:[`Your Mountains${end}`,'The ski areas you saved.'],none:[`Page not found${end}`,'']}[k]||[`Ski Resort Snow Report for ${n} US Mountains${end}`,`A free skiing snow report for ${n} US ski resorts and hills. See where it's snowing now, new snow, season totals and the 7-day forecast for every mountain.`]}
+  alerts:[`Snow Alerts${end}`,'Your snow alert emails are on.'],saved:[`Your Mountains${end}`,'The ski areas you saved.'],none:[`Page not found${end}`,'']}[k]||[`Ski Resort Snow Report for ${n} US Mountains${end}`,`A free skiing snow report for ${n} US ski resorts and hills. See where it's snowing now, new snow, season totals and the 7-day forecast for every mountain.`]}
 
 function drawResort(l){
  const s=snow(l),d=s.days||[],m=Math.max(...d.map(x=>x.snow),3),by3=R.filter(x=>x!==l).map(x=>[away(l,x),x]).sort((a,b)=>a[0]-b[0]).slice(0,3);
@@ -605,8 +605,9 @@ const simple=(h,sub,items,none)=>P.innerHTML=`<div class="top"><h1 tabindex="-1"
 const drawSaved=()=>simple('Your mountains','Most new snow first. Kept in this browser.',R.filter(l=>saved.includes(l.id)).sort(ORD.new),'<div class="empty"><h3>Nothing saved yet</h3><p>Tap the heart on any resort to keep it here.</p><a class="btn" href="/#resorts">Browse resorts</a></div>');
 const PRIVATE=[
  ['What we count','How many people visit, which pages they look at, the city or region they are in, what kind of device they use, and the site or search that sent them here.'],
- ['What we never see','Your exact location or who you are, unless you tell us in a message.'],
+ ['What we never see','Your exact location or who you are, unless you tell us in a message or sign up for snow alerts.'],
  ['When you write to us','Your name, email address and message reach our inbox through <a style="text-decoration:underline" href="https://web3forms.com/privacy">Web3Forms</a>, which can keep a copy for up to three years. We only use them to read your message and reply.'],
+ ['Snow alerts by email','If you sign up, your email address and the mountains you pick are kept by <a style="text-decoration:underline" href="https://www.brevo.com/legal/privacypolicy/">Brevo</a>, which sends the emails for us. We only use them for the alerts, and you can unsubscribe from any of them.'],
  ['Who does the counting','<a style="text-decoration:underline" href="https://policies.google.com/technologies/partner-sites">Google Analytics</a>. It keeps a cookie in your browser so that it can tell a new visit from a return one. We have turned off its advertising features. In Europe and the UK it runs without the cookie.'],
  ['How to opt out','Block cookies for this site, or add <a style="text-decoration:underline" href="https://tools.google.com/dlpage/gaoptout">Google\'s opt-out</a> to your browser. Everything here still works.'],
  ['Live weather','Your browser gets the temperature and wind straight from <a style="text-decoration:underline" href="https://open-meteo.com/en/terms">Open-Meteo</a>, which sees your internet address, as any website does.'],
@@ -614,12 +615,27 @@ const PRIVATE=[
  ['Saved mountains','They stay in your browser and are never sent to us.']];
 const drawPrivacy=()=>P.innerHTML=`<div class="top"><h1 tabindex="-1">Privacy</h1></div><div class="bar" style="margin-top:0"><h2>Your visit</h2>${rows(PRIVATE)}</div>`;
 
-// Snow alerts by email. ALERTS is the address of the sign-up form at Brevo, which keeps the list and sends the email that asks people to
-// confirm. The box stays off the site while it is empty. tools/alerts.mjs makes the emails
-const ALERTS='';
-const alertBox=(l,near)=>l.closed||l.access?'':`<section class="alerts" id="alerts"><div><h2>Know when it's dumping at ${e(l.name)}</h2></div><form data-alerts="${e(l.id)}" novalidate><p class="t">Get an email when 6 inches or more are on the way. It's free, and one a day at most.</p>
- ${near.some(x=>!x.closed&&!x.access)?`<fieldset><legend>Add mountains nearby</legend><div class="also">${near.filter(x=>!x.closed&&!x.access).map(x=>`<button type="button" data-also="${e(x.id)}" aria-pressed="false">${e(x.name)}</button>`).join('')}</div></fieldset>`:''}
- <div class="send"><label class="f">Your email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" required></label><button class="btn">Get alerts</button></div><p class="err" role="alert"></p></form></section>`;
+// Snow alerts by email. ALERTS is the public address of the sign-up form at Brevo, which keeps the list and sends the email that asks people
+// to confirm. The box stays off the site while it is empty. tools/alerts.mjs makes and sends the alerts. The browser remembers which mountains
+// someone asked about, because signing up again replaces their list
+const ALERTS='https://33722952.sibforms.com/v2/serve/MUIFAGK8dnlUMNsaTUA0ECsrvDFn-HNrtvFSNxEyKGpfJFXb-5zVmVm5Ig9O4OyiH0xPVyWIxJmNvuRZjBnvIORG539tFviYG-Lqfj3-b8O3_X4-605AU6TyjxdPX9S1N77g0Y3JS1jhs0jmWWWE7xm_eepFPN08_bW2nL4J0IoV2CzNX61xEpm3uT4dO4QjrWY5yh1IA6O3SImI8g==',MOST=8; // Brevo takes 200 letters of mountains
+const alertable=l=>l&&!l.closed&&!l.access;
+const alertBox=(l,near)=>{if(!alertable(l))return'';const mine=get('alerts',[]).map(by).filter(x=>alertable(x)&&x!==l),also=[...mine,...near.filter(x=>alertable(x)&&!mine.includes(x))];
+ return`<section class="alerts" id="alerts"><div><h2>Know when it's dumping at ${e(l.name)}</h2></div><form data-alerts="${e(l.id)}" novalidate><p class="t">Get an email when 6 inches or more are on the way. It's free, and one a day at most.</p>
+ ${also.length?`<fieldset><legend>${mine.length?'Your other mountains, and some nearby':'Add mountains nearby'}</legend><div class="also">${also.map(x=>`<button type="button" data-also="${e(x.id)}" aria-pressed="${mine.includes(x)}">${e(x.name)}</button>`).join('')}</div></fieldset>`:''}
+ <div class="send"><label class="f">Your email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" required></label><button class="btn">Get alerts</button></div><p class="err" role="alert"></p></form></section>`};
+document.addEventListener('submit',async v=>{const f=v.target;if(!f.dataset.alerts)return;v.preventDefault();const b=f.querySelector('.btn'),err=t=>f.querySelector('.err').textContent=t;if(b.disabled)return;
+ f.email.value=f.email.value.trim();if(!f.email.checkValidity()){f.email.setAttribute('aria-invalid','true');err('Please add an email address like name@example.com.');return f.email.focus()}
+ const ids=[f.dataset.alerts,...[...f.querySelectorAll('[data-also][aria-pressed=true]')].map(x=>x.dataset.also)];
+ if(ids.length>MOST||ids.join().length>200)return err('That\'s a lot of mountains. Please take one or two off.');
+ b.disabled=true;b.textContent='Sending';err('');
+ try{const d=new FormData();for(const[k,x]of[['EMAIL',f.email.value],['MOUNTAINS',ids.join()],['email_address_check',''],['locale','en']])d.set(k,x);
+  const r=await fetch(ALERTS+'?isAjax=1',{method:'POST',body:d,signal:AbortSignal.timeout(2e4)});if(!r.ok||!(await r.json()).success)throw Error('Brevo '+r.status);
+  put('alerts',ids);f.innerHTML='<div tabindex="-1"><p class="t">Check your email.</p><p style="margin-top:8px">We sent you a link. Click it and your alerts are on. If it isn\'t there in a few minutes, look in your spam folder.</p></div>';f.firstChild.focus()}
+ catch{b.disabled=false;b.textContent='Get alerts';err("That didn't work. Please check the address and try again.")}});
+document.addEventListener('input',v=>{const f=v.target.form;if(f?.dataset.alerts){v.target.removeAttribute('aria-invalid');f.querySelector('.err').textContent=''}});
+// where the link in the confirmation email leads
+const drawAlerts=()=>{const mine=get('alerts',[]).map(by).filter(Boolean);P.innerHTML=`<div class="top"><h1 tabindex="-1">You're in</h1></div><div class="bar" style="margin-top:0"><h2>Your snow alerts are on</h2><div><p class="t">We'll email you when 6 inches or more are on the way${mine.length?` to ${e(new Intl.ListFormat('en-US').format(mine.map(x=>x.name)))}`:''}. That's one email a day at most.</p><p class="mute" style="margin:12px 0 22px">Want different mountains? Sign up again on any mountain's page. Every email has a link to unsubscribe.</p><a class="btn" href="/forecast/">See where it's going to snow</a></div></div>`};
 // The contact form. Web3Forms passes each message on to the inbox that MAIL was made for. MAIL isn't a secret, and it doesn't show the address
 const MAIL='222a55ef-d678-4386-b50b-31c7f30ff734',ABOUT=['A question','Feedback about the site','Something that needs fixing','Advertising','Press','Something else'];
 function drawContact(){
@@ -671,12 +687,13 @@ addEventListener('popstate',v=>{old();route(false,v.state?.y)});
 const old=()=>{const h=location.pathname==='/'&&location.hash.slice(1);if(h&&(h==='how'||h==='saved'||h==='next'||h==='season'||h.startsWith('resort-'))){history.replaceState(history.state,'',url(h));scrollTo(0,0)}};
 function paint(h){
  const l=h.startsWith('resort-')&&by(h.slice(7)),t=stateOf(h);
- if(h==='saved')drawSaved();else if(h==='near')drawNear();else if(h==='privacy')drawPrivacy();else if(h==='contact')drawContact();else if(h==='widget')drawWidget();else if(h==='next')drawNext();else if(h in RANK)drawSeason(h);else if(l)drawResort(l);else if(t)drawState(t);else if(h==='states')drawStates();else simple('That page isn\'t here','It may have moved.','','<div class="empty"><a class="btn" href="/#resorts">Browse resorts</a></div>')}
+ if(h==='saved')drawSaved();else if(h==='near')drawNear();else if(h==='privacy')drawPrivacy();else if(h==='contact')drawContact();else if(h==='widget')drawWidget();else if(h==='alerts')drawAlerts();else if(h==='next')drawNext();else if(h in RANK)drawSeason(h);else if(l)drawResort(l);else if(t)drawState(t);else if(h==='states')drawStates();else simple('That page isn\'t here','It may have moved.','','<div class="empty"><a class="btn" href="/#resorts">Browse resorts</a></div>')}
 
 document.addEventListener('click',v=>{const b=v.target.closest('button,a');if(!b)return;const t=b.dataset,h=b.getAttribute('href');
  if(h?.[0]==='/'&&!v.metaKey&&!v.ctrlKey&&!v.shiftKey&&!v.altKey){v.preventDefault();if(h===location.pathname+location.hash&&h.includes('#'))jump(h.slice(1)+'-top',smooth());else go(h)}
  if(t.save){const i=t.save,on=!saved.includes(i);saved=on?[...saved,i]:saved.filter(x=>x!==i);put('saved',saved);nsaved();$$(`[data-save="${CSS.escape(i)}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);if('text'in x.dataset)x.textContent=on?'Saved':'Save'});if(key()==='saved')drawSaved()}
  if(t.share)share(by(t.share),b);
+ if(t.also){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');b.form.querySelector('.err').textContent=''}
  if(t.mode){mode=t.mode;drawMap();v.detail||$(`[data-mode=${mode}]`).focus()}
  if('region'in t){F.region=t.region;F.state='';syncF();v.detail||$(`[data-region="${CSS.escape(t.region)}"]`).focus()}
  if(t.opt){F[t.opt]=!F[t.opt];shown=FEW;drawList();v.detail||$(`[data-opt=${t.opt}]`).focus()}
