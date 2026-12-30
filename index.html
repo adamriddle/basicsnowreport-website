@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Ski Resort Snow Report for 482 US Mountains | Basic Snow Report</title>
-<meta name="claude:search" content="A snow report website for 482 US ski areas. Visitors see where it is snowing on a map, browse resorts by region, state and new snow, see every resort ranked by season snowfall, read a seven-day snow forecast for each mountain and save their favorites. Swiss-style design: white page, hairline rules, very large grotesque type and flat, brightly coloured pictures drawn from each mountain's name, such as a loon for Loon Mountain. Like OnTheSnow, or a ski conditions tracker.">
+<title>Ski Resort Snow Report for 483 US Mountains | Basic Snow Report</title>
+<meta name="claude:search" content="A snow report website for 483 US ski areas. Visitors see where it is snowing on a map, browse resorts by region, state and new snow, see every resort ranked by season snowfall, read a seven-day snow forecast for each mountain and save their favorites. Swiss-style design: white page, hairline rules, very large grotesque type and flat, brightly coloured pictures drawn from each mountain's name, such as a loon for Loon Mountain. Like OnTheSnow, or a ski conditions tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="See where the snow is coming down at 482 ski areas, from the biggest resorts in the US to the smallest hills.">
+<meta name="description" content="See where the snow is coming down at 483 ski areas, from the biggest resorts in the US to the smallest hills.">
 <link rel="canonical" href="https://www.basicsnowreport.com/">
 <meta property="og:title" content="Basic Snow Report">
-<meta property="og:description" content="See where the snow is coming down at 482 US ski areas.">
+<meta property="og:description" content="See where the snow is coming down at 483 US ski areas.">
 <meta property="og:url" content="https://www.basicsnowreport.com/">
 <meta property="og:image" content="https://www.basicsnowreport.com/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -182,7 +182,7 @@ footer p{grid-column:3/-1}@media(max-width:600px){footer>div>*{grid-column:1/-1}
   <p class="say">Planning a trip? Go where it's going to snow.</p>
   <div class="jobs" id="homenext"></div>
  </section>
- <section><div class="bar"><h2>A snow report for every mountain</h2><p class="t">Basic Snow Report is a free ski resort snow report for <span id="total">482</span> US ski areas, from Big Sky to town hills with one rope tow. Check the mountain snow report for the <a class="link" href="/last-24-hours/">last 24 hours</a>, compare <a class="link" href="/season/">ski resort snow totals</a> for the season, or find the skiing snow report for <a class="link" href="/states/">your state</a>.</p></div></section>
+ <section><div class="bar"><h2>A snow report for every mountain</h2><p class="t">Basic Snow Report is a free ski resort snow report for <span id="total">483</span> US ski areas, from Big Sky to town hills with one rope tow. Check the mountain snow report for the <a class="link" href="/last-24-hours/">last 24 hours</a>, compare <a class="link" href="/season/">ski resort snow totals</a> for the season, or find the skiing snow report for <a class="link" href="/states/">your state</a>.</p></div></section>
  <section><div class="bar"><h2>Reading the report</h2><div class="r t"><a class="go" href="/how-it-works/">How it works →</a></div></div>
   <ol class="owners">
   <li style="background:#d0beff"><h3 class="t">New snow</h3><p class="t">What has fallen on the mountain in the last 24 hours.</p><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M20 150L120 40l44 48 34-34 86 96z" fill="#3f3dee"/><path d="M120 40l44 48-24 10-20-14-26 16-14-14z" fill="#fff"/><g fill="#fff"><circle cx="40" cy="30" r="8"/><circle cx="210" cy="20" r="8"/><circle cx="260" cy="60" r="8"/><circle cx="76" cy="62" r="5"/><circle cx="168" cy="38" r="5"/></g></svg></li>
@@ -204,10 +204,10 @@ footer p{grid-column:3/-1}@media(max-width:600px){footer>div>*{grid-column:1/-1}
   <div><dt>The last hour</dt><dd>A weather model's estimate, because nobody measures every mountain every hour. "Today" is the last 24 hours, the way resorts report it.</dd></div>
   <div><dt>Last full update</dt><dd id="stamp2"></dd></div></dl></div>
  <div class="bar" style="margin-top:30px"><h2>The ski areas</h2><dl>
-  <div><dt>Which ones are here</dt><dd>Every US ski area we could find with working lifts, from Big Sky to town hills with one rope tow. Private clubs, schools and military hills are marked private. Maverick Mountain in Montana is here too, marked closed, because a wildfire destroyed its chairlift. Indoor slopes, tubing hills and summer-only skiing aren't included.</dd></div>
+  <div><dt>Which ones are here</dt><dd>Every US ski area we could find with working lifts, from Big Sky to town hills with one rope tow. Private clubs, schools and military hills are marked private. Maverick Mountain in Montana and Eagle Point in Utah are here too, marked closed, because wildfires damaged their lifts. Indoor slopes, tubing hills and summer-only skiing aren't included.</dd></div>
   <div><dt>Size</dt><dd>Vertical drop multiplied by skiable acres. Number 1 is the biggest, not the best. Many small hills don't publish their acres, so they have no number.</dd></div>
   <div><dt>Resort facts</dt><dd>Gathered from public lists and <a href="https://openskimap.org/" style="text-decoration:underline">OpenSkiMap</a>, so acres and elevations are approximate and some may have changed. Map data © <a href="https://www.openstreetmap.org/copyright" style="text-decoration:underline">OpenStreetMap</a> contributors.</dd></div>
-  <div><dt>Left out this winter</dt><dd>Eagle Point in Utah, which was damaged by wildfire, and others whose lifts aren't running, such as Hickory in New York and Hesperus in Colorado.</dd></div></dl></div>
+  <div><dt>Left out this winter</dt><dd>Others whose lifts aren't running, such as Hickory in New York and Hesperus in Colorado.</dd></div></dl></div>
 </div>
 <div id="v-page" hidden></div>
 </main>
@@ -482,9 +482,9 @@ story=l=>{const s=snow(l),a=told(l),t=inState(l.state),n=ranked.indexOf(l)+1,b=b
 const newest=t=>inState(t).sort((a,b)=>(snow(b).h24??-1)-(snow(a).h24??-1)||(snow(b).next72??-1)-(snow(a).next72??-1)||a.rank-b.rank);
 const stateStory=t=>{const r=inState(t),a=[],n=newest(t).find(l=>snow(l).h24>0),w=top(l=>l.state===t?week(l):0,1)[0],f=r[0];
  if(!updated)return'';
- a.push(n?`${n.name} has the most new snow in ${t}, ${long(snow(n).h24)} in the last 24 hours.`:`No new snow at any ${t} ski area in the last 24 hours.`);
- if(snow(f).season>0&&r.length>1)a.push(`${f.name} leads the season with ${long(snow(f).season)}.`);
- if(w)a.push(`${r.length>1?`The most on the way is ${long(week(w))} at ${w.name}`:`${long(week(w))} ${long(week(w))==='1 inch'?'is':'are'} on the way`} over the next seven days.`);return a.join(' ')};
+ a.push(n?`${n.name}${tag(n)} has the most new snow in ${t}, ${long(snow(n).h24)} in the last 24 hours.`:`No new snow at any ${t} ski area in the last 24 hours.`);
+ if(snow(f).season>0&&r.length>1)a.push(`${f.name}${tag(f)} leads the season with ${long(snow(f).season)}.`);
+ if(w)a.push(`${r.length>1?`The most on the way is ${long(week(w))} at ${w.name}${tag(w)}`:`${long(week(w))} ${long(week(w))==='1 inch'?'is':'are'} on the way`} over the next seven days.`);return a.join(' ')};
 // a state's list: the snow behind and the snow ahead together, and a heart to save each mountain
 const NEWKEY='<p class="key"><span class="fresh">Last 24 hours</span><span class="ahead">Next 3 days</span></p>';
 const both=l=>(snow(l).h24||0)+(snow(l).next72||0);
@@ -502,7 +502,7 @@ const drawStates=()=>P.innerHTML=`<div class="top"><h1 tabindex="-1">Skiing snow
 // [title, description] of each page, for the browser tab and for search engines
 const winter=()=>{const d=updated||new Date(),y=d.getFullYear()-(d.getMonth()<7);return`${y}-${String(y+1).slice(2)}`};
 function about(k){
- const l=k.startsWith('resort-')&&by(k.slice(7)),t=stateOf(k),n=num(R.length),o=k in RANK&&rankBy(k)[0],lead=o?`${o.name} leads with ${long(RANK[k][3](snow(o)))}. `:'',end=' | '+NAME;
+ const l=k.startsWith('resort-')&&by(k.slice(7)),t=stateOf(k),n=num(R.length),o=k in RANK&&rankBy(k)[0],lead=o?`${o.name}${tag(o)} leads with ${long(RANK[k][3](snow(o)))}. `:'',end=' | '+NAME;
  if(l)return[`${l.name} Snow Report and Forecast, ${l.state}${end}`,`${told(l).join(' ')} See the 7-day snow forecast, temperature and wind for ${l.name}${l.town===l.name?'':` in ${l.town}`}, ${l.state}.`];
  if(t){const c=inState(t).length;return[`${t} Snow Report: ${c>1?`All ${c} Ski Areas`:inState(t)[0].name}${end}`,`${stateStory(t)} New snow, season totals and forecasts for ${c>1?`all ${c} ${t} ski areas`:'skiing in '+t}.`]}
  return{season:[`Ski Resort Snow Totals ${winter()}, Most to Least${end}`,`${lead}Ski resort snow since October 1 at ${n} US ski areas, ranked from most to least and updated through the day.`],
@@ -583,14 +583,14 @@ function nearList(){
   +`<p class="mute" style="margin-top:28px;max-width:44em">Miles are in a straight line, and drive times are guesses from them, without traffic, ferries or snow on the road. Check that the lifts are open before you go. <a class="link" href="/how-it-works/">How we rank them</a></p>`}
 function drawNext(){
  const n=NF.days,all=R.filter(l=>!NF.region||l.region===NF.region).filter(l=>week(l,n)>0).sort((a,b)=>week(b,n)-week(a,n)||a.rank-b.rank),r=all.slice(0,40),w=r[0];
- P.innerHTML=`<div class="top"><h1 tabindex="-1">Where it's going to snow</h1></div>${w?`<a class="offer" href="/resorts/${e(w.id)}/"><b>${e(w.name)}</b><span class="t">${long(week(w,n))} in the next ${ahead(n)} →</span></a>`:''}
+ P.innerHTML=`<div class="top"><h1 tabindex="-1">Where it's going to snow</h1></div>${w?`<a class="offer" href="/resorts/${e(w.id)}/"><b>${e(w.name+tag(w))}</b><span class="t">${long(week(w,n))} in the next ${ahead(n)} →</span></a>`:''}
  <div class="tools" style="grid-template-columns:1fr 1fr;margin:20px 0 32px"><label class="f">Region<select id="nf-region">${opt(REGIONS,NF.region,'All regions')}</select></label><label class="f" style="grid-column:auto">How far ahead<select id="nf-days">${[1,2,3,5,7].map(x=>`<option value="${x}"${x===n?' selected':''}>Next ${count(x,'day')}</option>`).join('')}</select></label></div>
  <div class="jobs" style="border-top:1px solid var(--line)">${r.map(l=>nextRow(l,n)).join('')}</div>${r.length?all.length>40?`<p class="small mute" style="margin-top:28px">The top 40 of ${num(all.length)} resorts with snow on the way.</p>`:'':`<div class="empty" style="padding-top:20px"><h3>${updated?'No snow on the way':'The forecast didn\'t load'}</h3><p>${updated?'Try another region or look further ahead.':'Reload the page to try again.'}</p></div>`}`;
  for(const k of['region','days'])$('#nf-'+k).addEventListener('change',v=>{NF[k]=k==='days'?+v.target.value:v.target.value;drawNext();$('#nf-'+k).focus()})}
 function drawSeason(k){
  const [,title,after,amount,,note]=RANK[k],mine=l=>(!SF.region||l.region===SF.region)&&(!SF.state||l.state===SF.state),all=rankBy(k),w=all[0],most=w&&amount(snow(w));
  const r=all.map((l,i)=>[l,i+1]).filter(([l])=>mine(l)),rest=k==='season'?0:R.filter(mine).length-r.length;
- P.innerHTML=`<div class="top"><h1 tabindex="-1">${title}</h1></div>${w?`<a class="offer" href="/resorts/${e(w.id)}/"><b>${e(w.name)}</b><span class="t">${long(most)} ${after} →</span></a>`:''}
+ P.innerHTML=`<div class="top"><h1 tabindex="-1">${title}</h1></div>${w?`<a class="offer" href="/resorts/${e(w.id)}/"><b>${e(w.name+tag(w))}</b><span class="t">${long(most)} ${after} →</span></a>`:''}
  <nav class="words" aria-label="Rank by" style="margin-top:20px">${Object.keys(RANK).map(x=>`<a data-by="${x}" href="${url(x)}"${x===k?' aria-current="page"':''}>${RANK[x][0]}</a>`).join('')}</nav>
  <div class="tools" style="grid-template-columns:1fr 1fr;margin:20px 0 14px"><label class="f">Region<select id="sf-region">${opt(REGIONS,SF.region,'All regions')}</select></label><label class="f" style="grid-column:auto">State<select id="sf-state">${opt([...new Set(R.map(l=>l.state))].sort(),SF.state,'All states')}</select></label></div>
  <p class="mute" style="margin-bottom:28px">${note}${k==='h24'&&through()&&!window.building?` These run through ${through()}, your time.`:''}</p>
