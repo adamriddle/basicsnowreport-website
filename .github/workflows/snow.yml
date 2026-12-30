@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       post: {description: 'The daily Facebook and Instagram post: auto follows the usual rules, now posts at any hour, test posts the week ahead on top of what is up, check asks Meta without posting', type: choice, options: [auto, check, now, test], default: auto}
+      alerts: {description: 'Snow alert emails: auto keeps to daytime at the mountain, now sends the ones that are due at any hour', type: choice, options: [auto, now], default: auto}
 permissions: {contents: write, pages: write, id-token: write, actions: write}
 concurrency: snow
 jobs:
@@ -56,7 +57,7 @@ jobs:
         id: alerts
         continue-on-error: true
         run: node tools/alerts.mjs draw
-        env: {BREVO_KEY: '${{ secrets.BREVO_KEY }}'}
+        env: {ANY_HOUR: '${{ inputs.alerts == 'now' && 'yes' || '' }}', BREVO_KEY: '${{ secrets.BREVO_KEY }}'}
       - name: Write a page for every ski area, state and ranking
         run: node tools/build-pages.mjs
       - uses: actions/upload-pages-artifact@v5

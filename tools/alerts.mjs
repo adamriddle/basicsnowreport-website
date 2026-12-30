@@ -96,7 +96,7 @@ export function choose(people, now = new Date()) {
     if (past.some(([, d]) => d === day)) { sent++; continue }
     const deep = list.filter(l => (site.snow(l).next72 || 0) >= ENOUGH), fresh = deep.filter(l => !past.some(([id, d]) => id === l.id && daysFrom(d, day) < APART)).sort(most);
     const hour = +local(list[0]).slice(11, 13);
-    if (!fresh.length || hour < 6 || hour >= 20) continue;
+    if (!fresh.length || !process.env.ANY_HOUR && (hour < 6 || hour >= 20)) continue;
     const marks = [...past.filter(([id, d]) => daysFrom(d, day) < APART && !deep.some(l => l.id === id)), ...deep.map(l => [l.id, day])];
     plan.push({id: p.id, email: p.email, about: fresh[0].id, list: list.map(l => l.id), before: p.attributes?.ALERTED || '', after: marks.map(x => x.join(':')).join()});
   }
