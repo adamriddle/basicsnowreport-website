@@ -19,7 +19,7 @@ const {site, drawn, source, style, script, snow, resorts} = loadSite();
 
 rmSync(OUT, {recursive: true, force: true});
 mkdirSync(OUT);
-for (const f of ['404.html', 'googlea51bb0e2e1fb970e.html', 'CNAME', 'share.png', 'favicon.svg', 'favicon.ico', 'indexnow.txt', 'resorts.json', 'map.json', 'snow.json', 'cities.json', 'fonts', 'share']) cpSync(f, `${OUT}/${f}`, {recursive: true});
+for (const f of ['404.html', 'googlea51bb0e2e1fb970e.html', 'CNAME', 'share.png', 'favicon.svg', 'favicon.png', 'favicon.ico', 'indexnow.txt', 'resorts.json', 'map.json', 'snow.json', 'cities.json', 'fonts', 'share']) cpSync(f, `${OUT}/${f}`, {recursive: true});
 const tag = t => createHash('sha1').update(t).digest('hex').slice(0, 8);
 put('site.css', style[1]);
 put('site.js', script[1]);
