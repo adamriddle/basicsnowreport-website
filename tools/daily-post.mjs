@@ -1,5 +1,5 @@
 // Puts one picture with fresh snow numbers a day on the site's Facebook Page and Instagram, through Meta's official API.
-//   node tools/daily-post.mjs draw    chooses the day's subject and makes share/post-….jpg and post.json; add h24, next24, next or season to choose it yourself
+//   node tools/daily-post.mjs draw    chooses the day's subject and makes share/post-….jpg and post.json; add h24, next24, next, season or ask to choose it yourself
 //   node tools/daily-post.mjs auto    publishes it, if it is daytime and neither place has a post from today yet
 //   node tools/daily-post.mjs now     publishes it at any hour, still at most one a day in each place
 //   node tools/daily-post.mjs test    publishes it at any hour, on top of whatever is already up
@@ -36,7 +36,10 @@ async function draw() {
         (a, b, c) => `Planning a ski trip? Keep an eye on ${a[0]}, where ${a[1]} inches are in the forecast over the next 7 days. ${b[0]} and ${c[0]} are next on the list.\n\nThese numbers will move and storms can close roads, so check both before you go:`], '/forecast/', '#snowforecast #skiing #snowboarding #skitrip'],
     season: [['Top 10 snowfall', 'this season.'], `Inches since October 1, ${date}. Mostly NOAA estimates.`, '#f8d749', '#111', '#3f3dee', '#fff', '#c9c8ff', top(l => site.snow(l).season), 1,
       [(a, b, c) => `${a[0]} leads the country, with about ${a[1]} inches since October 1. ${b[0]} and ${c[0]} are chasing.\n\nIs your mountain in the top 10? Every US ski area is ranked here:`,
-        (a, b, c) => `The standings: ${a[0]} is on top with about ${a[1]} inches this season, then ${b[0]} and ${c[0]}.\n\nWho got robbed? Find your mountain here:`], '/season/', '#skiseason #snowtotals #skiing #snowboarding']};
+        (a, b, c) => `The standings: ${a[0]} is on top with about ${a[1]} inches this season, then ${b[0]} and ${c[0]}.\n\nWho got robbed? Find your mountain here:`], '/season/', '#skiseason #snowtotals #skiing #snowboarding'],
+    // a question in big words instead of ten bars. It only goes up when someone chooses it, so change its words first
+    ask: [['Where are', 'your first', 'turns of', '2027?'], 'Name your mountain and we’ll reply with its 7-day snow.', '#5ce1ff', '#111', '#fff', '#111', '#111', [], 0,
+      Array(2).fill(() => `Where are your first turns of 2027? 🎿\n\nName your mountain in the comments and we'll reply with its snow for the next 7 days. Tag whoever is driving.\n\nOr look it up yourself:`), '/forecast/', '#firstturns #newyear #skiing #snowboarding']};
   // Sunday to Saturday. A subject without enough snow behind it gives way to the next one that has it, and the season always does
   const wanted = ['next', 'h24', 'next24', 'h24', 'next', 'next24', 'season'][new Date(`${day(updated)}T12:00Z`).getUTCDay()];
   const id = process.argv[3] || [wanted, 'next', 'h24', 'season'].find(k => subjects[k][7].length === 10 && subjects[k][7][0][1] >= subjects[k][8]);
@@ -53,7 +56,7 @@ const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 10
 g.fillStyle = ground; g.fillRect(0, 0, 1080, 1350);
 const wide = (t, font, gap) => { g.font = font; g.letterSpacing = gap + 'px'; return g.measureText(t).width };
 const put = (t, x, y, font, gap, color) => { const w = wide(t, font, gap); g.fillStyle = color; g.fillText(t, x, y); return w };
-put(name, 72, 112, '900 46px Logo', -1.8, ink); title.forEach((t, i) => put(t, 66, 240 + i * 114, '480 122px HG', -7, ink));
+put(name, 72, 112, '900 46px Logo', -1.8, ink); title.forEach((t, i) => rows.length ? put(t, 66, 240 + i * 114, '480 122px HG', -7, ink) : put(t, 60, 420 + i * 200, '480 216px HG', -13, ink));
 rows.forEach(([n, state, x, part], i) => {
   const y = 420 + i * 81, number = wide(x, '560 44px HG', -1);
   // the name gets smaller, then goes without its state, when the bar is short of room
