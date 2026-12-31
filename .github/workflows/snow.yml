@@ -6,7 +6,8 @@ on:
   schedule: [{cron: '7,27,47 * * * *'}]
   workflow_dispatch:
     inputs:
-      post: {description: 'The daily Facebook and Instagram post: auto follows the usual rules, now posts at any hour, test posts the week ahead on top of what is up, check asks Meta without posting', type: choice, options: [auto, check, now, test], default: auto}
+      post: {description: 'The daily Facebook and Instagram post: auto follows the usual rules, now posts at any hour, test posts the week ahead, or the subject below, on top of what is up, check asks Meta without posting', type: choice, options: [auto, check, now, test], default: auto}
+      subject: {description: 'What that post is about: usual follows the day of the week. Pick one with test for a second post in a day', type: choice, options: [usual, h24, next24, next, season, ask], default: usual}
       alerts: {description: 'Snow alert emails: auto keeps to daytime at the mountain, now sends the ones that are due at any hour', type: choice, options: [auto, now], default: auto}
 permissions: {contents: write, pages: write, id-token: write, actions: write}
 concurrency: snow
@@ -51,7 +52,7 @@ jobs:
       - name: Draw the daily post for Facebook and Instagram
         id: post
         continue-on-error: true
-        run: node tools/daily-post.mjs draw ${{ inputs.post == 'test' && 'next' || '' }}
+        run: node tools/daily-post.mjs draw ${{ inputs.subject && inputs.subject != 'usual' && inputs.subject || inputs.post == 'test' && 'next' || '' }}
       # who gets a snow alert, and the pictures in it. The site goes live with or without them
       - name: Draw the snow alerts
         id: alerts
