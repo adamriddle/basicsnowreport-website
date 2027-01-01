@@ -3,6 +3,7 @@
 //   node tools/daily-post.mjs auto    publishes it, if it is daytime and neither place has a post from today yet
 //   node tools/daily-post.mjs now     publishes it at any hour, still at most one a day in each place
 //   node tools/daily-post.mjs test    publishes it at any hour, on top of whatever is already up
+//   node tools/daily-post.mjs numbers tells followers, and likes and comments on the last posts, and publishes nothing
 //   node tools/daily-post.mjs check   asks Meta whether the key may post and Instagram takes the picture, and publishes nothing
 // META_TOKEN is the key, a repository secret. Instagram fetches the picture from the live site, so draw comes before the site goes live
 // and the rest after it.
@@ -129,4 +130,17 @@ async function publish() {
   if (failed.length) throw Error(`Not posted: ${failed.join(', ')}`);
 }
 
-await (mode === 'draw' ? draw() : ['auto', 'now', 'test', 'check'].includes(mode) ? publish() : Promise.reject(Error('Say draw, auto, now, test or check')));
+// only counts, never names or words, because anyone can read the log of a public repository
+async function numbers() {
+  const key = process.env.META_TOKEN, one = s => (s || '').split('\n')[0].slice(0, 60);
+  const {access_token: token, instagram_business_account: insta} = await ask(`${PAGE}?fields=access_token,instagram_business_account`, key);
+  const tell = async (name, work) => { try { console.log(`${name}: ${await work()}`) } catch (e) { console.log(`${name}: unknown, ${e.message}`) } };
+  await tell('Facebook followers', async () => (await ask(`${PAGE}?fields=followers_count`, token)).followers_count);
+  await tell('Facebook posts', async () => (await ask(`${PAGE}/published_posts?fields=created_time,message,likes.summary(true).limit(0),comments.summary(true).limit(0)&limit=8`, token)).data
+    .map(p => `\n  ${p.created_time} ${p.likes?.summary.total_count} likes, ${p.comments?.summary.total_count} comments: ${one(p.message)}`).join(''));
+  await tell('Instagram followers', async () => (await ask(`${insta.id}?fields=followers_count`, token)).followers_count);
+  await tell('Instagram posts', async () => (await ask(`${insta.id}/media?fields=timestamp,caption,like_count,comments_count&limit=8`, token)).data
+    .map(p => `\n  ${p.timestamp} ${p.like_count} likes, ${p.comments_count} comments: ${one(p.caption)}`).join(''));
+}
+
+await (mode === 'draw' ? draw() : mode === 'numbers' ? numbers() : ['auto', 'now', 'test', 'check'].includes(mode) ? publish() : Promise.reject(Error('Say draw, auto, now, test, numbers or check')));
