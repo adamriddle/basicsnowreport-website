@@ -1,0 +1,11 @@
+name: Tell the followers, likes and comments
+# started by hand. It only reads, and the log shows counts, never names
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node tools/daily-post.mjs numbers
+        env: {META_TOKEN: '${{ secrets.META_TOKEN }}'}
